@@ -1,0 +1,9 @@
+# Dossier du prof : corrigés, grilles, suivi. Ne jamais le publier.
+prof/
+
+# Consignes privées pour Claude Code.
+CLAUDE.md
+
+.DS_Store
+*.aux
+*.log
