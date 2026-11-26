@@ -15,7 +15,7 @@ Prochaine session : **lundi 21 juin 2027 au matin**.
 
 ## Comment on travaille
 
-- Une séance de 1 h 30 par semaine, le vendredi.
+- Une séance de 1 h 30 par semaine.
 - Chaque séance commence par 5 questions flash d'automatismes, sans calculatrice.
 - Entre deux séances : 30 à 45 minutes de travail perso, en 2 ou 3 fois. Trois fois 15 minutes valent mieux qu'une fois 45 minutes.
 - Pas de calculatrice à la maison non plus : c'est comme ça que les réflexes reviennent.
