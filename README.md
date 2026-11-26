@@ -32,4 +32,4 @@ Prochaine session : **lundi 21 juin 2027 au matin**.
 
 | N° | Date | Thème |
 | --- | --- | --- |
-| 01 | 27/11/2026 | [Test de positionnement](seances/01-positionnement/) |
+| 01 | 29/11/2026 | [Test de positionnement](seances/01-positionnement/) |
