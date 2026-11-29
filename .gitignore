@@ -7,3 +7,7 @@ CLAUDE.md
 .DS_Store
 *.aux
 *.log
+
+# Site Quarto généré localement
+_site/
+.quarto/

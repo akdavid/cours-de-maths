@@ -1,0 +1,6 @@
+---
+pagetitle: "Accueil"
+toc: false
+---
+
+{{< include README.md >}}

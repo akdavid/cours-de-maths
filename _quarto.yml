@@ -1,0 +1,52 @@
+# Site web du cours, publié sur GitHub Pages par .github/workflows/site.yml.
+# Aperçu local : quarto preview   |   Génération : quarto render (dans _site/)
+# Seuls les fichiers listés dans « render » sont publiés : jamais prof/ ni CLAUDE.md.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - progression.md
+    - ressources.md
+    - seances/*/*.md
+  resources:
+    - "seances/*/*.pdf"
+
+lang: fr
+
+website:
+  title: "Cours de maths – bac STMG"
+  search: true
+  navbar:
+    left:
+      - text: "Accueil"
+        href: index.qmd
+      - text: "Parcours et calendrier"
+        href: progression.md
+      - text: "Séances"
+        href: seances/01-positionnement/test-positionnement.md
+      - text: "Ressources"
+        href: ressources.md
+  # À chaque nouvelle séance, ajouter sa fiche ici.
+  sidebar:
+    - title: "Séances"
+      style: docked
+      contents:
+        - text: "01 – Test de positionnement"
+          href: seances/01-positionnement/test-positionnement.md
+        - text: "01 – Corrigé détaillé du test"
+          href: seances/01-positionnement/corrige.md
+        - text: "02 – Division et nombres relatifs"
+          href: seances/02-division-relatifs/fiche.md
+        - text: "03 – Fractions et puissances de 10"
+          href: seances/03-fractions-puissances/fiche.md
+        - text: "04 – Proportionnalité"
+          href: seances/04-proportionnalite/fiche.md
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-title: "Sur cette page"
+    filters:
+      - outils/lien-pdf.lua
