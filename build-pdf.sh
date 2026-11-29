@@ -10,6 +10,6 @@ for f in "$@"; do
   pandoc "$f" -o "${f%.md}.pdf" --pdf-engine=xelatex \
     --lua-filter=outils/saut-de-page.lua \
     -V header-includes='\clubpenalty=10000 \widowpenalty=10000' \
-    -V lang=fr -V geometry:margin=2cm -V fontsize=11pt
+    -V lang=fr -V papersize=a4 -V geometry:margin=2cm -V fontsize=11pt
   echo "OK : ${f%.md}.pdf"
 done

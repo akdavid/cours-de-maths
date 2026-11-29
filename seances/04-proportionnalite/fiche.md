@@ -1,14 +1,14 @@
-# Séance 2 – Proportionnalité
+# Séance 4 – Proportionnalité
 
 Sans calculatrice. Réponds sous chaque question, dans l'espace laissé libre, et écris tous tes calculs.
 
 ## 1. Automatismes flash (10 min)
 
-**1.** Calcule : a) $(-5) \times (-2)$ ; b) $(-5) \times 2$
+**1.** Calcule : a) $(-6) \times (-5)$ ; b) $(-6) \times 5$
 
 <!-- espace 1,2cm -->
 
-**2.** Calcule : $3 - 8$
+**2.** Calcule : $4 - 9$
 
 <!-- espace 1,2cm -->
 
@@ -16,7 +16,7 @@ Sans calculatrice. Réponds sous chaque question, dans l'espace laissé libre, e
 
 <!-- espace 1,2cm -->
 
-**4.** On sait que $10^2 = 10 \times 10 = 100$. Combien vaut $10^3$ ?
+**4.** Écris sous forme décimale : a) $10^3$ ; b) $10^{-2}$
 
 <!-- espace 1,2cm -->
 
@@ -24,19 +24,9 @@ Sans calculatrice. Réponds sous chaque question, dans l'espace laissé libre, e
 
 <!-- espace 1,2cm -->
 
-## 2. Diviser sans poser l'opération (15 min)
+## 2. Correction du travail perso (15 min)
 
-Diviser, c'est chercher le nombre qui manque dans une multiplication. Pour calculer $156 \div 12$, on cherche combien de fois 12 il y a dans 156 :
-
-- $12 \times 10 = 120$, il reste $156 - 120 = 36$ ;
-- $12 \times 3 = 36$ ;
-- donc $156 = 12 \times 13$, et $156 \div 12 = 13$.
-
-Avec des euros, on peut passer aux centimes : $4{,}50 \div 3$, c'est 450 centimes partagés en 3, soit 150 centimes, donc $1{,}50$ €.
-
-**Calcule :** a) $96 \div 8$ ; b) $144 \div 12$ ; c) $7{,}50 \div 3$ ; d) $6 \div 4$ ; e) $2{,}40 \div 4$
-
-<!-- espace 4,5cm -->
+On corrige ensemble le travail de la séance 3 : sors ta fiche.
 
 <!-- saut de page -->
 
@@ -184,15 +174,15 @@ d) Pour aller plus loin : et pour 10 plateaux ?
 
 ### Série 1 – Automatismes
 
-**1.** Calcule : a) $72 \div 6$ ; b) $132 \div 11$ ; c) $9 \div 4$ ; d) $6{,}30 \div 3$ ; e) $1{,}20 \div 4$
+**1.** Calcule : a) $108 \div 9$ ; b) $168 \div 12$ ; c) $7 \div 4$ ; d) $8{,}40 \div 4$ ; e) $2{,}70 \div 3$
 
 <!-- espace 3cm -->
 
-**2.** Calcule : a) $(-4) \times (-3)$ ; b) $(-4) \times 3$ ; c) $2 - 9$ ; d) $-6 - 4$
+**2.** Calcule : a) $(-5) \times (-6)$ ; b) $(-7) \times 2$ ; c) $4 - 11$ ; d) $-3 - 8$
 
 <!-- espace 2cm -->
 
-**3.** Calcule : a) $10^3$ ; b) $10^4$
+**3.** Écris sous forme décimale : a) $10^4$ ; b) $10^{-1}$
 
 <!-- espace 1,5cm -->
 

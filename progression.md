@@ -1,22 +1,52 @@
 # Le parcours
 
-Le test de positionnement décide du bloc de départ. Ensuite, on passe au bloc suivant quand le critère de réussite est atteint, pas quand les séances sont écoulées.
+En 2027, il y a deux épreuves de maths, toutes deux sur le programme de première :
 
-**Point de départ : bloc B**, d'après le test du 29 novembre 2026.
+- **fin mai** : l'évaluation ponctuelle de maths des candidats libres (2 h). La date 2027 sera publiée par l'académie ; en 2026, c'était le 26 mai ;
+- **lundi 21 juin 2027, de 8 h à 10 h** : l'épreuve anticipée de maths (2 h, sans calculatrice).
 
-```mermaid
-flowchart LR
-    T{{Test de positionnement}}
-    T -- "palier 1 ou 2 raté" --> A
-    T -- "palier 3 ou 4 raté" --> B
-    T -- "palier 5 raté" --> C
-    T -- "tout est acquis" --> D
-    A["Bloc A<br/>Calcul de base<br/>4 séances"] --> B["Bloc B<br/>Proportions, calcul littéral<br/>4 séances"]
-    B --> C["Bloc C<br/>Fonctions, statistiques<br/>3 séances"]
-    C --> D["Bloc D<br/>Programme de 1re STMG<br/>10 séances"]
-    D --> E["Bloc E<br/>Entraînement à l'épreuve<br/>4 séances"]
-    E --> X(["Épreuve anticipée<br/>lundi 21 juin 2027"])
-```
+Le test de positionnement du 29 novembre 2026 fixe le point de départ : **un bloc A allégé**, en deux séances, puis le bloc B. On passe au bloc suivant quand le critère de réussite est atteint, pas quand les séances sont écoulées.
+
+**A** calcul (2 séances) → **B** proportions et calcul littéral (4) → **C** fonctions et statistiques (3) → **D** programme de première (10) → **E** préparation des deux épreuves (6)
+
+## Le calendrier
+
+Une séance par semaine, y compris pendant les vacances scolaires, sauf à Noël. Les semaines commencent le lundi.
+
+| Semaine du | Séance | Contenu |
+| --- | --- | --- |
+| 30 nov. | 02 | A1 – Division et nombres relatifs |
+| 7 déc. | 03 | A2 – Fractions et puissances de 10 |
+| 14 déc. | 04 | B1 – Proportionnalité |
+| 21 et 28 déc. | – | Pause de Noël : automatismes en travail perso |
+| 4 janv. | 05 | B2 – Pourcentages |
+| 11 janv. | 06 | B3 – Calcul littéral |
+| 18 janv. | 07 | B4 – Équations |
+| 25 janv. | 08 | C1 – Fonctions : image, antécédent, lecture graphique |
+| 1er févr. | 09 | C2 – Fonctions affines |
+| 8 févr. | 10 | C3 – Statistiques |
+| 15 févr. | marge | Vacances d'hiver, ou séance de rattrapage |
+| 22 févr. | 11 | D1 – Évolutions et coefficient multiplicateur |
+| 1er mars | 12 | D2 – Indices base 100 |
+| 8 mars | 13 | D3 – Suites arithmétiques |
+| 15 mars | 14 | D4 – Suites géométriques |
+| 22 mars | 15 | D5 – Polynômes de degré 2 et 3 |
+| 29 mars | 16 | D6 – Dérivation : nombre dérivé, tangente |
+| 5 avril | 17 | D7 – Dérivation : variations, extremums |
+| 12 avril | marge | Vacances de printemps, ou séance de rattrapage |
+| 19 avril | 18 | D8 – Tableaux croisés, statistiques à deux variables |
+| 26 avril | 19 | D9 – Probabilités conditionnelles |
+| 3 mai | 20 | D10 – Variables aléatoires |
+| 10 mai | 21 | E1 – Sujet type en conditions réelles, puis correction |
+| 17 mai | 22 | E2 – Deuxième sujet, révisions ciblées |
+| 24 mai | 23 | E3 – Dernières révisions, juste avant l'évaluation ponctuelle (à caler sur sa date) |
+| fin mai | | **Évaluation ponctuelle de maths** (date à confirmer) |
+| 31 mai | 24 | E4 – Sujet zéro de l'épreuve anticipée en conditions réelles |
+| 7 juin | 25 | E5 – Sujet de juin 2026 et automatismes chronométrés |
+| 14 juin | 26 | E6 – Second sujet de juin 2026, dernière série d'automatismes |
+| 21 juin | | **Épreuve anticipée de maths, 8 h – 10 h** |
+
+Les deux semaines de marge se placent sur vos vraies vacances. Si elles ne servent pas, on ajoute un sujet d'entraînement.
 
 ## Une séance type (1 h 30)
 
@@ -28,18 +58,18 @@ flowchart LR
 | 20 min | Un exercice en autonomie, rédigé comme au bac |
 | 5 min | Bilan et travail pour la semaine |
 
-## Bloc A – Calcul de base (4 séances)
+## Bloc A – Calcul (2 séances)
 
-1. Les quatre opérations, priorités, calcul mental
-2. Nombres décimaux : comparer, multiplier et diviser par 10, 100, 0,1
-3. Fractions : simplifier, additionner, multiplier, fraction d'une quantité
-4. Nombres relatifs, puissances de 10, ordres de grandeur
+Le calcul mental, les priorités et les nombres décimaux sont acquis. Le bloc A ne reprend que ce qui manque.
 
-**Prêt pour la suite** : paliers 1 et 2 du test réussis à 80 %, sans calculatrice.
+1. Division sans poser l'opération, nombres relatifs : additionner, soustraire, règle des signes
+2. Fractions : simplifier, additionner, multiplier, fraction d'une quantité, écriture décimale ; puissances de 10 et ordres de grandeur
+
+**Prêt pour la suite** : calculer $(-3) \times (-4)$, $3 - 8$, $\frac{1}{2} + \frac{1}{3}$ et $10^3$ sans hésiter.
 
 ## Bloc B – Proportions et calcul littéral (4 séances)
 
-1. Proportionnalité : passage par l'unité, produit en croix, durées et vitesses
+1. Proportionnalité : passage par l'unité, produit en croix, durées
 2. Pourcentages : proportion et pourcentage, appliquer un taux, proportion d'une proportion
 3. Calcul littéral : réduire, développer, factoriser, remplacer $x$ par une valeur
 4. Équations et inéquations du 1er degré, mise en équation d'un problème
@@ -69,13 +99,11 @@ flowchart LR
 
 **Prêt pour la suite** : au moins 4 sur 6 à la partie automatismes d'un sujet zéro.
 
-## Bloc E – Entraînement à l'épreuve (4 séances)
+## Bloc E – Préparation des deux épreuves (6 séances)
 
-1. Sujet zéro de la voie technologique en conditions réelles, puis correction
-2. Série d'automatismes chronométrée
-3. Sujet réel de juin 2026 (métropole ou centres étrangers)
-4. Rédaction : justifier en phrases, présenter sa copie
+- **Avant l'évaluation ponctuelle** (séances 21 à 23) : deux sujets en conditions réelles, puis des révisions ciblées sur ce qui coince encore.
+- **Avant l'épreuve anticipée** (séances 24 à 26) : le sujet zéro et les sujets de juin 2026, en 2 heures et sans calculatrice, et des séries d'automatismes chronométrées. À chaque correction, on travaille la rédaction : justifier en phrases, présenter sa copie.
 
 **Objectif** : au moins 10 sur 20 en 2 heures, sans calculatrice.
 
-La terminale ajoute ensuite ses propres chapitres ; cette suite se construira après l'épreuve anticipée.
+La terminale ajoute ensuite ses propres chapitres ; cette suite se construira après les épreuves de juin.
