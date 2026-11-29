@@ -2,6 +2,8 @@
 
 Le test de positionnement décide du bloc de départ. Ensuite, on passe au bloc suivant quand le critère de réussite est atteint, pas quand les séances sont écoulées.
 
+**Point de départ : bloc B**, d'après le test du 29 novembre 2026.
+
 ```mermaid
 flowchart LR
     T{{Test de positionnement}}
