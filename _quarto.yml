@@ -49,4 +49,4 @@ format:
     toc: true
     toc-title: "Sur cette page"
     filters:
-      - outils/lien-pdf.lua
+      - outils/site.lua

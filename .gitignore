@@ -11,3 +11,9 @@ CLAUDE.md
 # Site Quarto généré localement
 _site/
 .quarto/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Réglages locaux de Claude Code
+.claude/

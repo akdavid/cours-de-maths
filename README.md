@@ -17,7 +17,7 @@ Les deux épreuves portent sur le programme de maths de première STMG.
 
 ## Comment on travaille
 
-- Une séance de 1 h 30 par semaine. Le calendrier détaillé est dans [progression.md](progression.md).
+- Une séance de 1 h 30 par semaine. Le calendrier détaillé est sur la page [Parcours et calendrier](progression.md).
 - Chaque séance commence par 5 questions flash d'automatismes, sans calculatrice.
 - Entre deux séances : 30 à 45 minutes de travail perso, en 2 ou 3 fois. Trois fois 15 minutes valent mieux qu'une fois 45 minutes.
 - Pas de calculatrice à la maison non plus : c'est comme ça que les réflexes reviennent.
