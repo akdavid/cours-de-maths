@@ -1,0 +1,564 @@
+<script>
+// Script du site (sans dépendance, sans requête réseau, sans donnée envoyée) :
+// compte à rebours, séances faites / en cours / à venir, prochaine séance, calendrier,
+// barre d'onglets du téléphone, puces « aller à » et bouton PDF flottant des fiches,
+// tableaux trop larges (signal de défilement, présentation en colonnes) et coupure des formules.
+// Tout se calcule dans le navigateur avec la date du jour : le site reste juste sans être régénéré.
+// Une séance compte comme « faite » quand le journal du README porte sa date exacte (« 2/12/2026 »).
+// Pour tester un autre jour : ajouter ?date=2027-01-12 à l'adresse.
+(function () {
+  "use strict";
+  var doc = document, html = doc.documentElement;
+  var param = new URLSearchParams(location.search).get("date");
+  var maintenant = new Date();
+  var auj = /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param :
+    maintenant.getFullYear() + "-" + String(maintenant.getMonth() + 1).padStart(2, "0") + "-" +
+    String(maintenant.getDate()).padStart(2, "0");
+  var NBSP = " ";
+
+  function qsa(sel, racine) { return Array.prototype.slice.call((racine || doc).querySelectorAll(sel)); }
+  // Nombre de jours entre deux dates AAAA-MM-JJ, sans effet de fuseau ni de changement d'heure.
+  function joursEntre(a, b) {
+    var x = a.split("-"), y = b.split("-");
+    return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 864e5);
+  }
+  function lire(el) {
+    return { debut: el.dataset.debut || "", fin: el.dataset.fin || el.dataset.debut || "", fait: el.dataset.fait || "" };
+  }
+  // Où en est le calendrier pour cette semaine : "passee", "en-cours" ou "a-venir".
+  function temps(x) {
+    if (!x.debut) return "a-venir";
+    if (x.fin < auj) return "passee";
+    if (x.debut <= auj) return "en-cours";
+    return "a-venir";
+  }
+  // Statut d'une séance : « faite » si le journal porte sa date exacte (passée), sinon d'après le calendrier.
+  function statut(x) {
+    if (x.fait && x.fait <= auj) return "faite";
+    return temps(x);
+  }
+  function poser(el, s) {
+    el.classList.remove("est-faite", "est-en-cours", "est-passee", "est-a-venir");
+    el.classList.add("est-" + s);
+  }
+  function creer(tag, classe, texte) {
+    var e = doc.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    return e;
+  }
+  function icone(nom) {
+    var i = creer("i", "bi bi-" + nom);
+    i.setAttribute("aria-hidden", "true");
+    return i;
+  }
+
+  // 1. Compte à rebours vers l'épreuve anticipée (seule date certaine). Jamais de chiffre vers fin mai.
+  var compte = doc.querySelector("[data-cible]");
+  var cibleEpreuve = compte ? compte.dataset.cible : "";
+  if (compte) {
+    var n = joursEntre(auj, cibleEpreuve);
+    var nb = compte.querySelector("[data-jours]"), unite = compte.querySelector("[data-jours-unite]"),
+        phrase = compte.querySelector("[data-jours-phrase]");
+    if (n > 1) { nb.textContent = n; unite.textContent = "jours"; phrase.textContent = "avant l’épreuve anticipée de maths"; }
+    else if (n === 1) { nb.textContent = "1"; unite.textContent = "jour"; phrase.textContent = "C’est demain. Dors bien, tu es prêt."; }
+    else if (n === 0) { nb.textContent = "J"; unite.textContent = ""; phrase.textContent = "C’est aujourd’hui. Tu as tout ce qu’il faut."; }
+    else { nb.textContent = "✓"; unite.textContent = ""; phrase.textContent = "Épreuve passée. Bravo pour tout ce travail."; }
+    compte.classList.add("est-calcule");
+    // En mai, l'évaluation ponctuelle arrive avant l'épreuve anticipée : on la met en avant (sans chiffre).
+    var avant = compte.querySelector("[data-avant]");
+    if (avant && auj.slice(0, 7) === cibleEpreuve.slice(0, 4) + "-05") avant.classList.add("est-proche");
+    // En juin, « fin mai » est passé : le rappel disparaît.
+    if (avant && (n < 0 || auj >= cibleEpreuve.slice(0, 4) + "-06-01")) avant.hidden = true;
+  }
+
+  // 2. Calendrier de la page Parcours : semaines passées, semaine en cours, séances faites.
+  //    Le pandoc de Quarto perd les attributs des lignes et du tableau : outils/site.lua les pose
+  //    sur un <span class="ligne-cal"> de la 1re cellule, et on les remonte ici.
+  qsa(".ligne-cal").forEach(function (sp) {
+    var tr = sp.closest("tr"), table = sp.closest("table");
+    if (!tr) return;
+    ["debut", "fin", "num", "fait"].forEach(function (k) { if (sp.dataset[k]) tr.dataset[k] = sp.dataset[k]; });
+    if (sp.dataset.genre) tr.classList.add("ligne-" + sp.dataset.genre);
+    if (table) table.classList.add("calendrier");
+  });
+  qsa("tr[data-debut]").forEach(function (tr) {
+    var x = lire(tr), t = temps(x);
+    tr.classList.toggle("ligne-passee", t === "passee");
+    tr.classList.toggle("ligne-en-cours", t === "en-cours");
+    if (t === "en-cours") tr.setAttribute("aria-current", "date");
+    tr.classList.toggle("ligne-faite", !!x.fait && x.fait <= auj);
+  });
+
+  // 3. Parcours A → E (accueil et page Parcours) : pastilles, blocs, jauge et compteur.
+  var total = 0, faites = 0;
+  qsa(".blocs").forEach(function (liste, k) {
+    var blocs = qsa(".bloc", liste), actif = false;
+    blocs.forEach(function (b) {
+      var pas = qsa(".pas", b), f = 0, enCours = false;
+      pas.forEach(function (x) {
+        var s = statut(lire(x));
+        poser(x, s);
+        if (s === "faite") f++;
+        if (s === "en-cours") enCours = true;
+      });
+      if (k === 0) { total += pas.length; faites += f; }
+      b.querySelector("[data-faites-bloc]").textContent = f;
+      var etat = (pas.length && f === pas.length) ? "fini" : (enCours || f > 0) ? "en-cours" : "";
+      b.dataset.etat = etat;
+      if (etat === "en-cours") actif = true;
+    });
+    // Aucun bloc commencé : le prochain bloc à faire est marqué « à suivre ».
+    if (!actif) {
+      var suivant = blocs.filter(function (b) { return b.dataset.etat !== "fini"; })[0];
+      if (suivant) suivant.dataset.etat = "a-suivre";
+    }
+    var LIBELLES = { "fini": "terminé", "en-cours": "en cours", "a-suivre": "à suivre" };
+    blocs.forEach(function (b) {
+      var e = b.querySelector(".bloc-etat");
+      if (e) e.textContent = LIBELLES[b.dataset.etat] ? " " + LIBELLES[b.dataset.etat] : "";
+    });
+  });
+  if (total) {
+    var mot = faites > 1 ? "séances faites" : "séance faite";
+    qsa("[data-faites]").forEach(function (el) { el.textContent = faites; });
+    qsa("[data-faites-mot]").forEach(function (el) { el.textContent = mot; });
+    qsa(".jauge").forEach(function (j) {
+      j.setAttribute("aria-valuemax", total);
+      j.setAttribute("aria-valuenow", faites);
+      j.setAttribute("aria-valuetext", faites + " " + mot + " sur " + total);
+      var r = j.querySelector(".jauge-remplie");
+      r.style.width = (100 * faites / total).toFixed(2) + "%";
+      if (faites) r.style.backgroundSize = (100 * total / faites).toFixed(2) + "% 100%";
+    });
+  }
+
+  // 4. Cartes des séances (accueil et page Séances).
+  var MOTS_STATUT = { "faite": "faite", "en-cours": "cette semaine", "a-venir": "à venir", "passee": "" };
+  qsa(".seance[data-num]").forEach(function (el) {
+    var x = lire(el), s = statut(x);
+    poser(el, s);
+    var t = MOTS_STATUT[s];
+    if (s === "en-cours" && x.debut === x.fin) t = "aujourd’hui";
+    var st = el.querySelector(".seance-statut");
+    if (st) st.textContent = t ? " · " + t : "";
+  });
+  // Sur l'accueil, seules les deux dernières séances passées restent ; toutes sont sur la page Séances.
+  qsa(".seances-accueil").forEach(function (liste) {
+    var derriere = qsa(".seance.est-faite, .seance.est-passee", liste);
+    derriere.slice(0, Math.max(0, derriere.length - 2)).forEach(function (el) { el.hidden = true; });
+  });
+
+  // 5. Carte « prochaine séance » de l'accueil.
+  var source = doc.getElementById("donnees-parcours");
+  var carte = doc.querySelector("[data-prochaine]");
+  if (source && carte) prochaine(JSON.parse(source.textContent));
+
+  function prochaine(donnees) {
+    var q = function (sel) { return carte.querySelector(sel); };
+    var seances = (donnees.seances || []).filter(function (s) { return s.debut; })
+      .sort(function (a, b) { return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; });
+    var cible = seances.filter(function (s) { var t = statut(s); return t === "en-cours" || t === "a-venir"; })[0];
+    var pause = (donnees.pauses || []).filter(function (x) { return x.debut <= auj && auj <= x.fin; })[0];
+    var nomBloc = {};
+    (donnees.blocs || []).forEach(function (b) { nomBloc[b.lettre] = b.nom; });
+    var actions = q("[data-p-actions]"), mot = q("[data-p-mot]");
+    actions.textContent = "";
+    function bouton(texte, href, discret, nomIcone) {
+      var a = creer("a", "bouton" + (discret ? " bouton-discret" : ""));
+      a.href = href;
+      if (nomIcone) a.appendChild(icone(nomIcone));
+      a.appendChild(doc.createTextNode(texte));
+      actions.appendChild(a);
+      return a;
+    }
+    if (!cible) {
+      q("[data-p-quand]").textContent = "";
+      q("[data-p-meta]").textContent = "";
+      if (cibleEpreuve && auj === cibleEpreuve) {
+        q("[data-p-etiquette]").textContent = "Aujourd’hui";
+        q("[data-p-titre]").textContent = "L’épreuve anticipée de maths";
+        q("[data-p-meta]").textContent = "De 8" + NBSP + "h à 10" + NBSP + "h. Lis bien chaque énoncé, et rédige comme à l’entraînement.";
+      } else if (cibleEpreuve && auj < cibleEpreuve) {
+        q("[data-p-etiquette]").textContent = "Dernière ligne droite";
+        q("[data-p-titre]").textContent = "Plus de séance d’ici l’épreuve";
+        q("[data-p-meta]").textContent = "Relis tes fiches et garde tes automatismes chaque jour.";
+      } else {
+        q("[data-p-etiquette]").textContent = "Parcours terminé";
+        q("[data-p-titre]").textContent = "Bravo, tu es allé jusqu’au bout.";
+        q("[data-p-meta]").textContent = "La terminale se construira après les épreuves de juin.";
+      }
+      bouton("Revoir les séances", "seances.html", true);
+      mot.hidden = true;
+      return;
+    }
+    var dans = joursEntre(auj, cible.debut);
+    // Une séance du calendrier est fixée à la semaine (qui commence le lundi), pas au jour :
+    // on ne dit jamais « demain » ni « dans 6 jours » pour elle, seulement « la semaine prochaine ».
+    var auJour = cible.debut === cible.fin;
+    var etiquette = pause ? "Pendant la pause" :
+      cible.debut <= auj ? (auJour ? "Aujourd’hui" : "Cette semaine") :
+      (!auJour && dans <= 7) ? "La semaine prochaine" : "Prochaine séance";
+    q("[data-p-etiquette]").textContent = etiquette;
+    // Espaces insécables : « · dans 11 jours » ne commence jamais une ligne.
+    q("[data-p-quand]").textContent = "Séance " + cible.num + " · " + cible.quand + (!auJour ? "" :
+      dans > 1 ? NBSP + "·" + NBSP + "dans" + NBSP + dans + NBSP + "jours" : dans === 1 ? NBSP + "·" + NBSP + "demain" : "");
+    q("[data-p-titre]").textContent = cible.titre;
+    var meta = q("[data-p-meta]");
+    meta.textContent = "";
+    var puce = creer("span", "puce-bloc", cible.bloc === "0" ? "★" : cible.bloc);
+    puce.setAttribute("aria-hidden", "true");
+    carte.classList.remove("bloc-0", "bloc-A", "bloc-B", "bloc-C", "bloc-D", "bloc-E");
+    carte.classList.add("bloc-" + cible.bloc);
+    meta.appendChild(puce);
+    meta.appendChild(doc.createTextNode(cible.bloc === "0" ? "Point de départ" : "Bloc " + cible.bloc + " · " + (nomBloc[cible.bloc] || "")));
+    if (cible.lien) {
+      bouton("Ouvrir la fiche", cible.lien, false, "book");
+      if (cible.pdf) bouton("PDF", cible.pdf, true, "file-earmark-arrow-down").setAttribute("aria-label", "Version PDF à imprimer");
+    } else {
+      bouton("La fiche arrive bientôt · voir le parcours", "progression.html", true);
+    }
+    var MOTS = {
+      "0": "Ce test n’est pas noté : il sert à savoir par où commencer. Ensuite, on avance une séance à la fois.",
+      "A": "Bloc A : on remet le calcul d’aplomb. Tout le reste s’appuie dessus.",
+      "B": "Bloc B : proportions, pourcentages, équations. Le cœur des automatismes du bac.",
+      "C": "Bloc C : fonctions et statistiques. Tu entres dans le programme pour de bon.",
+      "D": "Bloc D : le programme de première. Le plus gros morceau, et tu as maintenant les bases pour le faire.",
+      "E": "Bloc E : de vrais sujets, en conditions réelles. C’est là que tout se met en place."
+    };
+    mot.textContent = pause ? pause.titre + ". Dix minutes d’automatismes par jour suffisent à garder le rythme." : (MOTS[cible.bloc] || "");
+    if (pause && donnees.entrainement) {
+      var lien = creer("a", "lien-entrainement");
+      lien.href = donnees.entrainement.href;
+      lien.rel = "noopener";
+      lien.appendChild(doc.createTextNode("S’entraîner sur " + donnees.entrainement.texte + " "));
+      lien.appendChild(icone("box-arrow-up-right"));
+      mot.appendChild(doc.createTextNode(" "));
+      mot.appendChild(lien);
+    }
+    mot.hidden = !mot.textContent;
+  }
+
+  // 6. Barre d'onglets en bas de l'écran du téléphone, copiée de la barre de navigation
+  //    (liens et icônes déjà justes à chaque profondeur). Elle s'efface quand on descend dans
+  //    la page (classe « defile-bas », qui cache aussi le bouton PDF flottant) et revient dès
+  //    qu'on remonte. Dans l'appli iPhone, la navigation est native.
+  (function sensDuDefilement() {
+    var dernier = window.scrollY, attente = false;
+    window.addEventListener("scroll", function () {
+      if (attente) return;
+      attente = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY;
+        if (y > dernier + 8 && y > 120) html.classList.add("defile-bas");
+        else if (y < dernier - 8 || y <= 120) html.classList.remove("defile-bas");
+        dernier = y;
+        attente = false;
+      });
+    }, { passive: true });
+  })();
+  var dansSeances = /\/seances\//.test(location.pathname);
+  qsa("#quarto-header .navbar-nav .nav-link").forEach(function (a) {
+    if (dansSeances && /seances\.html$/.test(a.getAttribute("href"))) { a.classList.add("active"); a.setAttribute("aria-current", "page"); }
+  });
+  (function ongletsEnBas() {
+    if (html.classList.contains("dans-appli")) return;
+    var liens = qsa("#quarto-header .navbar-nav .nav-link");
+    if (!liens.length) return;
+    var nav = creer("nav", "onglets");
+    nav.setAttribute("aria-label", "Navigation principale");
+    liens.forEach(function (a) {
+      var o = creer("a");
+      o.href = a.getAttribute("href");
+      var i = a.querySelector(".bi");
+      var ic = i ? i.cloneNode(true) : icone("circle");
+      ic.removeAttribute("role");   // décor : le nom de l'onglet suit
+      ic.setAttribute("aria-hidden", "true");
+      o.appendChild(ic);
+      o.appendChild(creer("span", null, a.textContent.replace(/\s+/g, " ").trim()));
+      if (a.classList.contains("active")) o.setAttribute("aria-current", "page");
+      nav.appendChild(o);
+    });
+    doc.body.appendChild(nav);
+    html.classList.add("avec-onglets");
+  })();
+
+  // 7. Fiches : puces « aller à » sous le bouton PDF, et bouton PDF flottant quand il sort de l'écran.
+  (function fiche() {
+    var ligne = doc.querySelector(".ligne-pdf"), bouton = doc.querySelector("a.bouton-pdf");
+    var titres = qsa("#quarto-document-content section.level2 > h2");
+    if (ligne && titres.length >= 3) {
+      var nav = creer("nav", "puces-sections");
+      nav.setAttribute("aria-label", "Parties de la page");
+      titres.forEach(function (h) {
+        var section = h.parentElement;
+        if (!section || !section.id) return;
+        var num = h.querySelector(".num-section"), texte = "";
+        Array.prototype.forEach.call(h.childNodes, function (n) {
+          if (n.nodeType === 1 && (n.classList.contains("num-section") || n.classList.contains("duree") ||
+              n.classList.contains("anchorjs-link"))) return;
+          texte += n.textContent;
+        });
+        // « Les fractions : l'essentiel » → « Les fractions » ; « Fractions : exercices guidés » →
+        // « Fractions · exercices guidés » ; « Exercice en autonomie, comme au bac » → « Exercice en autonomie ».
+        texte = texte.replace(/\s+/g, " ").trim().replace(/\s*:\s*l['’]essentiel.*$/i, "")
+          .replace(/\s*:\s*/, " · ").replace(/\s*[,–].*$/, "");
+        var a = creer("a");
+        a.href = "#" + section.id;
+        if (num) a.appendChild(creer("b", null, num.textContent));
+        a.appendChild(doc.createTextNode(texte));
+        nav.appendChild(a);
+      });
+      ligne.parentNode.insertBefore(nav, ligne.nextSibling);
+      html.classList.add("avec-puces");   // le sommaire « Sur cette page » ferait doublon sur tablette
+      // La rangée défile : un fondu sur le bord où il reste des puces (comme pour les tableaux).
+      var bords = function () {
+        var max = nav.scrollWidth - nav.clientWidth;
+        nav.classList.toggle("peut-gauche", max > 1 && nav.scrollLeft > 1);
+        nav.classList.toggle("peut-droite", max > 1 && nav.scrollLeft < max - 1);
+      };
+      nav.addEventListener("scroll", bords, { passive: true });
+      window.addEventListener("resize", bords);
+      bords();
+    }
+    if (bouton && "IntersectionObserver" in window) {
+      var flottant = creer("a", "pdf-flottant");
+      flottant.href = bouton.getAttribute("href");
+      flottant.setAttribute("aria-label", (bouton.querySelector("strong") || bouton).textContent.trim());
+      flottant.appendChild(icone("file-earmark-arrow-down"));
+      flottant.appendChild(creer("span", null, "PDF"));
+      doc.body.appendChild(flottant);
+      // Visible quand le bouton principal est passé au-dessus de l'écran, sauf en bas de page :
+      // là, il couvrirait le pied de page (et la navigation entre séances le remplace).
+      var boutonPasse = false, finVisible = false;
+      var maj = function () { flottant.classList.toggle("visible", boutonPasse && !finVisible); };
+      new IntersectionObserver(function (e) {
+        boutonPasse = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+        maj();
+      }).observe(bouton);
+      // Quarto écrit le pied de page après ce script : on le cherche une fois la page lue.
+      var suivreBas = function () {
+        var vus = new Set();
+        var io = new IntersectionObserver(function (entrees) {
+          entrees.forEach(function (x) { if (x.isIntersecting) vus.add(x.target); else vus.delete(x.target); });
+          finVisible = vus.size > 0;
+          maj();
+        });
+        qsa("nav.page-navigation, footer.footer").forEach(function (el) { io.observe(el); });
+      };
+      if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", suivreBas);
+      else suivreBas();
+    }
+  })();
+
+  // 7 bis. Arrivée sur une page par un lien avec ancre (résultat de recherche, « …fiche.html#partie ») :
+  //    le navigateur place le titre tout en haut, sous la barre fixe. On le redescend juste sous la
+  //    barre, une fois les formules en place. (Sur la même page, quarto-nav.js s'en charge déjà.)
+  (function arriveeSurAncre() {
+    if (!location.hash || location.hash.length < 2) return;
+    var cible = null;
+    try { cible = doc.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (!cible) return;
+    var touche = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+      window.addEventListener(t, function () { touche = true; }, { passive: true, once: true });
+    });
+    function placer() {
+      // Après une recherche, Quarto centre déjà le mot surligné : on ne s'en mêle pas.
+      if (touche || doc.querySelector("#quarto-document-content mark")) return;
+      var barre = doc.getElementById("quarto-header");
+      var bas = barre ? Math.max(0, barre.getBoundingClientRect().bottom) : 0;
+      var haut = cible.getBoundingClientRect().top;
+      if (haut < bas + 4 || haut > bas + 48) window.scrollTo(0, window.scrollY + haut - bas - 16);
+    }
+    window.addEventListener("load", function () { setTimeout(placer, 0); });
+    if (html.classList.contains("maths-prets")) setTimeout(placer, 60);
+    else doc.addEventListener("maths-prets", function () { setTimeout(placer, 60); });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { setTimeout(placer, 120); });
+  })();
+
+  // 8. Tableaux trop larges pour l'écran. Un tableau « transposable » (large et court, marqué par
+  //    outils/site.lua) passe en colonnes sur téléphone s'il ne tient pas. Les autres défilent :
+  //    un dégradé sur le bord et la ligne « Fais glisser le tableau » le signalent.
+  var TELEPHONE = window.matchMedia ? window.matchMedia("(max-width: 575.98px)") : null;
+  function ombres(boite) {
+    var t = boite.parentNode, max = boite.scrollWidth - boite.clientWidth;
+    t.classList.toggle("deborde", max > 1);
+    t.classList.toggle("peut-gauche", max > 1 && boite.scrollLeft > 1);
+    t.classList.toggle("peut-droite", max > 1 && boite.scrollLeft < max - 1);
+  }
+  function tableaux() {
+    var boites = qsa(".tableau > .table-defile");
+    var mobile = !!(TELEPHONE && TELEPHONE.matches);
+    boites.forEach(function (b) { b.classList.remove("transpose", "empile"); });
+    boites.filter(function (b) {
+      return mobile && b.classList.contains("transposable") && b.scrollWidth > b.clientWidth + 1;
+    }).forEach(function (b) { b.classList.add("transpose"); });
+    // Deux colonnes à comparer (« À éviter | À écrire », marquées par outils/site.lua) : empilées.
+    boites.filter(function (b) {
+      return mobile && b.classList.contains("empilable") && b.scrollWidth > b.clientWidth + 1;
+    }).forEach(function (b) { b.classList.add("empile"); });
+    // Un tableau qui dépasse de peu (une formule qui ne se coupe pas, comme « À éviter / À écrire ») :
+    // on essaie d'abord un texte un peu plus petit, jusqu'à 85 %, pour que les deux colonnes restent
+    // visibles côte à côte. S'il dépasse encore, il garde sa taille et défile.
+    boites.forEach(function (b) {
+      var t = b.firstElementChild;
+      if (!t || !t.dataset.reduit) return;
+      t.style.fontSize = "";
+      delete t.dataset.reduit;
+    });
+    boites.filter(function (b) {
+      return mobile && !b.classList.contains("transpose") && !b.classList.contains("table-calendrier") &&
+        b.firstElementChild && b.scrollWidth > b.clientWidth + 1;
+    }).forEach(function (b) {
+      var t = b.firstElementChild, base = parseFloat(getComputedStyle(t).fontSize);
+      var tient = [0.92, 0.85].some(function (k) {
+        t.style.fontSize = (base * k).toFixed(2) + "px";
+        t.dataset.reduit = "1";
+        return b.scrollWidth <= b.clientWidth + 1;
+      });
+      if (!tient) { t.style.fontSize = ""; delete t.dataset.reduit; }
+    });
+    boites.forEach(function (b) {
+      if (!b.dataset.suivi) {
+        b.dataset.suivi = "1";
+        var indice = creer("p", "tableau-indice");
+        indice.setAttribute("aria-hidden", "true");
+        indice.appendChild(icone("arrow-left-right"));
+        indice.appendChild(doc.createTextNode(" Fais glisser le tableau pour tout voir"));
+        b.parentNode.appendChild(indice);
+        var attente = false;
+        b.addEventListener("scroll", function () {
+          if (attente) return;
+          attente = true;
+          requestAnimationFrame(function () { ombres(b); attente = false; });
+        }, { passive: true });
+        // Les polices de MathJax arrivent après coup et changent la largeur des cellules.
+        if (window.ResizeObserver && b.firstElementChild) {
+          new ResizeObserver(function () { ombres(b); }).observe(b.firstElementChild);
+        }
+      }
+      ombres(b);
+    });
+  }
+
+  // 9. Formules dans le texte. MathJax 4 permet de couper devant chaque opérateur, même au milieu
+  //    d'un produit ou d'une parenthèse. On n'autorise que le nécessaire, formule par formule :
+  //    0 = jamais (formule courte), 1 = devant « = », 2 = aussi devant « + » et « − » du premier
+  //    niveau, 3 = partout (dernier recours). On monte d'un cran tant que la formule déborde.
+  var RELATIONS = { "3D": 1, "2248": 1, "3C": 1, "3E": 1, "2264": 1, "2265": 1, "2260": 1 };
+  var SOMMES = { "2B": 1, "2212": 1 };
+  function marquerCoupures(c) {
+    qsa("mjx-break", c).forEach(function (br) {
+      var mo = br.nextElementSibling;
+      if (!mo || mo.tagName !== "MJX-MO") return;
+      var car = /(?:^|\s)mjx-c([0-9A-F]+)(?:\s|$)/.exec((mo.querySelector("mjx-c") || {}).className || "");
+      if (!car) return;
+      if (RELATIONS[car[1]]) { br.classList.add("br-rel"); return; }
+      if (!SOMMES[car[1]]) return;
+      var niveau = 0, e = br.parentElement;
+      while (e && e.tagName !== "MJX-MATH") {
+        if (e.tagName !== "MJX-MROW") { niveau = 9; break; }
+        niveau++;
+        e = e.parentElement;
+      }
+      if (niveau <= 1) br.classList.add("br-som");
+    });
+  }
+  function limiteDroite(c) {
+    var lim = Infinity, e = c.parentElement;
+    while (e && e !== doc.body) {
+      var st = getComputedStyle(e);
+      if (/^(block|list-item|flow-root|flex|grid)$/.test(st.display)) {
+        var r = e.getBoundingClientRect();
+        lim = Math.min(lim, r.right - parseFloat(st.paddingRight || 0) - parseFloat(st.borderRightWidth || 0));
+      }
+      if (e.id === "quarto-document-content") break;
+      e = e.parentElement;
+    }
+    return lim;
+  }
+  function deborde(c) {
+    var lim = limiteDroite(c), rs = c.getClientRects();
+    for (var i = 0; i < rs.length; i++) if (rs[i].right > lim + 1) return true;
+    return false;
+  }
+  function coupuresMaths() {
+    var maths = qsa('mjx-container[jax="CHTML"]:not([display="true"])').filter(function (c) {
+      return !c.closest("td, th, .resolution, .onglets");
+    });
+    maths.forEach(function (c) {
+      if (!c.dataset.coupures) { marquerCoupures(c); c.dataset.coupures = "1"; }
+      c.setAttribute("data-coupe", c.closest(".math-court") ? "0" : "1");
+    });
+    maths.forEach(function (c) {
+      if (c.hasAttribute("data-reduit")) { c.style.fontSize = c.getAttribute("data-reduit"); c.removeAttribute("data-reduit"); }
+    });
+    // Avant de couper devant « + », on essaie la formule un peu plus petite (10 %) : souvent, elle tient.
+    for (var tour = 0; tour < 4 && maths.length; tour++) {
+      maths = maths.filter(function (c) { return +c.getAttribute("data-coupe") < 3 && deborde(c); });
+      maths.forEach(function (c) {
+        var n = +c.getAttribute("data-coupe");
+        if (n === 1 && !c.hasAttribute("data-reduit")) {
+          c.setAttribute("data-reduit", c.style.fontSize);
+          c.style.fontSize = ((parseFloat(c.style.fontSize) || 100) * 0.9).toFixed(1) + "%";
+        } else c.setAttribute("data-coupe", n + 1);
+      });
+    }
+  }
+
+  var mathsPretes = false;
+  function miseEnPage() {
+    if (mathsPretes) coupuresMaths();
+    tableaux();
+  }
+  function apresMaths() {
+    mathsPretes = true;
+    miseEnPage();
+    // Les polices des formules se chargent après l'affichage : on revérifie quand elles sont là.
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { setTimeout(miseEnPage, 50); });
+  }
+  tableaux();
+  if (html.classList.contains("maths-prets")) apresMaths();
+  else doc.addEventListener("maths-prets", apresMaths);
+  var largeur = window.innerWidth, minuterie = null;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === largeur) return;   // la barre de Safari qui bouge ne change que la hauteur
+    largeur = window.innerWidth;
+    clearTimeout(minuterie);
+    minuterie = setTimeout(miseEnPage, 150);
+  });
+
+  // 10. Couleur de la barre de Safari : elle suit aussi la bascule clair / sombre du site.
+  (function couleurBarre() {
+    var metas = qsa('meta[name="theme-color"]');
+    function maj() {
+      var fond = getComputedStyle(html).getPropertyValue("--c-fond").trim();
+      if (!fond) return;
+      metas.forEach(function (m) { m.setAttribute("content", fond); m.removeAttribute("media"); });
+    }
+    if (!metas.length || !window.MutationObserver) return;
+    new MutationObserver(function () { maj(); setTimeout(maj, 120); })
+      .observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+    maj();
+  })();
+
+  // 11. Libellés en français pour VoiceOver : la bascule dit ce qu'elle va faire (Quarto garde
+  //    « Basculer le mode sombre » dans les deux modes) et la recherche dit « Rechercher ».
+  (function libelles() {
+    function bascule() {
+      var l = doc.body.classList.contains("quarto-dark") ? "Passer en mode clair" : "Passer en mode sombre";
+      qsa(".quarto-color-scheme-toggle").forEach(function (b) { b.setAttribute("aria-label", l); b.setAttribute("title", l); });
+    }
+    function recherche() {
+      qsa(".aa-Autocomplete, .aa-DetachedSearchButton, .aa-SubmitButton").forEach(function (e) {
+        if (e.hasAttribute("aria-label")) e.setAttribute("aria-label", "Rechercher");
+        if (e.hasAttribute("title")) e.setAttribute("title", "Rechercher");
+      });
+    }
+    bascule();
+    if (window.MutationObserver) new MutationObserver(bascule).observe(doc.body, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("load", function () { recherche(); setTimeout(recherche, 300); });
+  })();
+})();
+</script>

@@ -1,0 +1,72 @@
+/*-- scss:defaults --*/
+// Mode clair « chaleureux » : papier crème, encre brune, terracotta pour agir, safran pour le soleil,
+// sarcelle pour ce qui est réussi. Contrastes WCAG calculés (texte ≥ 4,5:1, focus ≥ 3:1).
+// Ces jetons portent des noms neutres : l'appli iPhone peut reprendre les mêmes valeurs.
+$fond:          #FFF8F1;
+$surface:       #FFFFFF;
+$surface-douce: #FDEEDF;
+$encre:         #2B1E16;   // 15,4:1 sur le fond
+$encre-douce:   #6E5747;   // 6,4:1 sur le fond
+$ligne:         #EBDACB;
+$primaire:      #C2410C;   // liens et boutons : 4,9:1 sur le fond, texte blanc 5,2:1
+$primaire-fort: #9A3412;   // survol, petits textes d'accent, anneau de focus : 6,9:1 sur le fond
+$sur-primaire:  #FFFFFF;
+$soleil:        #F4A62A;   // décor seulement, jamais du texte sur fond clair
+$sarcelle:      #0F766E;
+$framboise:     #BE123C;
+
+$body-bg: $fond;
+$body-color: $encre;
+$primary: $primaire;
+$secondary: $encre-douce;
+$success: $sarcelle;
+$danger: $framboise;
+$warning: $soleil;
+$link-color: $primaire;
+$border-color: $ligne;
+$headings-color: $encre;
+
+$navbar-bg: $fond;
+$navbar-fg: $encre;
+$navbar-hl: $primaire;
+$sidebar-bg: $fond;
+$sidebar-fg: $encre-douce;
+$footer-bg: $fond;
+$footer-fg: $encre-douce;
+$toc-color: $primaire;
+$toc-inactive-border: $ligne;
+$code-bg: $surface-douce;
+
+/*-- scss:rules --*/
+:root {
+  --c-fond: #{$fond};
+  --c-surface: #{$surface};
+  --c-surface-douce: #{$surface-douce};
+  --c-encre: #{$encre};
+  --c-encre-douce: #{$encre-douce};
+  --c-ligne: #{$ligne};
+  --c-primaire: #{$primaire};
+  --c-primaire-fort: #{$primaire-fort};
+  --c-sur-primaire: #{$sur-primaire};
+  --c-accent-texte: #{$primaire-fort};   // petits textes d'accent (étiquettes « en cours »)
+  --c-focus: #{$primaire-fort};
+  --c-soleil: #{$soleil};
+  --c-soleil-doux: #FCE9C5;              // encre dessus : 13,5:1
+  --c-sur-soleil: #{$encre};             // 7,9:1
+  --c-sarcelle: #{$sarcelle};
+  --c-sarcelle-douce: #E3F3F0;           // sarcelle dessus : 4,8:1
+  --c-framboise: #{$framboise};
+  --c-framboise-douce: #FCE8EC;          // framboise dessus : 5,4:1
+  --c-sur-bloc-clair: #{$encre};
+  --c-sur-bloc-fonce: #FFFFFF;
+  --c-pas-vide: #F1E2D3;
+  // Couleurs des blocs, du calcul (A) jusqu'aux épreuves (E) : un lever de soleil.
+  --c-bloc-0: #6E5747;
+  --c-bloc-A: #F2B441;
+  --c-bloc-B: #EE8B3A;
+  --c-bloc-C: #E2683C;
+  --c-bloc-D: #B93E22;
+  --c-bloc-E: #8E2F4E;
+  --ombre: 0 1px 2px rgba(43, 30, 22, .06), 0 8px 24px -12px rgba(43, 30, 22, .18);
+  color-scheme: light;
+}

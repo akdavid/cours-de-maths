@@ -1,0 +1,1241 @@
+/*-- scss:defaults --*/
+// Règles communes aux deux modes. Les couleurs viennent de theme/clair.scss et theme/sombre.scss,
+// sous forme de variables CSS --c-… : aucune règle n'est écrite deux fois.
+// Polices système uniquement : aucune requête vers Google Fonts ni ailleurs.
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+$headings-font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+$web-font-path: false;
+$font-size-base: 1.0625rem;       // 17 px, la taille de lecture d'iOS ; respecte la taille choisie dans le navigateur
+$line-height-base: 1.65;
+$headings-font-weight: 700;
+$h1h2h3-font-weight: 700;
+$headings-line-height: 1.2;
+$border-radius: .75rem;
+$grid-body-width: 760px;          // environ 70 caractères par ligne
+$grid-page-gutter: 16px;          // marges de 16 px sur téléphone
+$toc-font-size: .9rem;
+$sidebar-font-size: .95rem;
+$footer-font-size: .875em;
+$link-decoration: underline;
+
+/*-- scss:rules --*/
+$titres: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$texte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$hauteur-onglets: 62px;
+
+// ================= Base =================
+body {
+  background: var(--c-fond);
+  color: var(--c-encre);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+}
+main p, main li { hyphens: manual; overflow-wrap: break-word; }
+
+h1, h2, h3, h4, .h1, .h2, .h3 {
+  font-family: $titres;
+  letter-spacing: -0.012em;
+  color: var(--c-encre);
+}
+#quarto-document-content h1, main h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.5rem);
+  line-height: 1.12;
+  margin-bottom: .5rem;
+}
+// Titres de section : un petit trait de soleil au-dessus, pas de filet gris.
+#quarto-document-content h2 {
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.6rem);
+  line-height: 1.25;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-top: 2.6rem;
+  margin-bottom: 1rem;
+  &::before {
+    content: "";
+    display: block;
+    width: 2.25rem;
+    height: .3rem;
+    border-radius: 99px;
+    background: var(--c-soleil);
+    margin-bottom: .7rem;
+  }
+}
+#quarto-document-content h3 { font-size: 1.15rem; margin-top: 1.8rem; }
+
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; color: var(--c-primaire-fort); }
+// Anneau de focus bien visible (contraste ≥ 3:1 sur tous les fonds).
+:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: 4px; }
+strong { font-weight: 650; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+// ================= Barre de navigation =================
+#quarto-header .navbar {
+  background: var(--c-fond) !important;
+  border-bottom: 1px solid var(--c-ligne);
+  box-shadow: none;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  #quarto-header .navbar {
+    background: color-mix(in srgb, var(--c-fond) 88%, transparent) !important;
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+}
+#quarto-header .navbar-brand, #quarto-header .navbar-title { font-family: $titres; font-weight: 700; letter-spacing: -0.01em; color: var(--c-encre); }
+#quarto-header .navbar-brand-container { min-width: 0; }
+#quarto-header a.navbar-brand:not(.navbar-brand-logo) { margin-right: .5rem; }
+#quarto-header .navbar-title { white-space: nowrap; }
+// Sans largeur ni hauteur, le SVG du logo s'affiche à 0 px de large.
+#quarto-header .navbar-logo { width: 30px; height: 30px; max-height: none; border-radius: 8px; margin-right: .2rem; }
+#quarto-header .nav-link { font-weight: 550; color: var(--c-encre); }
+#quarto-header .nav-link:hover { color: var(--c-primaire-fort); }
+#quarto-header .nav-link.active { color: var(--c-primaire) !important; box-shadow: inset 0 -3px 0 var(--c-soleil); }
+@media (min-width: 992px) {
+  #quarto-header .navbar-nav .nav-link .bi { display: none; } // les icônes servent à la barre d'onglets du téléphone
+}
+// Bascule clair / sombre et recherche : des cibles tactiles de 44 px.
+#quarto-header .quarto-color-scheme-toggle,
+#quarto-header .aa-DetachedSearchButton {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border-radius: 12px;
+}
+#quarto-header .quarto-color-scheme-toggle .bi::before { color: var(--c-encre-douce); font-size: 1.15rem; }
+#quarto-header .aa-DetachedSearchButtonIcon { color: var(--c-encre-douce); }
+
+// Barre secondaire (téléphone sans script) et barre latérale des séances
+.quarto-secondary-nav { background: var(--c-fond); border-bottom: 1px solid var(--c-ligne); }
+#quarto-sidebar .sidebar-item-text { line-height: 1.35; }
+#quarto-sidebar .sidebar-link { color: var(--c-encre-douce); }
+#quarto-sidebar .sidebar-link.active { color: var(--c-primaire); font-weight: 650; }
+#quarto-sidebar .sidebar-item { padding-top: .15rem; padding-bottom: .15rem; }
+
+// ================= Barre d'onglets du téléphone (créée par theme/apres-corps.html) =================
+.onglets { display: none; }
+@media (max-width: 991.98px) {
+  html.avec-onglets .onglets {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1035;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: var(--c-fond);
+    border-top: 1px solid var(--c-ligne);
+    transition: transform .25s ease;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    html.avec-onglets .onglets {
+      background: color-mix(in srgb, var(--c-fond) 90%, transparent);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      backdrop-filter: saturate(1.4) blur(14px);
+    }
+  }
+  html.avec-onglets.defile-bas .onglets { transform: translateY(calc(100% + 1px)); }
+  .onglets a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 54px;
+    border-radius: 14px;
+    color: var(--c-encre-douce);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .onglets a .bi { font-size: 1.35rem; line-height: 1; }
+  .onglets a[aria-current="page"] { color: var(--c-primaire); }
+  .onglets a[aria-current="page"] .bi {
+    padding: 2px 14px;
+    border-radius: 99px;
+    background: var(--c-surface-douce);
+  }
+  html.avec-onglets body { padding-bottom: calc(#{$hauteur-onglets} + 12px + env(safe-area-inset-bottom, 0px)); }
+  html.avec-onglets .navbar-toggler,
+  html.avec-onglets #navbarCollapse,
+  html.avec-onglets #quarto-sidebar,
+  html.avec-onglets #quarto-sidebar-glass,
+  html.avec-onglets .quarto-secondary-nav { display: none !important; }
+  // Sans menu burger, le titre « Maths · bac STMG » a toute la place qu'il lui faut.
+  html.avec-onglets #quarto-header .navbar-brand-container { max-width: none; flex: 1 1 auto; margin-left: 0 !important; margin-right: auto !important; }
+}
+html.dans-appli .onglets { display: none !important; }
+
+// Petits iPhone (375 px et moins : SE, 12 mini…) : la marque, la bascule clair / sombre et la loupe
+// tiennent sur une seule ligne (vérifié à 320, 360 et 375 px). Le logo s'aligne sur la marge du texte.
+@media (max-width: 379.98px) {
+  #quarto-header .navbar { padding-left: 4px; padding-right: 4px; }
+  #quarto-header .navbar-container { padding-left: 12px; padding-right: 6px; }
+  #quarto-header .navbar-title { font-size: 1.2rem; }
+  #quarto-header a.navbar-brand:not(.navbar-brand-logo) { min-width: 0; margin-right: .25rem; }
+  #quarto-header .navbar-title { display: block; overflow: hidden; text-overflow: ellipsis; }
+  html.avec-onglets #quarto-header .navbar-container { flex-wrap: nowrap; }
+  html.avec-onglets #quarto-header .quarto-navbar-tools, html.avec-onglets #quarto-search { flex: none; }
+}
+@media (max-width: 359.98px) {
+  #quarto-header .navbar-title { font-size: 1.05rem; }
+  #quarto-header .navbar-logo { width: 26px; height: 26px; }
+}
+
+// ================= Surtitre et blocs =================
+.surtitre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .55rem;
+  margin: 0 0 .6rem;
+  color: var(--c-encre-douce);
+  font-size: .8125rem;
+  font-weight: 650;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+// « Séance 02 · semaine du 30 novembre » reste en minuscules pour tenir sur une ligne.
+.surtitre-seance { text-transform: none; letter-spacing: 0; font-size: .9375rem; }
+.puce-bloc {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: .5rem;
+  background: var(--c-bloc, var(--c-primaire));
+  color: var(--c-sur-bloc-clair);
+  font-family: $titres;
+  font-size: .875rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.bloc-D .puce-bloc, .bloc-E .puce-bloc, .bloc-0 .puce-bloc { color: var(--c-sur-bloc-fonce); }
+.bloc-0 { --c-bloc: var(--c-bloc-0); }
+.bloc-A { --c-bloc: var(--c-bloc-A); }
+.bloc-B { --c-bloc: var(--c-bloc-B); }
+.bloc-C { --c-bloc: var(--c-bloc-C); }
+.bloc-D { --c-bloc: var(--c-bloc-D); }
+.bloc-E { --c-bloc: var(--c-bloc-E); }
+
+// ================= Bouton PDF (ajouté par outils/site.lua sous le titre) =================
+.ligne-pdf { margin: 1rem 0 1.4rem; }
+a.bouton-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .6rem 1.2rem .6rem 1rem;
+  border-radius: 14px;
+  background: var(--c-primaire);
+  color: var(--c-sur-primaire);
+  text-decoration: none;
+  box-shadow: var(--ombre);
+  transition: transform .15s ease, background-color .15s ease;
+  .bi { font-size: 1.5rem; line-height: 1; }
+  .bouton-pdf-texte { display: flex; flex-direction: column; line-height: 1.2; }
+  strong { font-weight: 700; }
+  small { opacity: .9; font-size: .8125rem; }
+  &:hover, &:focus-visible { background: var(--c-primaire-fort); color: var(--c-sur-primaire); transform: translateY(-1px); }
+}
+@media (max-width: 575.98px) { a.bouton-pdf { display: flex; width: 100%; } }
+
+// Bouton PDF flottant : il apparaît quand le bouton principal est sorti de l'écran.
+.pdf-flottant {
+  position: fixed;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--c-primaire);
+  color: var(--c-sur-primaire) !important;
+  text-decoration: none !important;
+  box-shadow: 0 10px 26px -8px rgba(43, 30, 22, .45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s, bottom .25s ease;
+  .bi { font-size: 1.35rem; line-height: 1; }
+  span { font-size: .6875rem; font-weight: 750; letter-spacing: .03em; line-height: 1.1; }
+  &.visible { opacity: 1; visibility: visible; transform: none; }
+  &:hover { background: var(--c-primaire-fort); }
+}
+// Pendant qu'on descend dans la page (on lit), il s'efface pour ne pas couvrir la fin des lignes ;
+// il revient dès qu'on remonte, avec la barre d'onglets.
+html.defile-bas .pdf-flottant.visible { opacity: 0; visibility: hidden; transform: translateY(12px); }
+@media (max-width: 991.98px) {
+  .pdf-flottant { width: 52px; height: 52px; border-radius: 16px; }
+  html.avec-onglets .pdf-flottant { bottom: calc(#{$hauteur-onglets} + 18px + env(safe-area-inset-bottom, 0px)); }
+}
+
+// Puces « aller à » sous le bouton PDF (téléphone et tablette ; le sommaire prend le relais ensuite).
+.puces-sections {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  margin: -.4rem -16px 1.2rem;
+  padding: .2rem 16px .5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar { display: none; }
+  a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: 0 .95rem 0 .55rem;
+    border-radius: 99px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-ligne);
+    color: var(--c-encre) !important;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 .3rem;
+    border-radius: 99px;
+    background: var(--c-surface-douce);
+    color: var(--c-encre);
+    font-size: .8125rem;
+    font-weight: 750;
+  }
+}
+// Fondu sur le bord où il reste des puces (classes posées par theme/apres-corps.html).
+.puces-sections.peut-droite {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+}
+.puces-sections.peut-gauche {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 3.5rem), transparent);
+}
+.puces-sections.peut-gauche.peut-droite {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+}
+@media (min-width: 992px) { .puces-sections { display: none; } }
+// Sur tablette, les puces font déjà le travail du sommaire « Sur cette page » (trop étroit ici).
+@media (max-width: 991.98px) { html.avec-puces #quarto-margin-sidebar { display: none !important; } }
+
+// ================= Fiches =================
+// Parties « 1. Automatismes flash (10 min) » : pastille du numéro et étiquette de durée.
+.num-section {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 .35em;
+  margin-right: .15em;
+  border-radius: .55em;
+  background: var(--c-primaire);
+  color: var(--c-sur-primaire);
+  font-size: .8em;
+  vertical-align: .12em;
+  font-variant-numeric: tabular-nums;
+}
+.duree {
+  display: inline-block;
+  margin-left: .25em;
+  padding: .1em .6em;
+  border-radius: 99px;
+  background: var(--c-surface-douce);
+  color: var(--c-encre-douce);
+  font-family: $texte;
+  font-size: max(.6em, .8125rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: .3em;
+  white-space: nowrap;
+}
+// « … : l'essentiel » : la leçon, dans un panneau « À retenir ».
+#quarto-document-content section.essentiel {
+  margin: 2.4rem 0 2rem;
+  padding: .3rem 1.25rem 1rem;
+  border-radius: 20px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  border-top: 5px solid var(--c-soleil);
+  box-shadow: var(--ombre);
+  > h2 { margin-top: 1.1rem; &::before { display: none; } }
+}
+#quarto-document-content section.essentiel > h2::after,
+#quarto-document-content section.au-bac > h2::after {
+  display: block;
+  margin-top: .45rem;
+  font-family: $texte;
+  font-size: .8125rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-encre-douce);
+}
+#quarto-document-content section.essentiel > h2::after { content: "À retenir"; }
+#quarto-document-content section.au-bac > h2::after { content: "Sur une copie"; }
+@media (max-width: 575.98px) {
+  #quarto-document-content section.essentiel { margin-left: -6px; margin-right: -6px; padding-left: 1rem; padding-right: 1rem; }
+}
+
+// Numéros de question **1.** / **1.1** dans un cartouche (pas la couleur des liens : ce n'est pas cliquable).
+.num-question {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 1.75rem;
+  padding: 0 .4rem;
+  margin-right: .35rem;
+  border-radius: 8px;
+  background: var(--c-surface-douce);
+  box-shadow: inset 0 0 0 1px var(--c-ligne);
+  color: var(--c-encre);
+  font-size: .875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: .05em;
+}
+// Une question qui passe sur plusieurs lignes : la suite s'aligne sur le texte, pas sous le numéro.
+#quarto-document-content p:has(> .num-question:first-child) { padding-left: 2.35rem; text-indent: -2.35rem; }
+#quarto-document-content p:has(> .num-question:first-child) * { text-indent: 0; }
+// Sous-questions « a) b) c) » (outils/site.lua écrit l'étiquette comme dans le PDF).
+.liste-paren > ol { list-style: none; padding-left: 0; }
+.liste-paren > ol > li { margin-bottom: .35rem; }
+.marque-liste { font-weight: inherit; }   // comme « b) », « c) » écrits dans le texte
+// Consigne « Réponds sous chaque question, dans l'espace laissé libre » : rappel pour l'écran.
+.note-web {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin: -.2rem 0 1.2rem;
+  padding: .55rem .8rem;
+  border-radius: 12px;
+  background: var(--c-surface-douce);
+  color: var(--c-encre);
+  font-size: .9375rem;
+  line-height: 1.45;
+  .bi { color: var(--c-accent-texte); }
+}
+@media print { .note-web { display: none; } }
+
+// « Exercice 1 – Ranger. » : un petit titre sur sa propre ligne.
+.titre-exercice {
+  display: block;
+  margin: .2rem 0 .15rem;
+  font-family: $titres;
+  font-size: 1.08rem;
+  strong { font-weight: 700; }
+}
+
+// Étiquettes et encadrés : Méthode, Erreur fréquente / Attention, À toi, Prêt pour la suite.
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-right: .4rem;
+  padding: .1rem .6rem;
+  border-radius: 99px;
+  font-size: .8125rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: .08rem;
+  line-height: 1.5;
+  background: var(--c-surface-douce);
+  color: var(--c-encre);
+}
+.titre-encart { display: flex; align-items: baseline; gap: .45rem; margin-bottom: .2rem; font-family: $titres; font-size: 1.05rem; strong { font-weight: 700; } }
+.encart {
+  margin: 1.1rem 0;
+  padding: .9rem 1.05rem;
+  border-radius: 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  border-left: 5px solid var(--c-ligne);
+  > :last-child { margin-bottom: 0; }
+  > p { margin-bottom: .6rem; }
+  .table-defile { background: var(--c-fond); }
+}
+.encart-methode { border-left-color: var(--c-sarcelle); .etiquette { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); } .titre-encart { color: var(--c-sarcelle); } }
+.encart-attention { border-left-color: var(--c-framboise); .etiquette { background: var(--c-framboise-douce); color: var(--c-framboise); } .titre-encart { color: var(--c-framboise); } }
+.encart-atoi {
+  background: var(--c-surface-douce);
+  border-color: transparent;
+  border-left-color: var(--c-soleil);
+  .etiquette { background: var(--c-soleil); color: var(--c-sur-soleil); }
+}
+.encart-pret { border-left-color: var(--c-sarcelle); .etiquette { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); } }
+// « Réponse : 433 » : une pastille sarcelle.
+.encart-reponse {
+  display: table;
+  margin: .9rem 0 1rem;
+  padding: .45rem .95rem;
+  border-radius: 12px;
+  background: var(--c-sarcelle-douce);
+  color: var(--c-encre);
+  > p { margin: 0; }
+  strong { color: var(--c-sarcelle); font-weight: 700; }
+  strong::before { font-family: bootstrap-icons; content: "\f272"; margin-right: .4em; vertical-align: -.12em; } // bi-check2
+}
+
+// ================= Tableaux =================
+// .tableau (posé par outils/site.lua) entoure le cadre qui défile ; il porte les signaux de défilement.
+.tableau {
+  --fond-tableau: var(--c-surface);
+  position: relative;
+  margin: 1.2rem 0;
+}
+.encart .tableau { --fond-tableau: var(--c-fond); }
+.table-defile {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--c-ligne);
+  border-radius: 14px;
+  background: var(--fond-tableau);
+  > table { margin: 0; }
+}
+// Tableau plus large que l'écran : un dégradé avec une flèche sur le bord où il reste des colonnes,
+// et une ligne « Fais glisser le tableau » dessous (theme/apres-corps.html pose les classes).
+.tableau::before, .tableau::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  height: calc(100% - 2px);
+  width: 2.6rem;
+  display: flex;
+  align-items: center;
+  font-family: bootstrap-icons;
+  font-size: 1.1rem;
+  color: var(--c-primaire);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+  z-index: 1;
+}
+.tableau.deborde::before, .tableau.deborde::after { height: calc(100% - 2px - 1.9rem); }
+.tableau::before {
+  left: 1px;
+  justify-content: flex-start;
+  padding-left: .3rem;
+  border-radius: 13px 0 0 13px;
+  background: linear-gradient(to right, var(--fond-tableau) 35%, transparent);
+  content: "\f284"; // bi-chevron-left
+}
+.tableau::after {
+  right: 1px;
+  justify-content: flex-end;
+  padding-right: .3rem;
+  border-radius: 0 13px 13px 0;
+  background: linear-gradient(to left, var(--fond-tableau) 35%, transparent);
+  content: "\f285"; // bi-chevron-right
+}
+.tableau.peut-gauche::before, .tableau.peut-droite::after { opacity: 1; }
+.tableau-indice {
+  display: none;
+  align-items: center;
+  gap: .4rem;
+  margin: .45rem 0 0;
+  color: var(--c-encre-douce);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tableau.deborde .tableau-indice { display: flex; }
+#quarto-document-content table, .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--c-encre);
+  font-variant-numeric: tabular-nums;
+  border-color: var(--c-ligne);
+  > thead > tr > th {
+    background: var(--c-surface-douce);
+    color: var(--c-encre);
+    font-weight: 700;
+    border-bottom: 1px solid var(--c-ligne) !important;
+  }
+  > tbody > tr > td, > thead > tr > th { padding: .6rem .8rem; }
+  // « Fraction | 1/2 | 1/4 » : l'étiquette à mi-hauteur des fractions, pas collée en bas.
+  > thead > tr > th { vertical-align: middle; }
+  > tbody > tr:last-child > td { border-bottom: 0; }
+}
+@media (max-width: 575.98px) {
+  .table-defile table { font-size: .9rem; }
+  .table-defile col { width: auto !important; }   // largeurs réglées par le contenu, pas par les tirets
+  #quarto-document-content table > tbody > tr > td, #quarto-document-content table > thead > tr > th { padding: .45rem .35rem; }
+  #quarto-document-content table > tbody > tr > td:first-child, #quarto-document-content table > thead > tr > th:first-child { padding-left: .55rem; }
+  #quarto-document-content table > tbody > tr > td:last-child, #quarto-document-content table > thead > tr > th:last-child { padding-right: .55rem; }
+
+  // Tableau large et court présenté en colonnes (« Mois | Variation », « Fraction | Écriture décimale |
+  // Pourcentage ») : chaque colonne du tableau devient une ligne. Le contenu et l'ordre de lecture
+  // ne changent pas ; seule la disposition change.
+  #quarto-document-content .table-defile.transpose > table {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--nb-col), auto);
+    grid-auto-columns: minmax(min-content, 1fr);   // « Écriture décimale » peut passer sur deux lignes
+    width: 100%;
+    > colgroup { display: none; }
+    > thead, > tbody, tr { display: contents; }
+    th, td {
+      display: flex;          // contenu centré verticalement : une fraction et « 0,5 » sur la même ligne
+      align-items: center;
+      padding: .5rem .7rem;
+      border: 0 !important;
+      border-bottom: 1px solid var(--c-ligne) !important;
+      background: transparent;
+      text-align: left !important;
+    }
+    // Première colonne : les étiquettes de l'ancienne ligne d'en-tête.
+    > thead th { background: var(--c-surface-douce); font-weight: 700; }
+    // Première ligne : les étiquettes de début de ligne (« Écriture décimale », « Pourcentage »).
+    > tbody > tr > td:first-child { background: var(--c-surface-douce); font-weight: 700; }
+    td { border-left: 1px solid var(--c-ligne) !important; }
+    tr > :last-child { border-bottom: 0 !important; }
+  }
+}
+
+// Deux colonnes à comparer (« À éviter | À écrire ») qui ne tiennent pas côte à côte : la première
+// colonne sous son en-tête, puis la seconde sous le sien. Rien n'est caché hors de l'écran.
+@media (max-width: 575.98px) {
+  #quarto-document-content .table-defile.empile > table {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    > colgroup { display: none; }
+    > thead, > tbody, tr { display: contents; }
+    th, td { display: block; padding: .45rem .7rem; border: 0 !important; text-align: left !important; }
+    th:nth-child(1) { order: 0; }
+    td:nth-child(1) { order: 1; }
+    th:nth-child(2) { order: 2; border-top: 1px solid var(--c-ligne) !important; }
+    td:nth-child(2) { order: 3; }
+    td:empty { display: none; }
+  }
+}
+
+// Calendrier de la page Parcours (classes posées par outils/site.lua et le script).
+tr.ligne-pause td { color: var(--c-encre-douce); font-style: italic; }
+tr.ligne-epreuve td { background: var(--c-soleil-doux) !important; }
+tr.ligne-passee td { color: var(--c-encre-douce); }
+tr.ligne-faite td:first-child::before { content: "✓\00a0"; color: var(--c-sarcelle); font-weight: 800; font-style: normal; }
+tr.ligne-en-cours td { background: var(--c-surface-douce) !important; font-weight: 650; color: var(--c-encre); }
+tr.ligne-en-cours td:first-child { box-shadow: inset 4px 0 0 var(--c-primaire); }
+tr.ligne-en-cours td:last-child::after {
+  content: "cette semaine";
+  display: inline-block;
+  margin-left: .5rem;
+  padding: 0 .5rem;
+  border-radius: 99px;
+  background: var(--c-surface);
+  color: var(--c-accent-texte);
+  font-size: .75rem;
+  font-weight: 750;
+  font-style: normal;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: .1em;
+}
+// Sur ordinateur, les colonnes « Semaine du » et « Séance » prennent la largeur de leur contenu
+// (le Markdown leur donne un tiers chacune, ce qui laisse un grand vide).
+@media (min-width: 576px) {
+  table.calendrier col { width: auto !important; }
+  table.calendrier td:nth-child(-n+2), table.calendrier th:nth-child(-n+2) { width: 1%; white-space: nowrap; padding-right: 1.4rem; }
+}
+// Sur téléphone, le calendrier devient une liste : date à gauche, séance et contenu à droite.
+@media (max-width: 575.98px) {
+  .table-calendrier { overflow: visible; }
+  table.calendrier, table.calendrier tbody { display: block; }
+  table.calendrier colgroup { display: none; }
+  table.calendrier thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.calendrier tr {
+    display: grid;
+    grid-template-columns: 5.4rem 1fr;
+    grid-template-rows: auto 1fr;      // un contenu de 3 lignes agrandit la 2e ligne, pas la 1re
+    column-gap: .8rem;
+    align-items: baseline;
+    padding: .7rem .85rem;
+    border-bottom: 1px solid var(--c-ligne);
+  }
+  table.calendrier tr:last-child { border-bottom: 0; }
+  table.calendrier td { display: block; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  table.calendrier td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+  table.calendrier td:nth-child(2) { grid-column: 1; grid-row: 2; align-self: start; font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--c-encre-douce); }
+  table.calendrier tr.ligne-seance td:nth-child(2)::before { content: "Séance "; }
+  table.calendrier tr:not(.ligne-seance) td:nth-child(2) { display: none; }
+  table.calendrier td:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+  table.calendrier tr.ligne-epreuve { background: var(--c-soleil-doux); }
+  table.calendrier tr.ligne-en-cours { background: var(--c-surface-douce); box-shadow: inset 4px 0 0 var(--c-primaire); }
+  table.calendrier tr.ligne-en-cours td:last-child::after { display: table; margin: .3rem 0 0; }
+}
+
+// ================= Formules (MathJax 4) =================
+mjx-container { color: inherit; }
+// Formule courte (marquée par outils/site.lua) : jamais coupée en fin de ligne.
+.math-court mjx-container, .math-court mjx-break { white-space: nowrap !important; }
+// Dans un tableau, une formule ne se coupe pas : coupée, « 4,50 ÷ 3 = 1,50 × 5 = 7,50 » ressemblait au
+// calcul « une étape par ligne » qu'elle sert justement à déconseiller. Le tableau défile au besoin.
+td mjx-container:not([display="true"]) mjx-break, th mjx-container:not([display="true"]) mjx-break { white-space: nowrap !important; }
+td mjx-container:not([display="true"]), th mjx-container:not([display="true"]) { white-space: nowrap; }
+// Formule suivie d'un point ou d'une virgule : la ponctuation ne part jamais seule à la ligne.
+.math-ponct { white-space: nowrap; }
+// Coupures permises, formule par formule (data-coupe posé par theme/apres-corps.html) :
+// 0 aucune, 1 devant « = », 2 aussi devant « + » et « − » du premier niveau, 3 partout.
+mjx-container[data-coupe] mjx-break { white-space: nowrap !important; }
+mjx-container[data-coupe="1"] mjx-break.br-rel,
+mjx-container[data-coupe="2"] mjx-break.br-rel,
+mjx-container[data-coupe="2"] mjx-break.br-som,
+mjx-container[data-coupe="3"] mjx-break { white-space: normal !important; }
+
+// Résolution d'équation (« aligned » transformé par outils/site.lua) : une grille alignée sur le « = »,
+// la note à droite sur ordinateur, sous l'étape sur téléphone.
+.resolution {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  justify-content: center;
+  align-items: baseline;
+  row-gap: .5rem;
+  margin: 1.1rem 0;
+  overflow-x: auto;
+  > div { min-width: 0; }
+  .res-g { grid-column: 1; justify-self: end; }
+  .res-d { grid-column: 2; justify-self: start; }
+  .res-note {
+    grid-column: 2;
+    margin: -.3rem 0 .2rem .85rem;
+    padding-left: .55rem;
+    border-left: 2px solid var(--c-soleil);
+    color: var(--c-encre-douce);
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  mjx-container { margin: 0 !important; }
+}
+@media (min-width: 576px) {
+  .resolution {
+    grid-template-columns: max-content max-content minmax(0, max-content);
+    .res-note { grid-column: 3; align-self: center; margin: 0 0 0 1.6rem; }
+  }
+}
+// Plusieurs égalités d'une même ligne (« \qquad ») : côte à côte si elles tiennent, sinon l'une sous l'autre.
+.maths-cote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 2.5rem;
+  > .math { min-width: 0; max-width: 100%; }
+  mjx-container[display="true"] { margin: .35rem 0 !important; }
+}
+// Formule centrée : revient à la ligne (réglage MathJax dans theme/en-tete.html) ; sinon, défile dans son cadre.
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .35rem 0; }
+// Une fraction dans le texte : un peu d'air au-dessus et au-dessous, pour ne pas toucher les lignes voisines.
+// (Seule la ligne qui la contient s'agrandit ; le reste du paragraphe garde son interligne.)
+// Seulement en haut et en bas : les marges gauche et droite portent l'espace autour de « = » et « + ».
+mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom: .3em; }
+
+// ================= Navigation entre séances (bas de page) =================
+.page-navigation {
+  gap: .75rem;
+  @media (max-width: 575.98px) { flex-direction: column; }
+  .nav-page { flex: 1 1 0; min-width: 0; }
+  .nav-page a, .nav-page .nav-page-text { white-space: normal; overflow-wrap: anywhere; }
+  .nav-page a {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 52px;
+    padding: .8rem 1rem;
+    border-radius: 14px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-ligne);
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .nav-page-next a { justify-content: flex-end; text-align: right; }
+  .nav-page a, .nav-page a .nav-page-text { color: var(--c-encre); }
+  .nav-page a .bi { color: var(--c-primaire); }
+  .nav-page a:hover { border-color: var(--c-primaire); .nav-page-text { color: var(--c-primaire-fort); } }
+}
+
+// ================= Pied de page =================
+.nav-footer { border-top: 1px solid var(--c-ligne); color: var(--c-encre-douce); }
+// Sur ordinateur, le pied de page suit la colonne du texte au lieu de coller aux bords de la fenêtre.
+@media (min-width: 992px) {
+  .nav-footer { max-width: 810px; margin-left: auto; margin-right: auto; padding-left: 16px; padding-right: 16px; }
+}
+.nav-footer p { margin: 0; }
+// Sur ordinateur et tablette : deux textes courts, chacun sur une ligne (« imprimer. » ne reste plus seul).
+@media (min-width: 768px) {
+  .nav-footer { flex-wrap: nowrap; gap: 1.5rem; }
+  .nav-footer-center { display: none; }
+  .nav-footer-left, .nav-footer-right { flex: 0 1 auto; text-wrap: balance; }
+}
+// La colonne du milieu est vide : sur téléphone, elle ne laisse plus un grand blanc sous le pied de page.
+@media (max-width: 767.98px) {
+  .nav-footer { padding: 1rem 16px 1.2rem; gap: .35rem; min-height: 0; }
+  .nav-footer-center { display: none; }
+  .nav-footer-left, .nav-footer-right { margin: 0 !important; }
+}
+
+// ================= Cartes et boutons (accueil, pages Séances et Parcours) =================
+.carte {
+  position: relative;
+  border-radius: 20px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  box-shadow: var(--ombre);
+  padding: 1.15rem 1.2rem 1.2rem;
+  overflow: hidden;
+  > :last-child { margin-bottom: 0; }
+}
+#quarto-document-content .carte-titre {
+  margin: 0 0 .35rem;
+  font-family: $texte;
+  font-size: .8125rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-encre-douce);
+  &::before { display: none; }
+}
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 48px;
+  padding: .55rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 650;
+  text-decoration: none !important;
+  background: var(--c-primaire);
+  color: var(--c-sur-primaire) !important;
+  &:hover { background: var(--c-primaire-fort); }
+}
+.bouton-discret {
+  background: transparent;
+  color: var(--c-primaire) !important;
+  box-shadow: inset 0 0 0 1.5px var(--c-primaire);
+  &:hover { background: var(--c-surface-douce); color: var(--c-primaire-fort) !important; }
+}
+.badge-estimation {
+  display: inline-block;
+  padding: .1rem .6rem;
+  border-radius: 99px;
+  border: 1.5px dashed var(--c-encre-douce);
+  color: var(--c-encre-douce);
+  font-family: $texte;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: .12em;
+}
+
+// ================= Accueil =================
+.accueil { margin-top: .5rem; }
+.accueil-hero { padding: .5rem 0 1.2rem; }
+.accueil-hero .surtitre { color: var(--c-accent-texte); }
+#quarto-document-content .accueil-titre {
+  margin: 0 0 .7rem;
+  font-size: clamp(2.1rem, 1.5rem + 3.4vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  &::before { display: none; }
+  .soleil-mot { color: var(--c-primaire); }
+}
+.accueil-intro { font-size: 1.06rem; color: var(--c-encre-douce); max-width: 36rem; margin: 0; }
+.accueil-hero-court { padding-bottom: .4rem; }
+
+.grille-accueil {
+  display: grid;
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+  // Dans le HTML, la prochaine séance vient d'abord (c'est elle qu'on cherche sur téléphone) ;
+  // sur ordinateur, le compte à rebours reprend la colonne de gauche.
+  // La carte « prochaine séance » garde sa hauteur : étirée à celle du compte à rebours, elle paraissait vide.
+  @media (min-width: 900px) { grid-template-columns: 1.05fr 1fr; align-items: start; .compte { order: -1; } }
+}
+
+// Compte à rebours : un soleil qui se lève dans l'angle.
+.compte {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c-soleil) 34%, transparent) 0%, transparent 55%),
+    linear-gradient(160deg, var(--c-surface) 40%, var(--c-surface-douce) 100%);
+}
+.compte-soleil {
+  position: absolute;
+  right: -28px;
+  top: -28px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-soleil) 0 45%, transparent 46%),
+              repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c-soleil) 55%, transparent) 0 6deg, transparent 6deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+  mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+  opacity: .9;
+}
+.compte-nombre {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  margin: .1rem 0 .1rem;
+  padding-right: 4.5rem;
+  font-family: $titres;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.compte-nombre [data-jours] {
+  font-size: clamp(2.6rem, 2rem + 3vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--c-primaire);
+}
+.compte.est-calcule .compte-nombre [data-jours] { font-size: clamp(3.6rem, 2.8rem + 4vw, 4.8rem); letter-spacing: -0.04em; }
+.compte-unite { font-size: 1.25rem; font-weight: 700; }
+.compte-quoi { margin: .25rem 0 .1rem; font-weight: 650; font-size: 1.05rem; }
+.compte-date { margin: 0 0 .9rem; color: var(--c-encre-douce); }
+.compte-avant {
+  margin: 0;
+  padding-top: .85rem;
+  border-top: 1px dashed var(--c-ligne);
+  font-size: .9375rem;
+  color: var(--c-encre-douce);
+  p { margin: .45rem 0 0; }
+  strong { color: var(--c-encre); }
+  .compte-avant-titre { display: block; color: var(--c-encre); }
+  .compte-avant-note { display: block; margin-top: .15rem; }
+}
+.compte-avant.est-proche {
+  margin: 0 -.5rem;
+  padding: .75rem .75rem .8rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--c-soleil-doux);
+  .badge-estimation { border-color: var(--c-encre); color: var(--c-encre); }
+}
+
+// Prochaine séance
+.prochaine { display: flex; flex-direction: column; }
+.prochaine-quand { margin: 0 0 .2rem; font-weight: 650; color: var(--c-accent-texte); }
+#quarto-document-content .prochaine-titre {
+  margin: .1rem 0 .35rem;
+  padding: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  &::before { display: none; }
+}
+.prochaine-meta { display: flex; gap: .5rem; align-items: center; color: var(--c-encre-douce); margin: 0 0 1rem; font-size: .95rem; }
+// Les boutons suivent le titre ; le mot du bloc ferme la carte, sous un filet.
+.prochaine-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.prochaine-actions:last-child, .prochaine-actions:has(+ .prochaine-mot[hidden]) { margin-bottom: 0; }
+.prochaine-mot { margin: 0; padding-top: .8rem; border-top: 1px dashed var(--c-ligne); font-size: .9375rem; color: var(--c-encre-douce); }
+.lien-entrainement { font-weight: 650; white-space: nowrap; .bi { font-size: .8em; } }
+
+// Parcours A → E
+.parcours { margin-top: 1rem; }
+.parcours-entete { display: flex; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; flex-wrap: wrap; }
+#quarto-document-content .parcours-entete h2 { margin: 0; font-size: 1.3rem; &::before { display: none; } }
+.parcours-titre { margin: 0; font-family: $titres; font-size: 1.2rem; font-weight: 700; }
+.parcours-compte { margin: 0; color: var(--c-encre-douce); font-size: .95rem; strong { color: var(--c-encre); font-size: 1.1rem; } }
+.jauge {
+  position: relative;
+  height: 12px;
+  margin: .8rem 0 1.1rem;
+  border-radius: 99px;
+  background: var(--c-pas-vide);
+  overflow: hidden;
+}
+.jauge-remplie {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-bloc-A), var(--c-bloc-C) 55%, var(--c-bloc-E));
+  background-size: 100% 100%;
+}
+.blocs { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.bloc {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  grid-template-areas: "puce nom compte" "puce pas pas";
+  column-gap: .7rem;
+  row-gap: .3rem;
+  align-items: center;
+  @media (min-width: 700px) {
+    grid-template-columns: 1.6rem 17rem 1fr auto;
+    grid-template-areas: "puce nom pas compte";
+  }
+  .puce-bloc { grid-area: puce; align-self: start; margin-top: .05rem; }
+  .bloc-nom { grid-area: nom; font-weight: 600; line-height: 1.25; font-size: .95rem; }
+  .bloc-compte { grid-area: compte; color: var(--c-encre-douce); font-size: .875rem; font-variant-numeric: tabular-nums; }
+  .pas-liste { grid-area: pas; display: flex; gap: 4px; }
+}
+.bloc-etat:not(:empty) {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: 0 .5rem;
+  border-radius: 99px;
+  background: var(--c-surface-douce);
+  color: var(--c-accent-texte);
+  font-size: .75rem;
+  font-weight: 750;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  vertical-align: .1rem;
+  white-space: nowrap;
+}
+.bloc[data-etat="fini"] .bloc-etat { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); }
+.bloc[data-etat="a-suivre"] .bloc-etat { background: transparent; box-shadow: inset 0 0 0 1px var(--c-ligne); color: var(--c-encre-douce); }
+.pas {
+  flex: 1 1 0;
+  max-width: 2.2rem;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--c-pas-vide);
+}
+.pas.est-faite { background: var(--c-bloc); }
+.pas.est-en-cours { background: color-mix(in srgb, var(--c-bloc) 35%, var(--c-surface)); box-shadow: inset 0 0 0 2px var(--c-primaire); }
+.arrivee { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 0; padding-top: .8rem; border-top: 1px dashed var(--c-ligne); color: var(--c-encre-douce); font-size: .9375rem; }
+.arrivee .bi { color: var(--c-soleil); font-size: 1.2rem; }
+.parcours-progression { margin: 1.4rem 0 1.6rem; }
+
+// Cartes de séance : toute la ligne principale est un lien ; la colonne PDF est une cible à part.
+#quarto-document-content .titre-section-accueil { margin-top: 2.2rem; }
+.seances { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.seance {
+  border-radius: 16px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  overflow: hidden;
+  &[hidden] { display: none; }
+}
+.seance-ligne { display: grid; grid-template-columns: 1fr auto; align-items: stretch; }
+.seance-lien {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+  min-height: 72px;
+  padding: .8rem .9rem;
+  color: var(--c-encre) !important;
+  text-decoration: none !important;
+}
+a.seance-lien:hover .seance-titre { color: var(--c-primaire-fort); text-decoration: underline; text-decoration-thickness: 2px; }
+.seance-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: var(--c-surface-douce);
+  background: color-mix(in srgb, var(--c-bloc) 22%, var(--c-surface));
+  color: var(--c-encre);
+  font-family: $titres;
+  font-weight: 800;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.seance-texte { display: flex; flex-direction: column; min-width: 0; }
+.seance-meta { font-size: .875rem; color: var(--c-encre-douce); line-height: 1.35; }
+.seance-statut { font-weight: 700; }
+.seance-titre { font-family: $titres; font-weight: 700; font-size: 1.08rem; line-height: 1.3; margin-top: .1rem; }
+.seance-bientot { font-size: .875rem; color: var(--c-encre-douce); margin-top: .1rem; }
+.seance-pdf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 4.6rem;            // même largeur pour « PDF » et « Corrigé PDF » : les colonnes restent alignées
+  flex: none;
+  border-left: 1px solid var(--c-ligne);
+  color: var(--c-primaire) !important;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-decoration: none !important;
+  .bi { font-size: 1.35rem; line-height: 1; }
+  &:hover { background: var(--c-surface-douce); color: var(--c-primaire-fort) !important; }
+}
+// « Corrigé PDF » tient sur deux lignes : de l'air au-dessus et au-dessous, pour ne pas toucher les filets.
+.seance-pdf-corrige {
+  color: var(--c-sarcelle) !important;
+  text-align: center;
+  line-height: 1.15;
+  padding: .55rem .3rem;
+  gap: 3px;
+  .bi { font-size: 1.2rem; }
+  span { max-width: 4.2rem; }
+}
+.seance-extra {
+  border-top: 1px solid var(--c-ligne);
+  .seance-lien { min-height: 52px; padding: .55rem .9rem .55rem 4.75rem; gap: .5rem; font-weight: 650; color: var(--c-primaire) !important; }
+  .seance-lien:hover span { text-decoration: underline; color: var(--c-primaire-fort); }
+  .seance-lien .bi { color: var(--c-sarcelle); font-size: 1.1rem; }
+}
+.seance.est-faite .seance-statut { color: var(--c-sarcelle); }
+.seance.est-faite .seance-num { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); }
+.seance.est-en-cours { border-color: var(--c-primaire); box-shadow: 0 0 0 1px var(--c-primaire), var(--ombre); }
+.seance.est-en-cours .seance-statut { color: var(--c-accent-texte); }
+.seance.sans-fiche { background: transparent; border-style: dashed; }
+.seance.sans-fiche .seance-titre { color: var(--c-encre-douce); }
+.seance.sans-fiche .seance-num { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-bloc) 60%, var(--c-ligne)); color: var(--c-encre-douce); }
+.seances-a-venir .seance-lien { min-height: 60px; padding-top: .6rem; padding-bottom: .6rem; }
+.seances-a-venir .seance-bientot, .seances-a-venir .est-a-venir .seance-statut { display: none; }
+.seances-intro, .seances-vide { color: var(--c-encre-douce); margin: -.4rem 0 .9rem; }
+.lien-tout { margin: 1rem 0 0; font-weight: 650; a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; } }
+
+// Contenu du README sous le tableau de bord : chaque section devient une carte.
+.readme-accueil { margin-top: 2rem; }
+#quarto-document-content .readme-accueil section.level2 {
+  margin-top: 1rem;
+  padding: 1.1rem 1.2rem .5rem;
+  border-radius: 20px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  > h2 { margin-top: 0; }
+}
+// « Les objectifs » : une carte par épreuve, tirée du texte du README.
+.epreuve {
+  margin: 0 0 1rem;
+  padding: .9rem 1rem .4rem;
+  border-radius: 14px;
+  background: var(--c-fond);
+  border: 1px solid var(--c-ligne);
+  > p:first-child > strong:first-child {
+    display: block;
+    margin-bottom: .25rem;
+    font-family: $titres;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  > p:first-child .badge-estimation { display: table; margin: .1rem 0 .45rem; }
+  ul { padding-left: 1.2rem; }
+}
+.epreuve-a-confirmer { border-style: dashed; }
+.barre-points {
+  display: flex;
+  gap: 4px;
+  margin: .3rem 0 .8rem;
+  font-size: .8125rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  span { flex-basis: 0; min-width: 3.5rem; padding: .4rem .6rem; border-radius: 8px; color: var(--c-encre); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barre-points-1 { background: var(--c-soleil-doux); }
+  .barre-points-2 { background: var(--c-surface-douce); box-shadow: inset 0 0 0 1px var(--c-ligne); }
+}
+
+// ================= Pages Parcours et Ressources =================
+// Le même en-tête que la page Séances (outils/site.lua), avec de l'air avant le texte.
+.en-tete-page { margin-bottom: 1.2rem; }
+// Ressources : une carte par lien (nom, description, site). Toute la carte est cliquable.
+.cartes-liens {
+  list-style: none;
+  margin: 1rem 0 1.8rem;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+  @media (min-width: 700px) { grid-template-columns: 1fr 1fr; }
+}
+.carte-lien {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1rem 1.1rem .9rem;
+  border-radius: 16px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-ligne);
+  border-top: 4px solid var(--c-soleil);
+  box-shadow: var(--ombre);
+  transition: border-color .15s ease;
+  &:hover { border-color: var(--c-primaire); border-top-color: var(--c-soleil); }
+  &:focus-within { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+}
+#quarto-document-content .carte-lien-nom {
+  font-family: $titres;
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--c-encre);
+  text-decoration: none;
+  &::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+  &:focus-visible { outline: none; }
+}
+#quarto-document-content .carte-lien:hover .carte-lien-nom { color: var(--c-primaire-fort); text-decoration: underline; text-decoration-thickness: 2px; }
+.carte-lien-desc { margin: 0; color: var(--c-encre-douce); font-size: .9375rem; line-height: 1.45; }
+.carte-lien-site {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: auto 0 0;
+  padding-top: .35rem;
+  color: var(--c-accent-texte);
+  font-size: .8125rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.carte-lien-pdf {
+  padding: 0 .45rem;
+  border-radius: 99px;
+  background: var(--c-surface-douce);
+  color: var(--c-encre);
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+// Pas d'ancre « # » sur les titres des cartes ni sur écran tactile (elles font passer les titres à la ligne).
+.prochaine-titre .anchorjs-link, .carte-titre .anchorjs-link, .parcours-entete .anchorjs-link,
+.accueil-titre .anchorjs-link, .titre-section-accueil .anchorjs-link { display: none !important; }
+@media (hover: none), (max-width: 767.98px) { .anchorjs-link { display: none !important; } }
+
+// Sommaire « Sur cette page »
+// Sur une fiche, le sommaire commençait par le titre de la page (le h1), les parties en retrait dessous :
+// on masque cette entrée en double et les parties remontent d'un niveau. (Avec la classe « unlisted »,
+// pandoc retirerait aussi les parties.)
+#TOC > ul > li:only-child:has(> ul) {
+  > a { display: none; }
+  > ul { display: block !important; padding-left: 0; margin-left: 0; }   // jamais replié : c'est le sommaire
+  > ul > li > a { padding-left: .6rem; }
+  > ul > li > ul > li > a { padding-left: 1.2em; }
+}
+#TOC .duree { display: none; }
+#TOC .num-section { font-size: .7rem; min-width: 1.5em; height: 1.5em; margin-right: .35em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+// Impression depuis le navigateur : rester sobre (le PDF reste la référence).
+@media print {
+  #quarto-header, .quarto-secondary-nav, #quarto-sidebar, #quarto-margin-sidebar, .page-navigation, .nav-footer,
+  .ligne-pdf, .onglets, .pdf-flottant, .puces-sections { display: none !important; }
+  body { background: #fff; color: #000; padding: 0 !important; }
+  .carte, .encart, #quarto-document-content section.essentiel { box-shadow: none !important; break-inside: avoid; }
+}

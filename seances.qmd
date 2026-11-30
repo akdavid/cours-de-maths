@@ -1,0 +1,29 @@
+---
+pagetitle: "Séances"
+toc: false
+page-navigation: false
+---
+
+<!--
+  Liste des séances, remplie au rendu par outils/site.lua : « En ligne » vient du journal du README
+  (fiches et PDF), « À venir » du calendrier de progression.md. Rien à mettre à jour ici.
+-->
+
+```{=html}
+<div class="page-seances">
+  <header class="accueil-hero accueil-hero-court">
+    <p class="surtitre">Maths · bac STMG 2027</p>
+    <h1 class="accueil-titre">Les séances</h1>
+    <p class="accueil-intro">Chaque fiche se lit ici et s’imprime en PDF. Le travail pour la semaine est à la fin de chaque fiche.</p>
+  </header>
+
+  <h2 class="titre-section-accueil">En ligne</h2>
+  <!--@seances-en-ligne-->
+
+  <h2 class="titre-section-accueil">À venir</h2>
+  <p class="seances-intro">D’après le calendrier&nbsp;: chaque fiche est mise en ligne avant sa séance.</p>
+  <!--@seances-a-venir-->
+  <p class="lien-tout"><a href="progression.html">Le calendrier, semaine par semaine <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+  <!--@donnees-->
+</div>
+```

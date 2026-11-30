@@ -1,0 +1,34 @@
+<!-- Réglages communs à toutes les pages. Aucune ressource externe en plus de MathJax (chargé par Quarto). -->
+<meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18120E" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Maths bac">
+<meta name="format-detection" content="telephone=no">
+<script>
+  // Un seul objet MathJax (un second l'écraserait). MathJax 4 :
+  // - lecture vocale des formules en français (VoiceOver), au lieu de l'anglais par défaut ;
+  // - une longue formule centrée revient à la ligne sur un « = » au lieu de déborder de l'écran ;
+  // - une fois les formules affichées, l'évènement « maths-prets » laisse theme/apres-corps.html
+  //   choisir où couper les formules du texte et vérifier la largeur des tableaux.
+  window.MathJax = {
+    options: { sre: { locale: "fr" } },
+    output: { displayOverflow: "linebreak" },
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          document.documentElement.classList.add("maths-prets");
+          document.dispatchEvent(new Event("maths-prets"));
+        });
+      }
+    }
+  };
+  // Dans l'appli iPhone (WKWebView), la navigation est native : l'appli ouvre le site avec
+  // ?appli=1 (ou un user-agent contenant « CoursMathsApp »), et la barre d'onglets du site s'efface.
+  (function () {
+    var dansAppli = /(?:^|[?&])appli=1(?:&|$)/.test(location.search) || /CoursMathsApp/.test(navigator.userAgent);
+    try {
+      if (dansAppli) sessionStorage.setItem("dans-appli", "1");
+      else dansAppli = sessionStorage.getItem("dans-appli") === "1";
+    } catch (e) {}
+    if (dansAppli) document.documentElement.classList.add("dans-appli");
+  })();
+</script>

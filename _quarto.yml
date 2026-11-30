@@ -1,52 +1,89 @@
 # Site web du cours, publié sur GitHub Pages par .github/workflows/site.yml.
 # Aperçu local : quarto preview   |   Génération : quarto render (dans _site/)
 # Seuls les fichiers listés dans « render » sont publiés : jamais prof/ ni CLAUDE.md.
+# Le style est dans theme/ (couleurs, polices, script du tableau de bord) ; la mise en forme des
+# pages vient de outils/site.lua et outils/calendrier.lua (HTML seulement : les PDF n'y passent pas).
 project:
   type: website
   output-dir: _site
+  # Après le rendu : extraits de la recherche lisibles (formules sans LaTeX brut), puis
+  # app/donnees.json, le contenu de l'app iPhone, tiré des mêmes Markdown (voir les scripts).
+  post-render:
+    - outils/recherche.lua
+    - outils/donnees-appli.lua
   render:
     - index.qmd
+    - seances.qmd
     - progression.md
     - ressources.md
+    - application.md
     - seances/*/*.md
   resources:
     - "seances/*/*.pdf"
+    - "images/*"
 
 lang: fr
 
 website:
-  title: "Cours de maths – bac STMG"
+  title: "Maths · bac STMG"
+  favicon: images/soleil.svg
   search: true
+  page-navigation: true
+  back-to-top-navigation: false
   navbar:
+    logo: images/soleil.svg
+    logo-alt: "Maths · bac STMG, accueil"
     left:
+      # Les icônes servent à la barre d'onglets du téléphone (créée par theme/apres-corps.html).
       - text: "Accueil"
+        icon: house-door
         href: index.qmd
-      - text: "Parcours et calendrier"
+      - text: "Parcours"
+        icon: signpost-split
         href: progression.md
       - text: "Séances"
-        href: seances/01-positionnement/test-positionnement.md
+        icon: journal-text
+        href: seances.qmd
       - text: "Ressources"
+        icon: bookmark
         href: ressources.md
-  # À chaque nouvelle séance, ajouter sa fiche ici.
+      - text: "Appli"
+        icon: phone
+        href: application.md
+  # À chaque nouvelle séance, ajouter sa fiche ici (et sa ligne au journal du README).
+  # Une fois la séance faite, écrire sa date exacte dans le journal (« 2/12/2026 » au lieu de
+  # « semaine du 30/11 ») : c'est ce qui la compte « faite » sur le site. L'app suit toute seule.
   sidebar:
     - title: "Séances"
       style: docked
       contents:
-        - text: "01 – Test de positionnement"
+        - text: "Toutes les séances"
+          href: seances.qmd
+        - text: "01 · Test de positionnement"
           href: seances/01-positionnement/test-positionnement.md
-        - text: "01 – Corrigé détaillé du test"
+        - text: "01 · Corrigé détaillé du test"
           href: seances/01-positionnement/corrige.md
-        - text: "02 – Division et nombres relatifs"
+        - text: "02 · Division et nombres relatifs"
           href: seances/02-division-relatifs/fiche.md
-        - text: "03 – Fractions et puissances de 10"
+        - text: "03 · Fractions et puissances de 10"
           href: seances/03-fractions-puissances/fiche.md
-        - text: "04 – Proportionnalité"
+        - text: "04 · Proportionnalité"
           href: seances/04-proportionnalite/fiche.md
+  page-footer:
+    left: "Cours de maths · bac STMG 2027"
+    right: "Chaque fiche existe aussi en PDF, à imprimer."
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [default, theme/commun.scss, theme/clair.scss]
+      dark: [default, theme/commun.scss, theme/sombre.scss]
+    # Suit le réglage clair/sombre de l'iPhone ; la bascule de la barre reste disponible.
+    respect-user-color-scheme: true
     toc: true
     toc-title: "Sur cette page"
+    toc-depth: 2
+    include-in-header: theme/en-tete.html
+    include-after-body: theme/apres-corps.html
     filters:
       - outils/site.lua

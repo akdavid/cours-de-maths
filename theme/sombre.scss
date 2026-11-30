@@ -1,0 +1,69 @@
+/*-- scss:defaults --*/
+// Mode sombre : brun très profond (pas de noir pur), mêmes teintes, éclaircies pour le contraste.
+$fond:          #18120E;
+$surface:       #221A15;
+$surface-douce: #2F231B;
+$encre:         #F6EEE6;   // 16,2:1 sur le fond
+$encre-douce:   #C9B6A6;   // 9,5:1 sur le fond
+$ligne:         #3A2D24;
+$primaire:      #FF9466;   // 8,6:1 sur le fond ; les boutons prennent un texte foncé (8,6:1)
+$primaire-fort: #FFB08C;
+$sur-primaire:  #18120E;
+$soleil:        #F7B84B;   // anneau de focus : 10,5:1 sur le fond
+$sarcelle:      #4CC9B7;
+$framboise:     #FF7D95;
+
+$body-bg: $fond;
+$body-color: $encre;
+$primary: $primaire;
+$secondary: $encre-douce;
+$success: $sarcelle;
+$danger: $framboise;
+$warning: $soleil;
+$link-color: $primaire;
+$border-color: $ligne;
+$headings-color: $encre;
+
+$navbar-bg: $fond;
+$navbar-fg: $encre;
+$navbar-hl: $primaire;
+$sidebar-bg: $fond;
+$sidebar-fg: $encre-douce;
+$footer-bg: $fond;
+$footer-fg: $encre-douce;
+$toc-color: $primaire;
+$toc-inactive-border: $ligne;
+$code-bg: $surface-douce;
+
+/*-- scss:rules --*/
+:root {
+  --c-fond: #{$fond};
+  --c-surface: #{$surface};
+  --c-surface-douce: #{$surface-douce};
+  --c-encre: #{$encre};
+  --c-encre-douce: #{$encre-douce};
+  --c-ligne: #{$ligne};
+  --c-primaire: #{$primaire};
+  --c-primaire-fort: #{$primaire-fort};
+  --c-sur-primaire: #{$sur-primaire};
+  --c-accent-texte: #{$primaire-fort};   // 8,6:1 sur la surface douce
+  --c-focus: #{$soleil};
+  --c-soleil: #{$soleil};
+  --c-soleil-doux: #3A2C14;              // encre dessus : 13:1
+  --c-sur-soleil: #18120E;
+  --c-sarcelle: #{$sarcelle};
+  --c-sarcelle-douce: #16302C;           // sarcelle dessus : 6,9:1
+  --c-framboise: #{$framboise};
+  --c-framboise-douce: #3A1C22;          // framboise dessus : 6,3:1
+  --c-sur-bloc-clair: #18120E;
+  --c-sur-bloc-fonce: #18120E;           // 4,75:1 sur D, 5,6:1 sur E (le blanc n'atteignait que 3,9 et 3,3)
+  --c-pas-vide: #3A2D24;
+  --c-bloc-0: #C9B6A6;
+  --c-bloc-A: #F2B441;
+  --c-bloc-B: #EE8B3A;
+  --c-bloc-C: #E8764A;
+  --c-bloc-D: #D9573A;
+  --c-bloc-E: #D66A8E;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -14px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}

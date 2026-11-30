@@ -1,6 +1,66 @@
 ---
 pagetitle: "Accueil"
 toc: false
+page-navigation: false
 ---
 
+<!--
+  Accueil du site. Les commentaires « @avant », « @parcours », « @seances »… du bloc HTML ci-dessous
+  sont remplacés au rendu par outils/site.lua, à partir de
+  progression.md (calendrier, blocs), du journal du README (fiches, PDF, séances faites) et de
+  ressources.md. Le compte à rebours et les statuts sont recalculés dans le navigateur avec la date
+  du jour (theme/apres-corps.html) : le site reste juste sans être régénéré.
+  Seule date écrite ici : l'épreuve anticipée du lundi 21 juin 2027 (date nationale, certaine).
+-->
+
+```{=html}
+<div class="accueil">
+  <header class="accueil-hero">
+    <p class="surtitre">Maths · bac STMG 2027</p>
+    <h1 class="accueil-titre">Cap sur le <span class="soleil-mot">21&nbsp;juin</span>.</h1>
+    <p class="accueil-intro">Une séance par semaine, un bloc après l’autre&nbsp;: on repart des bases et on va jusqu’aux sujets du bac. Ici, tu retrouves tes fiches, leurs corrigés, et tout le chemin déjà fait.</p>
+    <p class="lien-tout lien-appli"><a href="application.html"><i class="bi bi-phone" aria-hidden="true"></i> Aussi sur ton iPhone&nbsp;: l’app et comment l’installer</a></p>
+  </header>
+
+  <div class="grille-accueil">
+    <section class="carte prochaine" aria-labelledby="titre-prochaine" aria-live="polite" data-prochaine>
+      <h2 class="carte-titre" id="titre-prochaine" data-p-etiquette>Ta prochaine séance</h2>
+      <p class="prochaine-quand" data-p-quand></p>
+      <h3 class="prochaine-titre" data-p-titre>Le calendrier, semaine par semaine</h3>
+      <p class="prochaine-meta" data-p-meta>Toutes les séances jusqu’au 21&nbsp;juin sont sur la page Parcours.</p>
+      <div class="prochaine-actions" data-p-actions>
+        <a class="bouton" href="progression.html">Voir le parcours</a>
+      </div>
+      <p class="prochaine-mot" data-p-mot hidden></p>
+    </section>
+
+    <section class="carte compte" data-cible="2027-06-21" aria-labelledby="titre-compte">
+      <div class="compte-soleil" aria-hidden="true"></div>
+      <h2 class="carte-titre" id="titre-compte">Compte à rebours</h2>
+      <p class="compte-nombre"><span data-jours>21&nbsp;juin</span> <span class="compte-unite" data-jours-unite></span></p>
+      <p class="compte-quoi" data-jours-phrase>L’épreuve anticipée de maths</p>
+      <p class="compte-date">Lundi 21&nbsp;juin 2027, de 8&nbsp;h à 10&nbsp;h · 2&nbsp;heures, sans calculatrice</p>
+      <!--@avant-->
+    </section>
+  </div>
+
+  <section class="carte parcours" aria-labelledby="titre-parcours">
+    <div class="parcours-entete">
+      <h2 id="titre-parcours">Ton parcours, de A à E</h2>
+      <!--@compteur-->
+    </div>
+    <!--@jauge-->
+    <!--@parcours-->
+    <p class="arrivee"><i class="bi bi-sun-fill" aria-hidden="true"></i> <span>Arrivée&nbsp;: lundi 21&nbsp;juin 2027, l’épreuve anticipée. Chaque séance faite te rapproche du but.</span></p>
+  </section>
+
+  <h2 class="titre-section-accueil">Tes séances</h2>
+  <!--@seances-->
+  <p class="lien-tout"><a href="seances.html">Toutes les séances, et celles à venir <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+  <!--@donnees-->
+</div>
+```
+
+::: {#readme .readme-accueil}
 {{< include README.md >}}
+:::

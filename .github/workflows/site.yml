@@ -21,7 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Version figée : le style du site vise le HTML de Quarto 1.11 (barre de navigation, sommaire,
+      # MathJax 4). Avant de la changer, régénérer le site en local et vérifier les pages sur téléphone.
       - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
       - name: Générer le site
         run: quarto render
       - uses: actions/configure-pages@v5
