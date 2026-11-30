@@ -10,19 +10,17 @@ L'app **Maths STMG** met le cours dans ta poche : les automatismes à faire chaq
 - **Calendrier** : le parcours semaine par semaine, jusqu'aux deux épreuves.
 - **Un rappel par jour**, à l'heure que tu choisis, seulement si tu n'as pas encore fait tes automatismes.
 
-## L'installer, en 4 étapes
+## L'installer, en 3 étapes
 
-Il te faut un iPhone avec iOS 17 ou plus récent (Réglages → Général → Informations → Version d'iOS).
+Il te faut un iPhone avec iOS 17 ou plus récent (Réglages → Général → Informations → Version d'iOS). Fais tout depuis ton iPhone.
 
-1. Je t'envoie une **invitation par e-mail**, à l'adresse de ton identifiant Apple. Attends-la avant de commencer : elle peut mettre un jour ou deux à arriver, le temps qu'Apple vérifie l'app.
+1. Ouvre l'**App Store** et installe **TestFlight** (une icône bleue avec une hélice, éditeur : Apple).
 
-2. Sur ton iPhone, ouvre l'**App Store** et installe **TestFlight** (une icône bleue avec une hélice, éditeur : Apple).
+2. Ouvre ce lien sur ton iPhone : **[installer Maths STMG avec TestFlight](https://testflight.apple.com/join/DWr2yQRf)**. La page ouvre TestFlight : touche **Accepter**, puis **Installer**.
 
-3. Toujours sur ton iPhone, ouvre l'e-mail d'invitation et touche le bouton qui ouvre TestFlight. Dans TestFlight, touche **Accepter**, puis **Installer**.
+3. L'icône **Maths STMG** apparaît sur ton écran d'accueil, avec un petit point orange à côté du nom : c'est la marque des apps en test. Ouvre-la comme n'importe quelle app.
 
-4. L'icône **Maths STMG** apparaît sur ton écran d'accueil, avec un petit point orange à côté du nom : c'est la marque des apps en test. Ouvre-la comme n'importe quelle app.
-
-**Astuce.** Si le bouton de l'e-mail ne marche pas, l'e-mail donne aussi un code. Ouvre TestFlight, touche **Utiliser** (*Redeem* si l'iPhone est en anglais) en haut à droite, puis colle ce code.
+**Astuce.** Si tu lis cette page sur un ordinateur, envoie-toi le lien par message pour l'ouvrir sur ton iPhone : <https://testflight.apple.com/join/DWr2yQRf>. Si TestFlight dit que la version n'est pas encore disponible, c'est qu'Apple ne l'a pas encore validée : réessaie un peu plus tard.
 
 ## Au premier lancement
 
