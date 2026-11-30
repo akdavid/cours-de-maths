@@ -1,0 +1,9 @@
+# Fichiers propres à chaque utilisateur, créés par Xcode à l'ouverture du projet.
+xcuserdata/
+*.xcuserstate
+# Archives et exports TestFlight locaux.
+build/
+*.xcarchive
+*.ipa
+# Identifiant d'équipe Apple, lu par scripts/testflight.sh : jamais dans le dépôt public.
+equipe.local

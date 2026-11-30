@@ -1,0 +1,112 @@
+name: CoursDeMaths
+
+options:
+  bundleIdPrefix: io.github.akdavid
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # Équipe Apple vide dans le dépôt public : scripts/testflight.sh la passe à xcodebuild,
+    # lue dans ios/equipe.local (ignoré par git) ou dans la variable EQUIPE_APPLE.
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+
+targets:
+  CoursDeMaths:
+    type: application
+    platform: iOS
+    sources:
+      - path: CoursDeMaths
+        excludes:
+          - "**/.DS_Store"
+          - PrivacyInfo.xcprivacy
+      - path: CoursDeMaths/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: CoursDeMaths
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.akdavid.coursdemaths
+        # XcodeGen met « 1,2 » au niveau de chaque cible iOS : iPhone seulement.
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: CoursDeMaths/Info.plist
+      properties:
+        CFBundleDisplayName: Maths STMG
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations:
+          - fr
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: FondLancement
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+
+  CoursDeMathsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CoursDeMathsTests
+    dependencies:
+      - target: CoursDeMaths
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.akdavid.coursdemaths.tests
+        TARGETED_DEVICE_FAMILY: "1"
+
+  CoursDeMathsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CoursDeMathsUITests
+    dependencies:
+      - target: CoursDeMaths
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CoursDeMaths
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.akdavid.coursdemaths.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  CoursDeMaths:
+    build:
+      targets:
+        CoursDeMaths: all
+        CoursDeMathsTests: [test]
+        CoursDeMathsUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - CoursDeMaths
+      targets:
+        - CoursDeMathsTests
+        - CoursDeMathsUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

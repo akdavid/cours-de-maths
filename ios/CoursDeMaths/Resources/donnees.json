@@ -1,0 +1,4154 @@
+{
+  "version": 1,
+  "mis_a_jour": "2026-11-29",
+  "epreuves": [
+    {
+      "id": "ponctuelle",
+      "titre": "Évaluation ponctuelle de maths",
+      "date": "2027-05-26",
+      "date_confirmee": false,
+      "detail": "Fin mai, date à confirmer (le 26 mai en 2026)."
+    },
+    {
+      "id": "anticipee",
+      "titre": "Épreuve anticipée de maths",
+      "date": "2027-06-21",
+      "date_confirmee": true,
+      "detail": "Lundi 21 juin 2027, de 8 h à 10 h, sans calculatrice."
+    }
+  ],
+  "blocs": [
+    {
+      "id": "A",
+      "titre": "Calcul",
+      "nb_seances": 2
+    },
+    {
+      "id": "B",
+      "titre": "Proportions et calcul littéral",
+      "nb_seances": 4
+    },
+    {
+      "id": "C",
+      "titre": "Fonctions et statistiques",
+      "nb_seances": 3
+    },
+    {
+      "id": "D",
+      "titre": "Programme de première",
+      "nb_seances": 10
+    },
+    {
+      "id": "E",
+      "titre": "Préparation des épreuves",
+      "nb_seances": 6
+    }
+  ],
+  "seances": [
+    {
+      "numero": 1,
+      "titre": "Test de positionnement",
+      "bloc": null,
+      "semaine": "2026-11-29",
+      "page": "seances/01-positionnement/test-positionnement.html",
+      "pdf": "seances/01-positionnement/test-positionnement.pdf",
+      "documents": [
+        {
+          "titre": "Corrigé détaillé",
+          "page": "seances/01-positionnement/corrige.html",
+          "pdf": "seances/01-positionnement/corrige.pdf"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titre": "Division et nombres relatifs",
+      "bloc": "A",
+      "semaine": "2026-11-30",
+      "page": "seances/02-division-relatifs/fiche.html",
+      "pdf": "seances/02-division-relatifs/fiche.pdf",
+      "documents": []
+    },
+    {
+      "numero": 3,
+      "titre": "Fractions et puissances de 10",
+      "bloc": "A",
+      "semaine": "2026-12-07",
+      "page": "seances/03-fractions-puissances/fiche.html",
+      "pdf": "seances/03-fractions-puissances/fiche.pdf",
+      "documents": []
+    },
+    {
+      "numero": 4,
+      "titre": "Proportionnalité",
+      "bloc": "B",
+      "semaine": "2026-12-14",
+      "page": "seances/04-proportionnalite/fiche.html",
+      "pdf": "seances/04-proportionnalite/fiche.pdf",
+      "documents": []
+    },
+    {
+      "numero": 5,
+      "titre": "Pourcentages",
+      "bloc": "B",
+      "semaine": "2027-01-04",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 6,
+      "titre": "Calcul littéral",
+      "bloc": "B",
+      "semaine": "2027-01-11",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 7,
+      "titre": "Équations",
+      "bloc": "B",
+      "semaine": "2027-01-18",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 8,
+      "titre": "Fonctions",
+      "bloc": "C",
+      "semaine": "2027-01-25",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 9,
+      "titre": "Fonctions affines",
+      "bloc": "C",
+      "semaine": "2027-02-01",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 10,
+      "titre": "Statistiques",
+      "bloc": "C",
+      "semaine": "2027-02-08",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 11,
+      "titre": "Évolutions et coefficient multiplicateur",
+      "bloc": "D",
+      "semaine": "2027-02-22",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 12,
+      "titre": "Indices base 100",
+      "bloc": "D",
+      "semaine": "2027-03-01",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 13,
+      "titre": "Suites arithmétiques",
+      "bloc": "D",
+      "semaine": "2027-03-08",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 14,
+      "titre": "Suites géométriques",
+      "bloc": "D",
+      "semaine": "2027-03-15",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 15,
+      "titre": "Polynômes de degré 2 et 3",
+      "bloc": "D",
+      "semaine": "2027-03-22",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 16,
+      "titre": "Dérivation : nombre dérivé, tangente",
+      "bloc": "D",
+      "semaine": "2027-03-29",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 17,
+      "titre": "Dérivation : variations, extremums",
+      "bloc": "D",
+      "semaine": "2027-04-05",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 18,
+      "titre": "Tableaux croisés, statistiques à deux variables",
+      "bloc": "D",
+      "semaine": "2027-04-19",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 19,
+      "titre": "Probabilités conditionnelles",
+      "bloc": "D",
+      "semaine": "2027-04-26",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 20,
+      "titre": "Variables aléatoires",
+      "bloc": "D",
+      "semaine": "2027-05-03",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 21,
+      "titre": "Sujet type en conditions réelles",
+      "bloc": "E",
+      "semaine": "2027-05-10",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 22,
+      "titre": "Deuxième sujet, révisions ciblées",
+      "bloc": "E",
+      "semaine": "2027-05-17",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 23,
+      "titre": "Dernières révisions avant l'évaluation ponctuelle",
+      "bloc": "E",
+      "semaine": "2027-05-24",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 24,
+      "titre": "Sujet zéro de l'épreuve anticipée",
+      "bloc": "E",
+      "semaine": "2027-05-31",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 25,
+      "titre": "Sujet de juin 2026, automatismes chronométrés",
+      "bloc": "E",
+      "semaine": "2027-06-07",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    },
+    {
+      "numero": 26,
+      "titre": "Second sujet de juin 2026",
+      "bloc": "E",
+      "semaine": "2027-06-14",
+      "page": null,
+      "pdf": null,
+      "documents": []
+    }
+  ],
+  "marges": [
+    {
+      "semaine": "2026-12-21",
+      "titre": "Pause de Noël"
+    },
+    {
+      "semaine": "2026-12-28",
+      "titre": "Pause de Noël"
+    },
+    {
+      "semaine": "2027-02-15",
+      "titre": "Marge : vacances d'hiver ou rattrapage"
+    },
+    {
+      "semaine": "2027-04-12",
+      "titre": "Marge : vacances de printemps ou rattrapage"
+    }
+  ],
+  "notions": [
+    {
+      "id": "calcul-base",
+      "titre": "Calcul mental de base",
+      "seance": 1
+    },
+    {
+      "id": "division",
+      "titre": "Division sans poser",
+      "seance": 2
+    },
+    {
+      "id": "relatifs",
+      "titre": "Nombres relatifs",
+      "seance": 2
+    },
+    {
+      "id": "fractions",
+      "titre": "Fractions",
+      "seance": 3
+    },
+    {
+      "id": "puissances-10",
+      "titre": "Puissances de 10",
+      "seance": 3
+    },
+    {
+      "id": "proportionnalite",
+      "titre": "Proportionnalité",
+      "seance": 4
+    },
+    {
+      "id": "durees",
+      "titre": "Durées et heures décimales",
+      "seance": 4
+    },
+    {
+      "id": "pourcentages",
+      "titre": "Pourcentages",
+      "seance": 5
+    },
+    {
+      "id": "calcul-litteral",
+      "titre": "Calcul littéral",
+      "seance": 6
+    },
+    {
+      "id": "equations",
+      "titre": "Équations",
+      "seance": 7
+    },
+    {
+      "id": "fonctions",
+      "titre": "Fonctions",
+      "seance": 8
+    },
+    {
+      "id": "fonctions-affines",
+      "titre": "Fonctions affines",
+      "seance": 9
+    },
+    {
+      "id": "statistiques",
+      "titre": "Statistiques",
+      "seance": 10
+    },
+    {
+      "id": "evolutions",
+      "titre": "Évolutions et coefficient multiplicateur",
+      "seance": 11
+    },
+    {
+      "id": "indices",
+      "titre": "Indices base 100",
+      "seance": 12
+    },
+    {
+      "id": "suites-arithmetiques",
+      "titre": "Suites arithmétiques",
+      "seance": 13
+    },
+    {
+      "id": "suites-geometriques",
+      "titre": "Suites géométriques",
+      "seance": 14
+    },
+    {
+      "id": "second-degre",
+      "titre": "Polynômes de degré 2 et 3",
+      "seance": 15
+    },
+    {
+      "id": "derivation",
+      "titre": "Dérivation",
+      "seance": 16
+    },
+    {
+      "id": "tableaux-croises",
+      "titre": "Tableaux croisés",
+      "seance": 18
+    },
+    {
+      "id": "probabilites-conditionnelles",
+      "titre": "Probabilités conditionnelles",
+      "seance": 19
+    },
+    {
+      "id": "variables-aleatoires",
+      "titre": "Variables aléatoires",
+      "seance": 20
+    }
+  ],
+  "automatismes": [
+    {
+      "id": "calcul-base-01",
+      "notion": "calcul-base",
+      "enonce": "Calcule 7 × 8.",
+      "type": "nombre",
+      "reponse": "56",
+      "unite": null,
+      "choix": null,
+      "explication": "C'est la table de 7 (ou de 8) : 7 × 8 = 56.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-base-02",
+      "notion": "calcul-base",
+      "enonce": "Calcule 3,7 × 100.",
+      "type": "nombre",
+      "reponse": "370",
+      "unite": null,
+      "choix": null,
+      "explication": "Multiplier par 100, c'est décaler la virgule de deux rangs vers la droite, en ajoutant un zéro : 3,7 × 100 = 370.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-base-03",
+      "notion": "calcul-base",
+      "enonce": "Calcule 45 ÷ 1 000. Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,045",
+      "unite": null,
+      "choix": null,
+      "explication": "Diviser par 1 000, c'est décaler la virgule de trois rangs vers la gauche, en ajoutant des zéros : 45 ÷ 1 000 = 0,045.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-base-04",
+      "notion": "calcul-base",
+      "enonce": "Un pull coûte 60 €. Combien font 10 % de ce prix ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "6",
+      "unite": "€",
+      "choix": null,
+      "explication": "Prendre 10 %, c'est diviser par 10 : 60 ÷ 10 = 6. Cela fait 6 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-base-05",
+      "notion": "calcul-base",
+      "enonce": "Quel est le plus grand de ces nombres ?",
+      "type": "qcm",
+      "reponse": "2,9",
+      "unite": null,
+      "choix": [
+        "2,09",
+        "2,9",
+        "2,19",
+        "2,089"
+      ],
+      "explication": "Les quatre nombres ont la même partie entière, 2. Compare les dixièmes : 2,9 a 9 dixièmes, les autres 0 ou 1, donc 2,9 est le plus grand.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-base-06",
+      "notion": "calcul-base",
+      "enonce": "Calcule 5 + 3 × 4.",
+      "type": "nombre",
+      "reponse": "17",
+      "unite": null,
+      "choix": null,
+      "explication": "La multiplication passe avant l'addition : 3 × 4 = 12. Puis 5 + 12 = 17.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-07",
+      "notion": "calcul-base",
+      "enonce": "Un manteau à 85 € bénéficie d'une remise de 50 %. Quel est son nouveau prix ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "42,50",
+      "unite": "€",
+      "choix": null,
+      "explication": "Baisser de 50 %, c'est garder la moitié du prix : 85 ÷ 2 = 42,50. Le manteau coûte 42,50 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-08",
+      "notion": "calcul-base",
+      "enonce": "Calcule 0,4 × 0,3.",
+      "type": "nombre",
+      "reponse": "0,12",
+      "unite": null,
+      "choix": null,
+      "explication": "Calcule d'abord 4 × 3 = 12. Il y a deux chiffres après la virgule en tout (un dans 0,4 et un dans 0,3), donc 0,4 × 0,3 = 0,12.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-09",
+      "notion": "calcul-base",
+      "enonce": "Calcule (12 − 4) × 5 − 6.",
+      "type": "nombre",
+      "reponse": "34",
+      "unite": null,
+      "choix": null,
+      "explication": "Les parenthèses d'abord : 12 − 4 = 8. Puis la multiplication, 8 × 5 = 40, et enfin 40 − 6 = 34.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-10",
+      "notion": "calcul-base",
+      "enonce": "Une facture de 240 € augmente de 10 %. Quel est son nouveau montant ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "264",
+      "unite": "€",
+      "choix": null,
+      "explication": "10 % de 240 €, c'est 240 ÷ 10 = 24 €. Le nouveau montant est 240 + 24 = 264 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-11",
+      "notion": "calcul-base",
+      "enonce": "Range ces nombres du plus petit au plus grand : 0,5 ; 0,45 ; 0,405 ; 0,54.",
+      "type": "qcm",
+      "reponse": "0,405 < 0,45 < 0,5 < 0,54",
+      "unite": null,
+      "choix": [
+        "0,405 < 0,45 < 0,5 < 0,54",
+        "0,5 < 0,45 < 0,54 < 0,405",
+        "0,45 < 0,405 < 0,5 < 0,54",
+        "0,405 < 0,45 < 0,54 < 0,5"
+      ],
+      "explication": "Écris-les tous avec trois chiffres après la virgule : 0,500 ; 0,450 ; 0,405 ; 0,540. Il suffit alors de comparer 405 < 450 < 500 < 540.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-base-12",
+      "notion": "calcul-base",
+      "enonce": "Une entreprise emploie 240 salariés. 10 % d'entre eux sont cadres, et la moitié des autres salariés travaille à temps partiel. Combien de salariés travaillent à temps partiel ?",
+      "type": "nombre",
+      "reponse": "108",
+      "unite": null,
+      "choix": null,
+      "explication": "Les cadres : 240 ÷ 10 = 24. Les autres : 240 − 24 = 216, et la moitié de 216 fait 108.",
+      "difficulte": 3
+    },
+    {
+      "id": "calcul-base-13",
+      "notion": "calcul-base",
+      "enonce": "Calcule 18 − 6 ÷ 3 + 2 × 5.",
+      "type": "nombre",
+      "reponse": "26",
+      "unite": null,
+      "choix": null,
+      "explication": "Fais d'abord la division et la multiplication : 6 ÷ 3 = 2 et 2 × 5 = 10. Puis, de gauche à droite : 18 − 2 + 10 = 26.",
+      "difficulte": 3
+    },
+    {
+      "id": "calcul-base-14",
+      "notion": "calcul-base",
+      "enonce": "Lequel de ces calculs donne le plus grand résultat ?",
+      "type": "qcm",
+      "reponse": "(3 + 4) × 5",
+      "unite": null,
+      "choix": [
+        "3 + 4 × 5",
+        "(3 + 4) × 5",
+        "3 × 4 + 5",
+        "3 × (4 + 5)"
+      ],
+      "explication": "Avec les priorités, les résultats sont 3 + 20 = 23, puis 7 × 5 = 35, puis 12 + 5 = 17, puis 3 × 9 = 27. Le plus grand est donc (3 + 4) × 5, qui vaut 35.",
+      "difficulte": 3
+    },
+    {
+      "id": "division-01",
+      "notion": "division",
+      "enonce": "Calcule 84 ÷ 7.",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": null,
+      "choix": null,
+      "explication": "Cherche le nombre qui manque dans la multiplication : 7 × 12 = 84, donc 84 ÷ 7 = 12.",
+      "difficulte": 1
+    },
+    {
+      "id": "division-02",
+      "notion": "division",
+      "enonce": "Calcule 132 ÷ 12.",
+      "type": "nombre",
+      "reponse": "11",
+      "unite": null,
+      "choix": null,
+      "explication": "12 × 10 = 120, et il reste 132 − 120 = 12, soit encore une fois 12. Donc 132 ÷ 12 = 11.",
+      "difficulte": 1
+    },
+    {
+      "id": "division-03",
+      "notion": "division",
+      "enonce": "Trois amis partagent à parts égales une addition de 45 €. Combien paie chacun ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": "€",
+      "choix": null,
+      "explication": "45 ÷ 3 = 15, car 3 × 15 = 45. Chacun paie 15 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "division-04",
+      "notion": "division",
+      "enonce": "Calcule 9 ÷ 2. Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "4,5",
+      "unite": null,
+      "choix": null,
+      "explication": "9 = 2 × 4 + 1, et la moitié de 1 vaut 0,5. Donc 9 ÷ 2 = 4,5.",
+      "difficulte": 1
+    },
+    {
+      "id": "division-05",
+      "notion": "division",
+      "enonce": "Laquelle de ces divisions donne 25 ?",
+      "type": "qcm",
+      "reponse": "100 ÷ 4",
+      "unite": null,
+      "choix": [
+        "100 ÷ 4",
+        "100 ÷ 5",
+        "50 ÷ 5",
+        "75 ÷ 5"
+      ],
+      "explication": "4 × 25 = 100, donc 100 ÷ 4 = 25. Les autres divisions donnent 20, 10 et 15.",
+      "difficulte": 1
+    },
+    {
+      "id": "division-06",
+      "notion": "division",
+      "enonce": "Un abonnement coûte 7,50 € pour 3 mois. Combien coûte-t-il par mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "2,50",
+      "unite": "€",
+      "choix": null,
+      "explication": "Passe aux centimes : 7,50 € font 750 centimes, et 750 ÷ 3 = 250 centimes. Cela fait 2,50 € par mois.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-07",
+      "notion": "division",
+      "enonce": "Calcule 270 ÷ 15.",
+      "type": "nombre",
+      "reponse": "18",
+      "unite": null,
+      "choix": null,
+      "explication": "Multiplie les deux nombres par 2 : 270 ÷ 15 donne le même résultat que 540 ÷ 30, donc que 54 ÷ 3. Or 54 ÷ 3 = 18.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-08",
+      "notion": "division",
+      "enonce": "Calcule 7 ÷ 4. Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "1,75",
+      "unite": null,
+      "choix": null,
+      "explication": "7 = 4 × 1 + 3, et 3 ÷ 4 = 0,75 (trois quarts). Donc 7 ÷ 4 = 1,75.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-09",
+      "notion": "division",
+      "enonce": "Une assurance coûte 252 € par an, payés en 12 mensualités égales. Combien paie-t-on chaque mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "21",
+      "unite": "€",
+      "choix": null,
+      "explication": "12 × 20 = 240, et il reste 252 − 240 = 12, soit encore une fois 12. Donc 252 ÷ 12 = 21 : on paie 21 € par mois.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-10",
+      "notion": "division",
+      "enonce": "Calcule 360 ÷ 40.",
+      "type": "nombre",
+      "reponse": "9",
+      "unite": null,
+      "choix": null,
+      "explication": "Divise les deux nombres par 10 : 360 ÷ 40 donne le même résultat que 36 ÷ 4. Or 36 ÷ 4 = 9.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-11",
+      "notion": "division",
+      "enonce": "Quelle division donne le même résultat que 180 ÷ 12 ?",
+      "type": "qcm",
+      "reponse": "90 ÷ 6",
+      "unite": null,
+      "choix": [
+        "90 ÷ 6",
+        "180 ÷ 6",
+        "90 ÷ 12",
+        "360 ÷ 12"
+      ],
+      "explication": "Divise les deux nombres par 2 : 180 devient 90 et 12 devient 6, et le résultat ne change pas. Les deux divisions valent 15.",
+      "difficulte": 2
+    },
+    {
+      "id": "division-12",
+      "notion": "division",
+      "enonce": "Une entreprise partage une prime de 1 350 € à parts égales entre 6 salariés. Combien reçoit chacun ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "225",
+      "unite": "€",
+      "choix": null,
+      "explication": "6 × 200 = 1 200, il reste 1 350 − 1 200 = 150, et 150 ÷ 6 = 25. Chacun reçoit 200 + 25 = 225 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "division-13",
+      "notion": "division",
+      "enonce": "Un lot de 8 cartouches d'encre coûte 18 €. Quel est le prix d'une cartouche ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "2,25",
+      "unite": "€",
+      "choix": null,
+      "explication": "Divise les deux nombres par 2 : 18 ÷ 8 donne le même résultat que 9 ÷ 4. Or 9 ÷ 4 = 2,25, donc une cartouche coûte 2,25 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "division-14",
+      "notion": "division",
+      "enonce": "Pour calculer 4,8 ÷ 0,4 de tête, quel calcul donne le même résultat ?",
+      "type": "qcm",
+      "reponse": "48 ÷ 4",
+      "unite": null,
+      "choix": [
+        "48 ÷ 4",
+        "480 ÷ 4",
+        "4,8 ÷ 4",
+        "48 ÷ 40"
+      ],
+      "explication": "Multiplie les deux nombres par 10 : 4,8 devient 48 et 0,4 devient 4, et le résultat ne change pas. On obtient 48 ÷ 4 = 12.",
+      "difficulte": 3
+    },
+    {
+      "id": "relatifs-01",
+      "notion": "relatifs",
+      "enonce": "Calcule −7 + 3.",
+      "type": "nombre",
+      "reponse": "−4",
+      "unite": null,
+      "choix": null,
+      "explication": "Pars de −7 et monte de 3 sur la droite graduée : tu arrives à −4.",
+      "difficulte": 1
+    },
+    {
+      "id": "relatifs-02",
+      "notion": "relatifs",
+      "enonce": "Calcule 4 − 9.",
+      "type": "nombre",
+      "reponse": "−5",
+      "unite": null,
+      "choix": null,
+      "explication": "Pars de 4 et descends de 9 : après 4 pas tu es à 0, puis tu descends encore de 5. Tu arrives à −5.",
+      "difficulte": 1
+    },
+    {
+      "id": "relatifs-03",
+      "notion": "relatifs",
+      "enonce": "Calcule (−6) × (−5).",
+      "type": "nombre",
+      "reponse": "30",
+      "unite": null,
+      "choix": null,
+      "explication": "Deux facteurs négatifs : le produit est positif. Comme 6 × 5 = 30, le résultat est 30.",
+      "difficulte": 1
+    },
+    {
+      "id": "relatifs-04",
+      "notion": "relatifs",
+      "enonce": "Calcule (−54) ÷ 9.",
+      "type": "nombre",
+      "reponse": "−6",
+      "unite": null,
+      "choix": null,
+      "explication": "Signes contraires : le quotient est négatif. Comme 54 ÷ 9 = 6, le résultat est −6.",
+      "difficulte": 1
+    },
+    {
+      "id": "relatifs-05",
+      "notion": "relatifs",
+      "enonce": "Quel est le plus petit de ces nombres ?",
+      "type": "qcm",
+      "reponse": "−8",
+      "unite": null,
+      "choix": [
+        "−8",
+        "−3",
+        "0",
+        "−0,5"
+      ],
+      "explication": "Sur la droite graduée, −8 est le plus à gauche. Devoir 8 €, c'est pire que devoir 3 € ou 0,50 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "relatifs-06",
+      "notion": "relatifs",
+      "enonce": "Calcule −3 − (−8).",
+      "type": "nombre",
+      "reponse": "5",
+      "unite": null,
+      "choix": null,
+      "explication": "Soustraire −8, c'est ajouter 8 : −3 − (−8) = −3 + 8. Puis −3 + 8 = 5.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-07",
+      "notion": "relatifs",
+      "enonce": "Calcule 2 × (−6) + 9.",
+      "type": "nombre",
+      "reponse": "−3",
+      "unite": null,
+      "choix": null,
+      "explication": "La multiplication d'abord : 2 × (−6) = −12. Puis −12 + 9 = −3.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-08",
+      "notion": "relatifs",
+      "enonce": "Un compte bancaire est à −120 €. On y dépose 300 €, puis on paie un achat de 250 €. Quel est le nouveau solde ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "−70",
+      "unite": "€",
+      "choix": null,
+      "explication": "Après le dépôt : −120 + 300 = 180. Après l'achat : 180 − 250 = −70, donc le solde est de −70 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-09",
+      "notion": "relatifs",
+      "enonce": "Calcule 6 − 10 + 3 − 7.",
+      "type": "nombre",
+      "reponse": "−8",
+      "unite": null,
+      "choix": null,
+      "explication": "Regroupe les positifs, 6 + 3 = 9, et les négatifs, −10 − 7 = −17. Puis 9 − 17 = −8.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-10",
+      "notion": "relatifs",
+      "enonce": "Range ces nombres du plus petit au plus grand : −2 ; 3 ; −5 ; 0 ; −2,5.",
+      "type": "qcm",
+      "reponse": "−5 < −2,5 < −2 < 0 < 3",
+      "unite": null,
+      "choix": [
+        "−5 < −2,5 < −2 < 0 < 3",
+        "−2 < −2,5 < −5 < 0 < 3",
+        "−5 < −2 < −2,5 < 0 < 3",
+        "0 < −2 < −2,5 < 3 < −5"
+      ],
+      "explication": "Plus un nombre négatif est loin de 0, plus il est petit : −5 < −2,5 < −2. Viennent ensuite 0, puis 3.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-11",
+      "notion": "relatifs",
+      "enonce": "Sans calculer, quel est le signe de (−7) × 3 × (−2) × (−1) ?",
+      "type": "qcm",
+      "reponse": "Négatif",
+      "unite": null,
+      "choix": [
+        "Négatif",
+        "Positif",
+        "Nul",
+        "Ça dépend de l'ordre des facteurs"
+      ],
+      "explication": "Il y a trois facteurs négatifs, un nombre impair : le produit est négatif. Pour vérifier, 7 × 3 × 2 × 1 = 42, et le produit vaut −42.",
+      "difficulte": 2
+    },
+    {
+      "id": "relatifs-12",
+      "notion": "relatifs",
+      "enonce": "Une entreprise a fait un résultat de +2 400 € en janvier, de −3 100 € en février et de −500 € en mars. Quel est son résultat total sur ces trois mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "−1200",
+      "unite": "€",
+      "choix": null,
+      "explication": "Les pertes s'ajoutent : −3 100 − 500 = −3 600. Puis 2 400 − 3 600 = −1 200 : l'entreprise a perdu 1 200 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "relatifs-13",
+      "notion": "relatifs",
+      "enonce": "Calcule −8 + 2 × (−3) − (−12) ÷ 4.",
+      "type": "nombre",
+      "reponse": "−11",
+      "unite": null,
+      "choix": null,
+      "explication": "Fais d'abord le produit et le quotient : 2 × (−3) = −6 et (−12) ÷ 4 = −3. Il reste −8 + (−6) − (−3), c'est-à-dire −8 − 6 + 3 = −11.",
+      "difficulte": 3
+    },
+    {
+      "id": "relatifs-14",
+      "notion": "relatifs",
+      "enonce": "Sur quatre mois, le solde d'un compte a varié de −150 €, +80 €, −210 € et +40 €. Quelle est la variation moyenne par mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "−60",
+      "unite": "€",
+      "choix": null,
+      "explication": "Les hausses font 80 + 40 = 120 et les baisses −150 − 210 = −360, donc le total vaut 120 − 360 = −240. La moyenne est −240 ÷ 4 = −60 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "fractions-01",
+      "notion": "fractions",
+      "enonce": "Quelle est la forme irréductible de 18/24 ?",
+      "type": "qcm",
+      "reponse": "3/4",
+      "unite": null,
+      "choix": [
+        "3/4",
+        "9/12",
+        "6/8",
+        "2/3"
+      ],
+      "explication": "18 et 24 sont divisibles par 6 : 18 ÷ 6 = 3 et 24 ÷ 6 = 4. Comme 3 et 4 n'ont plus de diviseur commun, 18/24 = 3/4 est irréductible.",
+      "difficulte": 1
+    },
+    {
+      "id": "fractions-02",
+      "notion": "fractions",
+      "enonce": "Calcule 2/7 + 3/7. Donne le résultat sous forme de fraction.",
+      "type": "nombre",
+      "reponse": "5/7",
+      "unite": null,
+      "choix": null,
+      "explication": "Les dénominateurs sont égaux, donc tu additionnes seulement les numérateurs : 2 + 3 = 5. Ainsi 2/7 + 3/7 = 5/7.",
+      "difficulte": 1
+    },
+    {
+      "id": "fractions-03",
+      "notion": "fractions",
+      "enonce": "Donne l'écriture décimale de 3/4.",
+      "type": "nombre",
+      "reponse": "0,75",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu multiplies le numérateur et le dénominateur par 25 : 3/4 = 75/100. Donc 3/4 = 0,75.",
+      "difficulte": 1
+    },
+    {
+      "id": "fractions-04",
+      "notion": "fractions",
+      "enonce": "Calcule 2/3 × 5/7. Donne le résultat sous forme de fraction.",
+      "type": "nombre",
+      "reponse": "10/21",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu multiplies les numérateurs entre eux et les dénominateurs entre eux : 2 × 5 = 10 et 3 × 7 = 21. Donc 2/3 × 5/7 = 10/21.",
+      "difficulte": 1
+    },
+    {
+      "id": "fractions-05",
+      "notion": "fractions",
+      "enonce": "Un salarié gagne 1 800 € par mois et consacre 1/3 de son salaire au loyer. Combien paie-t-il de loyer, en euros ?",
+      "type": "nombre",
+      "reponse": "600",
+      "unite": "€",
+      "choix": null,
+      "explication": "Prendre 1/3 d'une quantité, c'est la diviser par 3 : 1 800 ÷ 3 = 600. Le loyer est donc de 600 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "fractions-06",
+      "notion": "fractions",
+      "enonce": "Calcule 1/2 + 1/3. Donne le résultat sous forme de fraction.",
+      "type": "nombre",
+      "reponse": "5/6",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu mets les deux fractions au dénominateur 6 : 1/2 = 3/6 et 1/3 = 2/6. Donc 1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-07",
+      "notion": "fractions",
+      "enonce": "Calcule 5/6 − 1/4. Donne le résultat sous forme de fraction.",
+      "type": "nombre",
+      "reponse": "7/12",
+      "unite": null,
+      "choix": null,
+      "explication": "Le dénominateur commun est 12 : 5/6 = 10/12 et 1/4 = 3/12. Donc 5/6 − 1/4 = 10/12 − 3/12 = 7/12.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-08",
+      "notion": "fractions",
+      "enonce": "Une entreprise compte 240 salariés, dont les 3/8 travaillent à temps partiel. Combien de salariés travaillent à temps partiel ?",
+      "type": "nombre",
+      "reponse": "90",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu divises d'abord par 8 : 240 ÷ 8 = 30. Puis tu multiplies par 3 : 30 × 3 = 90 salariés.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-09",
+      "notion": "fractions",
+      "enonce": "Exprime 7/20 en pourcentage.",
+      "type": "nombre",
+      "reponse": "35",
+      "unite": "%",
+      "choix": null,
+      "explication": "Tu multiplies le numérateur et le dénominateur par 5 : 7/20 = 35/100. Donc 7/20 = 35 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-10",
+      "notion": "fractions",
+      "enonce": "Quelle est la plus grande de ces fractions ?",
+      "type": "qcm",
+      "reponse": "3/4",
+      "unite": null,
+      "choix": [
+        "3/4",
+        "2/3",
+        "5/8",
+        "7/12"
+      ],
+      "explication": "Mets tout au dénominateur 24 : 3/4 = 18/24, 2/3 = 16/24, 5/8 = 15/24 et 7/12 = 14/24. La plus grande est donc 3/4.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-11",
+      "notion": "fractions",
+      "enonce": "Laquelle de ces égalités est vraie ?",
+      "type": "qcm",
+      "reponse": "2/3 × 3/4 = 1/2",
+      "unite": null,
+      "choix": [
+        "2/3 × 3/4 = 1/2",
+        "1/2 + 1/3 = 2/5",
+        "2 × 3/5 = 6/10",
+        "3/4 ÷ 2 = 3/2"
+      ],
+      "explication": "2/3 × 3/4 = 6/12, et 6/12 = 1/2 : cette égalité est vraie. Les autres sont fausses, car 1/2 + 1/3 = 5/6, 2 × 3/5 = 6/5 et 3/4 ÷ 2 = 3/8.",
+      "difficulte": 2
+    },
+    {
+      "id": "fractions-12",
+      "notion": "fractions",
+      "enonce": "Un article coûte 45 €. Le magasin accorde une remise des 2/5 du prix. Quel est le nouveau prix, en euros ?",
+      "type": "nombre",
+      "reponse": "27",
+      "unite": "€",
+      "choix": null,
+      "explication": "Après une remise des 2/5, il reste 3/5 du prix. 45 ÷ 5 = 9, puis 9 × 3 = 27, donc le nouveau prix est 27 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "fractions-13",
+      "notion": "fractions",
+      "enonce": "Une entreprise consacre 1/4 de son budget aux salaires et 1/3 au loyer. Quelle fraction du budget reste-t-il ? Donne le résultat sous forme de fraction.",
+      "type": "nombre",
+      "reponse": "5/12",
+      "unite": null,
+      "choix": null,
+      "explication": "Salaires et loyer représentent 1/4 + 1/3 = 3/12 + 4/12 = 7/12 du budget. Il reste 12/12 − 7/12 = 5/12.",
+      "difficulte": 3
+    },
+    {
+      "id": "fractions-14",
+      "notion": "fractions",
+      "enonce": "Dans un lycée, les 3/5 des élèves sont en voie technologique. Parmi eux, 1/3 sont en STMG. Quelle fraction des élèves du lycée est en STMG ? Donne la fraction irréductible.",
+      "type": "nombre",
+      "reponse": "1/5",
+      "unite": null,
+      "choix": null,
+      "explication": "Prendre 1/3 des 3/5, c'est multiplier : 1/3 × 3/5 = 3/15. En simplifiant par 3, tu obtiens 1/5.",
+      "difficulte": 3
+    },
+    {
+      "id": "puissances-10-01",
+      "notion": "puissances-10",
+      "enonce": "Donne l'écriture décimale de 10⁻³.",
+      "type": "nombre",
+      "reponse": "0,001",
+      "unite": null,
+      "choix": null,
+      "explication": "10⁻³ = 1 ÷ 10³ = 1 ÷ 1 000 = 0,001. Le 1 est au troisième rang après la virgule.",
+      "difficulte": 1
+    },
+    {
+      "id": "puissances-10-02",
+      "notion": "puissances-10",
+      "enonce": "Calcule 3,7 × 10³.",
+      "type": "nombre",
+      "reponse": "3700",
+      "unite": null,
+      "choix": null,
+      "explication": "10³ = 1 000 : multiplier par 1 000, c'est décaler la virgule de 3 rangs vers la droite. Donc 3,7 × 10³ = 3 700.",
+      "difficulte": 1
+    },
+    {
+      "id": "puissances-10-03",
+      "notion": "puissances-10",
+      "enonce": "Calcule 254 ÷ 10².",
+      "type": "nombre",
+      "reponse": "2,54",
+      "unite": null,
+      "choix": null,
+      "explication": "10² = 100 : diviser par 100, c'est décaler la virgule de 2 rangs vers la gauche. Donc 254 ÷ 10² = 2,54.",
+      "difficulte": 1
+    },
+    {
+      "id": "puissances-10-04",
+      "notion": "puissances-10",
+      "enonce": "Quelle puissance de 10 est égale à un milliard ?",
+      "type": "qcm",
+      "reponse": "10⁹",
+      "unite": null,
+      "choix": [
+        "10⁹",
+        "10⁶",
+        "10¹²",
+        "10⁸"
+      ],
+      "explication": "Un milliard s'écrit 1 000 000 000 : un 1 suivi de 9 zéros. Donc 1 milliard = 10⁹.",
+      "difficulte": 1
+    },
+    {
+      "id": "puissances-10-05",
+      "notion": "puissances-10",
+      "enonce": "Un salaire annuel est de 2,5 × 10⁴ euros. Écris ce montant en euros, sans puissance de 10.",
+      "type": "nombre",
+      "reponse": "25000",
+      "unite": "€",
+      "choix": null,
+      "explication": "10⁴ = 10 000, donc tu décales la virgule de 4 rangs vers la droite. 2,5 × 10⁴ = 25 000 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "puissances-10-06",
+      "notion": "puissances-10",
+      "enonce": "Une entreprise réalise un chiffre d'affaires de 2,4 millions d'euros. Écris ce montant en euros, sans puissance de 10 ni le mot « million ».",
+      "type": "nombre",
+      "reponse": "2400000",
+      "unite": "€",
+      "choix": null,
+      "explication": "1 million = 1 000 000. Donc 2,4 millions = 2,4 × 1 000 000 = 2 400 000 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-07",
+      "notion": "puissances-10",
+      "enonce": "On écrit 10⁶ ÷ 10² sous la forme 10ⁿ. Quelle est la valeur de n ?",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": null,
+      "choix": null,
+      "explication": "Diviser par 10², c'est enlever 2 zéros : 1 000 000 ÷ 100 = 10 000, et 10 000 = 10⁴. Donc n = 6 − 2 = 4.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-08",
+      "notion": "puissances-10",
+      "enonce": "Quelle est l'écriture scientifique de 45 000, c'est-à-dire a × 10ⁿ avec 1 ≤ a < 10 ?",
+      "type": "qcm",
+      "reponse": "4,5 × 10⁴",
+      "unite": null,
+      "choix": [
+        "4,5 × 10⁴",
+        "45 × 10³",
+        "4,5 × 10³",
+        "0,45 × 10⁵"
+      ],
+      "explication": "Il faut 1 ≤ a < 10, donc a = 4,5. Pour passer de 4,5 à 45 000, tu décales la virgule de 4 rangs vers la droite, donc 45 000 = 4,5 × 10⁴.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-09",
+      "notion": "puissances-10",
+      "enonce": "Donne l'écriture décimale de 3,2 × 10⁻³.",
+      "type": "nombre",
+      "reponse": "0,0032",
+      "unite": null,
+      "choix": null,
+      "explication": "Multiplier par 10⁻³, c'est diviser par 1 000 : tu décales la virgule de 3 rangs vers la gauche. Donc 3,2 × 10⁻³ = 0,0032.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-10",
+      "notion": "puissances-10",
+      "enonce": "Un pays compte 68 millions d'habitants. On écrit ce nombre sous la forme 6,8 × 10ⁿ. Quelle est la valeur de n ?",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "68 millions = 68 000 000. Pour passer de 6,8 à 68 000 000, tu décales la virgule de 7 rangs vers la droite, donc n = 7.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-11",
+      "notion": "puissances-10",
+      "enonce": "Le chiffre d'affaires d'une entreprise est de 1,5 milliard d'euros. Combien de millions d'euros cela représente-t-il ?",
+      "type": "nombre",
+      "reponse": "1500",
+      "unite": null,
+      "choix": null,
+      "explication": "1 milliard = 1 000 millions. Donc 1,5 milliard = 1,5 × 1 000 millions = 1 500 millions d'euros.",
+      "difficulte": 2
+    },
+    {
+      "id": "puissances-10-12",
+      "notion": "puissances-10",
+      "enonce": "Une entreprise vend 4 800 articles à 21 € l'un. Quel est l'ordre de grandeur de la recette ?",
+      "type": "qcm",
+      "reponse": "10⁵ €",
+      "unite": null,
+      "choix": [
+        "10⁵ €",
+        "10⁴ €",
+        "10⁶ €",
+        "10³ €"
+      ],
+      "explication": "Tu arrondis : 4 800 ≈ 5 000 et 21 ≈ 20. Comme 5 000 × 20 = 100 000, la recette est de l'ordre de 10⁵ €.",
+      "difficulte": 3
+    },
+    {
+      "id": "puissances-10-13",
+      "notion": "puissances-10",
+      "enonce": "Calcule (6 × 10⁵) × (4 × 10⁻²). Donne l'écriture décimale du résultat.",
+      "type": "nombre",
+      "reponse": "24000",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes les nombres et les puissances de 10 : 6 × 4 = 24 et 10⁵ × 10⁻² = 10³. Le produit vaut donc 24 × 10³ = 24 000.",
+      "difficulte": 3
+    },
+    {
+      "id": "puissances-10-14",
+      "notion": "puissances-10",
+      "enonce": "Une région de 3 millions d'habitants dépense 1,2 milliard d'euros par an pour les transports. Combien cela représente-t-il par habitant, en euros ?",
+      "type": "nombre",
+      "reponse": "400",
+      "unite": "€",
+      "choix": null,
+      "explication": "1,2 milliard = 1 200 millions. Tu divises par 3 millions : 1 200 ÷ 3 = 400, donc 400 € par habitant.",
+      "difficulte": 3
+    },
+    {
+      "id": "proportionnalite-01",
+      "notion": "proportionnalite",
+      "enonce": "3 cahiers coûtent 6 €. Le prix est proportionnel au nombre de cahiers. Combien coûtent 5 cahiers ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "10",
+      "unite": "€",
+      "choix": null,
+      "explication": "Passe par l'unité : 1 cahier coûte 6 ÷ 3 = 2 €. Donc 5 cahiers coûtent 5 × 2 = 10 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "proportionnalite-02",
+      "notion": "proportionnalite",
+      "enonce": "Dans un tableau de proportionnalité, 5 correspond à 35. Quel est le coefficient de proportionnalité, c'est-à-dire le nombre par lequel on multiplie 5 pour obtenir 35 ?",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "Le coefficient est 35 ÷ 5 = 7. Vérifie : 5 × 7 = 35.",
+      "difficulte": 1
+    },
+    {
+      "id": "proportionnalite-03",
+      "notion": "proportionnalite",
+      "enonce": "Une voiture consomme 6 L d'essence pour 100 km. Combien de litres consomme-t-elle pour 50 km ?",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": "L",
+      "choix": null,
+      "explication": "50 km, c'est la moitié de 100 km. Elle consomme donc la moitié de 6 L, soit 3 L.",
+      "difficulte": 1
+    },
+    {
+      "id": "proportionnalite-04",
+      "notion": "proportionnalite",
+      "enonce": "2 kg de pommes coûtent 5 €. Combien coûte 1 kg de pommes ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "2,5",
+      "unite": "€",
+      "choix": null,
+      "explication": "Pour passer de 2 kg à 1 kg, divise par 2 : 5 ÷ 2 = 2,5. Le kilogramme coûte 2,50 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "proportionnalite-05",
+      "notion": "proportionnalite",
+      "enonce": "Dans quel cas le prix est-il proportionnel à la masse achetée ?",
+      "type": "qcm",
+      "reponse": "2 kg pour 6 € et 5 kg pour 15 €",
+      "unite": null,
+      "choix": [
+        "2 kg pour 6 € et 5 kg pour 15 €",
+        "2 kg pour 4 € et 5 kg pour 7 €",
+        "2 kg pour 6 € et 5 kg pour 12 €",
+        "3 kg pour 6 € et 5 kg pour 9 €"
+      ],
+      "explication": "Pour 2 kg à 6 €, le kilo coûte 3 €, et 5 × 3 = 15 € : le prix au kilo est le même. Dans les autres cas, le prix au kilo change.",
+      "difficulte": 1
+    },
+    {
+      "id": "proportionnalite-06",
+      "notion": "proportionnalite",
+      "enonce": "4 places de cinéma coûtent 30 €. Combien coûtent 6 places ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "45",
+      "unite": "€",
+      "choix": null,
+      "explication": "2 places coûtent la moitié de 30 €, soit 15 €. Donc 6 places coûtent 3 × 15 = 45 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-07",
+      "notion": "proportionnalite",
+      "enonce": "Un ouvrier fabrique 45 pièces en 3 heures, à rythme constant. Combien de pièces fabrique-t-il en 7 heures ?",
+      "type": "nombre",
+      "reponse": "105",
+      "unite": null,
+      "choix": null,
+      "explication": "En 1 heure, il fabrique 45 ÷ 3 = 15 pièces. En 7 heures, il en fabrique 7 × 15 = 105.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-08",
+      "notion": "proportionnalite",
+      "enonce": "Sur un plan à l'échelle 1/200, une pièce mesure 3 cm de long. Quelle est sa longueur réelle, en mètres ?",
+      "type": "nombre",
+      "reponse": "6",
+      "unite": "m",
+      "choix": null,
+      "explication": "1 cm sur le plan représente 200 cm en réalité, donc 3 cm représentent 3 × 200 = 600 cm. Or 600 cm font 6 m.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-09",
+      "notion": "proportionnalite",
+      "enonce": "Dans un tableau de proportionnalité, 6 correspond à 9. À quel nombre correspond 10 ?",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": null,
+      "choix": null,
+      "explication": "Le coefficient est 9 ÷ 6 = 1,5. Donc 10 correspond à 10 × 1,5 = 15.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-10",
+      "notion": "proportionnalite",
+      "enonce": "Un taxi facture 3 € de prise en charge, puis 2 € par kilomètre parcouru. Le prix est-il proportionnel à la distance ?",
+      "type": "qcm",
+      "reponse": "Non, car pour 0 km on paie déjà 3 €",
+      "unite": null,
+      "choix": [
+        "Non, car pour 0 km on paie déjà 3 €",
+        "Oui, car le prix augmente avec la distance",
+        "Oui, avec un coefficient de 2",
+        "Oui, avec un coefficient de 5"
+      ],
+      "explication": "Pour 1 km, tu paies 5 € ; pour 2 km, tu paies 7 € et non 10 €. Le prix augmente, mais il n'est pas proportionnel à cause des 3 € fixes.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-11",
+      "notion": "proportionnalite",
+      "enonce": "Un robinet remplit 12 L en 4 minutes, à débit constant. Combien de minutes faut-il pour remplir 33 L ?",
+      "type": "nombre",
+      "reponse": "11",
+      "unite": "min",
+      "choix": null,
+      "explication": "Le robinet débite 12 ÷ 4 = 3 L par minute. Pour 33 L, il faut 33 ÷ 3 = 11 minutes.",
+      "difficulte": 2
+    },
+    {
+      "id": "proportionnalite-12",
+      "notion": "proportionnalite",
+      "enonce": "Une entreprise paie 1 800 € pour 120 heures de travail d'un intérimaire. Combien paierait-elle pour 50 heures, au même tarif ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "750",
+      "unite": "€",
+      "choix": null,
+      "explication": "Une heure coûte 1 800 ÷ 120 = 15 €. Donc 50 heures coûtent 50 × 15 = 750 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "proportionnalite-13",
+      "notion": "proportionnalite",
+      "enonce": "Prix payé selon le nombre de tickets : 6 tickets pour 9 €, 10 tickets pour 15 €, 16 tickets pour 25 €. Quelle affirmation est juste ?",
+      "type": "qcm",
+      "reponse": "Le prix n'est pas proportionnel au nombre de tickets",
+      "unite": null,
+      "choix": [
+        "Le prix n'est pas proportionnel au nombre de tickets",
+        "Le prix est égal à 1,5 fois le nombre de tickets",
+        "Le prix est égal aux 2/3 du nombre de tickets",
+        "Le prix est proportionnel, car il augmente avec le nombre de tickets"
+      ],
+      "explication": "9 ÷ 6 = 1,5 et 15 ÷ 10 = 1,5, mais 16 × 1,5 = 24 et non 25. Les quotients ne sont pas tous égaux : ce n'est pas proportionnel.",
+      "difficulte": 3
+    },
+    {
+      "id": "proportionnalite-14",
+      "notion": "proportionnalite",
+      "enonce": "Une recette pour 6 personnes demande 450 g de farine. Quelle masse de farine faut-il pour 8 personnes ? Donne le résultat en grammes.",
+      "type": "nombre",
+      "reponse": "600",
+      "unite": "g",
+      "choix": null,
+      "explication": "Pour 1 personne, il faut 450 ÷ 6 = 75 g. Pour 8 personnes, il faut 8 × 75 = 600 g.",
+      "difficulte": 3
+    },
+    {
+      "id": "durees-01",
+      "notion": "durees",
+      "enonce": "Convertis 30 min en heures décimales.",
+      "type": "nombre",
+      "reponse": "0,5",
+      "unite": "h",
+      "choix": null,
+      "explication": "30 min, c'est la moitié d'une heure : 30 ÷ 60 = 0,5. Donc 30 min font 0,5 h.",
+      "difficulte": 1
+    },
+    {
+      "id": "durees-02",
+      "notion": "durees",
+      "enonce": "Convertis 15 min en heures décimales.",
+      "type": "nombre",
+      "reponse": "0,25",
+      "unite": "h",
+      "choix": null,
+      "explication": "15 min, c'est un quart d'heure : 15 ÷ 60 = 0,25. Donc 15 min font 0,25 h.",
+      "difficulte": 1
+    },
+    {
+      "id": "durees-03",
+      "notion": "durees",
+      "enonce": "Combien de minutes y a-t-il dans 0,75 h ?",
+      "type": "nombre",
+      "reponse": "45",
+      "unite": "min",
+      "choix": null,
+      "explication": "0,75 h, c'est trois quarts d'heure : 0,75 × 60 = 45. Donc 0,75 h font 45 min.",
+      "difficulte": 1
+    },
+    {
+      "id": "durees-04",
+      "notion": "durees",
+      "enonce": "Quelle est l'écriture en heures décimales de 1 h 30 min ?",
+      "type": "qcm",
+      "reponse": "1,5 h",
+      "unite": null,
+      "choix": [
+        "1,5 h",
+        "1,3 h",
+        "1,03 h",
+        "1,75 h"
+      ],
+      "explication": "30 ÷ 60 = 0,5, donc 30 min font 0,5 h et 1 h 30 min font 1,5 h. Attention : 1,3 h correspond à 1 h 18 min.",
+      "difficulte": 1
+    },
+    {
+      "id": "durees-05",
+      "notion": "durees",
+      "enonce": "Un salarié est payé 11 € de l'heure. Combien gagne-t-il pour 7 h de travail ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "77",
+      "unite": "€",
+      "choix": null,
+      "explication": "Multiplie le salaire horaire par le nombre d'heures : 7 × 11 = 77 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "durees-06",
+      "notion": "durees",
+      "enonce": "Convertis 2 h 45 min en heures décimales.",
+      "type": "nombre",
+      "reponse": "2,75",
+      "unite": "h",
+      "choix": null,
+      "explication": "45 ÷ 60 = 0,75, donc 45 min font 0,75 h. Ainsi 2 h 45 min font 2,75 h.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-07",
+      "notion": "durees",
+      "enonce": "Convertis 1,2 h en minutes.",
+      "type": "nombre",
+      "reponse": "72",
+      "unite": "min",
+      "choix": null,
+      "explication": "0,2 × 60 = 12, donc 0,2 h font 12 min. Avec la première heure : 60 + 12 = 72 min.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-08",
+      "notion": "durees",
+      "enonce": "Convertis 12 min en heures décimales.",
+      "type": "nombre",
+      "reponse": "0,2",
+      "unite": "h",
+      "choix": null,
+      "explication": "12 ÷ 60 = 0,2, donc 12 min font 0,2 h. Vérifie : 0,2 × 60 = 12.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-09",
+      "notion": "durees",
+      "enonce": "Une salariée est payée 11 € de l'heure. Combien gagne-t-elle pour 2 h 30 min de travail ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "27,5",
+      "unite": "€",
+      "choix": null,
+      "explication": "2 h 30 min font 2,5 h. Elle gagne 2,5 × 11 = 27,5 €, soit 27,50 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-10",
+      "notion": "durees",
+      "enonce": "Un intérimaire touche 54 € pour 4 h 30 min de travail. Quel est son salaire horaire, en euros ?",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": "€",
+      "choix": null,
+      "explication": "4 h 30 min font 4,5 h. Son salaire horaire est 54 ÷ 4,5 = 12 €, car 4,5 × 12 = 54.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-11",
+      "notion": "durees",
+      "enonce": "À quelle durée correspond 1,25 h ?",
+      "type": "qcm",
+      "reponse": "1 h 15 min",
+      "unite": null,
+      "choix": [
+        "1 h 15 min",
+        "1 h 25 min",
+        "1 h 20 min",
+        "1 h 45 min"
+      ],
+      "explication": "0,25 × 60 = 15, donc 0,25 h font 15 min. Ainsi 1,25 h correspond à 1 h 15 min.",
+      "difficulte": 2
+    },
+    {
+      "id": "durees-12",
+      "notion": "durees",
+      "enonce": "Quelle durée est exactement égale à 1 h 20 min ?",
+      "type": "qcm",
+      "reponse": "4/3 h",
+      "unite": null,
+      "choix": [
+        "4/3 h",
+        "1,2 h",
+        "1,33 h",
+        "1,02 h"
+      ],
+      "explication": "20 min font 20/60 h, soit 1/3 h, donc 1 h 20 min font 1 + 1/3 = 4/3 h. 1,33 h n'est qu'une valeur approchée, et 1,2 h correspond à 1 h 12 min.",
+      "difficulte": 3
+    },
+    {
+      "id": "durees-13",
+      "notion": "durees",
+      "enonce": "Un salarié travaille 7 h 45 min par jour pendant 4 jours. Combien d'heures a-t-il travaillé au total ? Donne le résultat en heures décimales.",
+      "type": "nombre",
+      "reponse": "31",
+      "unite": "h",
+      "choix": null,
+      "explication": "7 h 45 min font 7,75 h. Sur 4 jours : 4 × 7,75 = 31 h.",
+      "difficulte": 3
+    },
+    {
+      "id": "durees-14",
+      "notion": "durees",
+      "enonce": "Une employée est payée 12 € de l'heure. Combien gagne-t-elle pour 3 h 40 min de travail ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "44",
+      "unite": "€",
+      "choix": null,
+      "explication": "40 min font 2/3 d'heure, payés 2/3 × 12 = 8 €. Au total : 3 × 12 + 8 = 44 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "pourcentages-01",
+      "notion": "pourcentages",
+      "enonce": "Dans une classe de 25 élèves, 10 sont des filles. Quel pourcentage des élèves sont des filles ?",
+      "type": "nombre",
+      "reponse": "40",
+      "unite": "%",
+      "choix": null,
+      "explication": "10/25 = 40/100, en multipliant le numérateur et le dénominateur par 4. Les filles représentent donc 40 % des élèves.",
+      "difficulte": 1
+    },
+    {
+      "id": "pourcentages-02",
+      "notion": "pourcentages",
+      "enonce": "Calcule 20 % de 150 €. Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "30",
+      "unite": "€",
+      "choix": null,
+      "explication": "10 % de 150 € font 150 ÷ 10 = 15 €. Donc 20 % de 150 € font 2 × 15 = 30 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "pourcentages-03",
+      "notion": "pourcentages",
+      "enonce": "Calcule 25 % de 80 €. Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "20",
+      "unite": "€",
+      "choix": null,
+      "explication": "25 %, c'est un quart. Donc 25 % de 80 € font 80 ÷ 4 = 20 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "pourcentages-04",
+      "notion": "pourcentages",
+      "enonce": "Prendre 10 % d'un nombre revient à :",
+      "type": "qcm",
+      "reponse": "le diviser par 10",
+      "unite": null,
+      "choix": [
+        "le diviser par 10",
+        "le multiplier par 10",
+        "lui retirer 10",
+        "le diviser par 100"
+      ],
+      "explication": "10 % = 10/100 = 1/10. Prendre 10 % d'un nombre, c'est donc le diviser par 10.",
+      "difficulte": 1
+    },
+    {
+      "id": "pourcentages-05",
+      "notion": "pourcentages",
+      "enonce": "Un pull à 40 € est soldé à −10 %. Quel est le montant de la réduction, en euros ?",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": "€",
+      "choix": null,
+      "explication": "La réduction vaut 10 % de 40 €, soit 40 ÷ 10 = 4 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "pourcentages-06",
+      "notion": "pourcentages",
+      "enonce": "Un article à 60 € est soldé à −20 %. Quel est son nouveau prix, en euros ?",
+      "type": "nombre",
+      "reponse": "48",
+      "unite": "€",
+      "choix": null,
+      "explication": "La réduction vaut 20 % de 60 €, soit 2 × 6 = 12 €. Le nouveau prix est 60 − 12 = 48 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-07",
+      "notion": "pourcentages",
+      "enonce": "Une entreprise de 200 salariés compte 46 cadres. Quel pourcentage des salariés sont cadres ?",
+      "type": "nombre",
+      "reponse": "23",
+      "unite": "%",
+      "choix": null,
+      "explication": "46/200 = 23/100, en divisant le numérateur et le dénominateur par 2. Les cadres représentent donc 23 % des salariés.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-08",
+      "notion": "pourcentages",
+      "enonce": "Calcule 15 % de 240 €. Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "36",
+      "unite": "€",
+      "choix": null,
+      "explication": "10 % de 240 € font 24 €, et 5 % en font la moitié, soit 12 €. Donc 15 % de 240 € font 24 + 12 = 36 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-09",
+      "notion": "pourcentages",
+      "enonce": "Dans une entreprise, 60 % des salariés sont des femmes, et 50 % de ces femmes travaillent à temps partiel. Quel pourcentage des salariés sont des femmes à temps partiel ?",
+      "type": "nombre",
+      "reponse": "30",
+      "unite": "%",
+      "choix": null,
+      "explication": "Prends 50 % de 60 % : 0,5 × 0,6 = 0,3. Les femmes à temps partiel représentent donc 30 % des salariés.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-10",
+      "notion": "pourcentages",
+      "enonce": "Sur 80 clients interrogés, 12 sont mécontents. Quel pourcentage des clients sont mécontents ?",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": "%",
+      "choix": null,
+      "explication": "12/80 = 3/20 en simplifiant par 4, et 3/20 = 15/100 en multipliant par 5. Les mécontents représentent donc 15 % des clients.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-11",
+      "notion": "pourcentages",
+      "enonce": "Un vêtement à 80 € est soldé à −25 %. Quel calcul donne directement le nouveau prix ?",
+      "type": "qcm",
+      "reponse": "80 × 0,75",
+      "unite": null,
+      "choix": [
+        "80 × 0,75",
+        "80 × 0,25",
+        "80 − 25",
+        "80 × 1,25"
+      ],
+      "explication": "Après une baisse de 25 %, il reste 100 % − 25 % = 75 % du prix. Le nouveau prix est donc 80 × 0,75, soit 60 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "pourcentages-12",
+      "notion": "pourcentages",
+      "enonce": "Un article coûte 250 €. Il est soldé à −30 %, puis une remise supplémentaire de 10 % est appliquée sur le prix soldé. Quel est le prix final, en euros ?",
+      "type": "nombre",
+      "reponse": "157,5",
+      "unite": "€",
+      "choix": null,
+      "explication": "30 % de 250 € font 75 €, donc le prix soldé est 250 − 75 = 175 €. La remise de 10 % retire 17,5 €, donc le prix final est 175 − 17,5 = 157,5 €, soit 157,50 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "pourcentages-13",
+      "notion": "pourcentages",
+      "enonce": "Dans une entreprise, 30 % des salariés sont cadres, et 20 % des cadres sont des femmes. Quelle affirmation est juste ?",
+      "type": "qcm",
+      "reponse": "6 % des salariés sont des femmes cadres",
+      "unite": null,
+      "choix": [
+        "6 % des salariés sont des femmes cadres",
+        "50 % des salariés sont des femmes cadres",
+        "10 % des salariés sont des femmes cadres",
+        "20 % des salariés sont des femmes cadres"
+      ],
+      "explication": "Prends 20 % de 30 % : 0,2 × 0,3 = 0,06. Les femmes cadres représentent donc 6 % des salariés.",
+      "difficulte": 3
+    },
+    {
+      "id": "pourcentages-14",
+      "notion": "pourcentages",
+      "enonce": "Dans une entreprise, 36 salariés travaillent à distance, ce qui représente 30 % de l'effectif. Combien l'entreprise compte-t-elle de salariés ?",
+      "type": "nombre",
+      "reponse": "120",
+      "unite": null,
+      "choix": null,
+      "explication": "Si 30 % représentent 36 salariés, alors 10 % représentent 36 ÷ 3 = 12 salariés. L'effectif total, 100 %, est donc 10 × 12 = 120 salariés.",
+      "difficulte": 3
+    },
+    {
+      "id": "calcul-litteral-01",
+      "notion": "calcul-litteral",
+      "enonce": "Calcule 3x + 5 pour x = 4.",
+      "type": "nombre",
+      "reponse": "17",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 4 : 3 × 4 + 5. Cela donne 12 + 5 = 17.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-litteral-02",
+      "notion": "calcul-litteral",
+      "enonce": "Calcule 2x² pour x = 3.",
+      "type": "nombre",
+      "reponse": "18",
+      "unite": null,
+      "choix": null,
+      "explication": "Le carré porte seulement sur x : 3² = 9. Puis 2 × 9 = 18.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-litteral-03",
+      "notion": "calcul-litteral",
+      "enonce": "Réduis 5x + 3 − 2x + 4 sous la forme ax + b. Donne la valeur de a.",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes les termes en x : 5x − 2x = 3x, et les nombres : 3 + 4 = 7. L'expression réduite est 3x + 7, donc a = 3.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-litteral-04",
+      "notion": "calcul-litteral",
+      "enonce": "Développe 4(x − 3).",
+      "type": "qcm",
+      "reponse": "4x − 12",
+      "unite": null,
+      "choix": [
+        "4x − 12",
+        "4x − 3",
+        "4x + 12",
+        "x − 12"
+      ],
+      "explication": "Tu multiplies 4 par chaque terme de la parenthèse : 4 × x = 4x et 4 × (−3) = −12. Le résultat est 4x − 12.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-litteral-05",
+      "notion": "calcul-litteral",
+      "enonce": "Une location de vélo coûte 20 € plus 3 € par heure : le prix est 3x + 20 pour x heures. Calcule le prix pour 6 heures, en euros.",
+      "type": "nombre",
+      "reponse": "38",
+      "unite": "€",
+      "choix": null,
+      "explication": "Tu remplaces x par 6 : 3 × 6 + 20. Cela fait 18 + 20 = 38 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "calcul-litteral-06",
+      "notion": "calcul-litteral",
+      "enonce": "Calcule x² − 4x pour x = −2.",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": null,
+      "choix": null,
+      "explication": "(−2)² = 4 et −4 × (−2) = 8. Donc x² − 4x = 4 + 8 = 12.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-07",
+      "notion": "calcul-litteral",
+      "enonce": "Développe et réduis (x + 3)(x + 5).",
+      "type": "qcm",
+      "reponse": "x² + 8x + 15",
+      "unite": null,
+      "choix": [
+        "x² + 8x + 15",
+        "x² + 15",
+        "x² + 8x + 8",
+        "2x + 8"
+      ],
+      "explication": "Double distributivité : x × x + x × 5 + 3 × x + 3 × 5 = x² + 5x + 3x + 15. Tu réduis : x² + 8x + 15.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-08",
+      "notion": "calcul-litteral",
+      "enonce": "Développe et réduis (2x + 1)(x − 4). Quel est le coefficient de x ?",
+      "type": "nombre",
+      "reponse": "−7",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu distribues chaque terme : 2x × x + 2x × (−4) + 1 × x + 1 × (−4) = 2x² − 8x + x − 4. Tu réduis : 2x² − 7x − 4, donc le coefficient de x est −7.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-09",
+      "notion": "calcul-litteral",
+      "enonce": "Factorise 6x + 15.",
+      "type": "qcm",
+      "reponse": "3(2x + 5)",
+      "unite": null,
+      "choix": [
+        "3(2x + 5)",
+        "3(2x + 15)",
+        "2(3x + 5)",
+        "6(x + 15)"
+      ],
+      "explication": "6x = 3 × 2x et 15 = 3 × 5. Tu mets 3 en facteur : 3(2x + 5).",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-10",
+      "notion": "calcul-litteral",
+      "enonce": "Réduis 3(x + 4) − 2(x − 1) sous la forme ax + b. Donne la valeur de b.",
+      "type": "nombre",
+      "reponse": "14",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu développes : 3x + 12 − 2x + 2, car −2 × (−1) = +2. Tu réduis : x + 14, donc b = 14.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-11",
+      "notion": "calcul-litteral",
+      "enonce": "Le coût de production de x objets est C(x) = 2x² + 10x + 50, en euros. Calcule C(5), en euros.",
+      "type": "nombre",
+      "reponse": "150",
+      "unite": "€",
+      "choix": null,
+      "explication": "2 × 5² = 2 × 25 = 50 et 10 × 5 = 50. Donc C(5) = 50 + 50 + 50 = 150 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "calcul-litteral-12",
+      "notion": "calcul-litteral",
+      "enonce": "Développe (3x − 2)² et écris le résultat sous la forme ax² + bx + c. Donne la valeur de b.",
+      "type": "nombre",
+      "reponse": "−12",
+      "unite": null,
+      "choix": null,
+      "explication": "(3x − 2)² = (3x − 2)(3x − 2) = 9x² − 6x − 6x + 4. Tu réduis : 9x² − 12x + 4, donc b = −12.",
+      "difficulte": 3
+    },
+    {
+      "id": "calcul-litteral-13",
+      "notion": "calcul-litteral",
+      "enonce": "Le bénéfice d'une entreprise, en euros, est B(x) = −x² + 40x − 300 pour x objets vendus. Calcule B(20), en euros.",
+      "type": "nombre",
+      "reponse": "100",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le carré passe avant le signe moins : −20² = −400. Puis 40 × 20 = 800, donc B(20) = −400 + 800 − 300 = 100 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "calcul-litteral-14",
+      "notion": "calcul-litteral",
+      "enonce": "Factorise (x + 1)(x + 3) + (x + 1)(2x − 1).",
+      "type": "qcm",
+      "reponse": "(x + 1)(3x + 2)",
+      "unite": null,
+      "choix": [
+        "(x + 1)(3x + 2)",
+        "(x + 1)(3x + 4)",
+        "(x + 1)(2x² + 5x − 3)",
+        "(x + 1)²(3x + 2)"
+      ],
+      "explication": "(x + 1) est un facteur commun : (x + 1)[(x + 3) + (2x − 1)]. Tu réduis le crochet : x + 3 + 2x − 1 = 3x + 2, d'où (x + 1)(3x + 2).",
+      "difficulte": 3
+    },
+    {
+      "id": "equations-01",
+      "notion": "equations",
+      "enonce": "Résous l'équation 3x + 5 = 20. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "5",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu enlèves 5 des deux côtés : 3x = 15. Puis tu divises par 3 : x = 5.",
+      "difficulte": 1
+    },
+    {
+      "id": "equations-02",
+      "notion": "equations",
+      "enonce": "Résous l'équation 2x − 7 = 9. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "8",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu ajoutes 7 des deux côtés : 2x = 16. Puis x = 16 ÷ 2 = 8.",
+      "difficulte": 1
+    },
+    {
+      "id": "equations-03",
+      "notion": "equations",
+      "enonce": "Résous l'équation −4x = 28. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "−7",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu divises les deux côtés par −4 : x = 28 ÷ (−4) = −7.",
+      "difficulte": 1
+    },
+    {
+      "id": "equations-04",
+      "notion": "equations",
+      "enonce": "Résous l'inéquation x + 4 > 10.",
+      "type": "qcm",
+      "reponse": "x > 6",
+      "unite": null,
+      "choix": [
+        "x > 6",
+        "x < 6",
+        "x > 14",
+        "x > 2,5"
+      ],
+      "explication": "Tu enlèves 4 des deux côtés, le sens de l'inégalité ne change pas : x > 10 − 4, donc x > 6.",
+      "difficulte": 1
+    },
+    {
+      "id": "equations-05",
+      "notion": "equations",
+      "enonce": "Un article coûte x euros. Avec 8 € de frais de port, tu paies 23 € au total. Quel est le prix x de l'article, en euros ?",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": "€",
+      "choix": null,
+      "explication": "Tu écris l'équation x + 8 = 23. Donc x = 23 − 8 = 15 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "equations-06",
+      "notion": "equations",
+      "enonce": "Résous l'équation 5x + 3 = 2x + 21. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "6",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes les x à gauche et les nombres à droite : 5x − 2x = 21 − 3. Donc 3x = 18 et x = 6.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-07",
+      "notion": "equations",
+      "enonce": "Résous l'équation 7x − 4 = 3x + 10. Donne x sous forme décimale.",
+      "type": "nombre",
+      "reponse": "3,5",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes : 7x − 3x = 10 + 4, donc 4x = 14. Tu divises par 4 : x = 3,5.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-08",
+      "notion": "equations",
+      "enonce": "Résous l'équation 2x + 9 = 5x − 3. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes les x à droite et les nombres à gauche : 9 + 3 = 5x − 2x. Donc 12 = 3x et x = 4.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-09",
+      "notion": "equations",
+      "enonce": "Résous l'inéquation −2x + 6 > 0.",
+      "type": "qcm",
+      "reponse": "x < 3",
+      "unite": null,
+      "choix": [
+        "x < 3",
+        "x > 3",
+        "x < −3",
+        "x > −3"
+      ],
+      "explication": "Tu enlèves 6 : −2x > −6. Tu divises par −2, un nombre négatif, donc le sens de l'inégalité change : x < 3.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-10",
+      "notion": "equations",
+      "enonce": "Une salle de sport coûte 30 € à l'inscription puis 25 € par mois. Au bout de combien de mois as-tu payé 230 € au total ? Donne le nombre de mois.",
+      "type": "nombre",
+      "reponse": "8",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu écris l'équation 30 + 25x = 230. Donc 25x = 200 et x = 200 ÷ 25 = 8 mois.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-11",
+      "notion": "equations",
+      "enonce": "Résous l'équation 3(x − 2) = 15. Donne la valeur de x.",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu développes : 3x − 6 = 15. Donc 3x = 21 et x = 7.",
+      "difficulte": 2
+    },
+    {
+      "id": "equations-12",
+      "notion": "equations",
+      "enonce": "Offre A : 12 € par mois. Offre B : 60 € à l'inscription puis 7 € par mois. Au bout de combien de mois les deux offres coûtent-elles le même prix ? Donne le nombre de mois.",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour x mois, tu écris 12x = 60 + 7x. Donc 5x = 60 et x = 12 mois.",
+      "difficulte": 3
+    },
+    {
+      "id": "equations-13",
+      "notion": "equations",
+      "enonce": "Résous l'équation 4x + 1 = x − 1. Donne x sous forme de fraction irréductible.",
+      "type": "nombre",
+      "reponse": "−2/3",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu regroupes : 4x − x = −1 − 1, donc 3x = −2. Tu divises par 3 : x = −2/3.",
+      "difficulte": 3
+    },
+    {
+      "id": "equations-14",
+      "notion": "equations",
+      "enonce": "Un T-shirt coûte x euros et un pantalon coûte 15 € de plus. Pour 2 T-shirts et 1 pantalon, tu paies 54 €. Quelle équation traduit la situation ?",
+      "type": "qcm",
+      "reponse": "2x + (x + 15) = 54",
+      "unite": null,
+      "choix": [
+        "2x + (x + 15) = 54",
+        "2x + 15 = 54",
+        "2(x + 15) = 54",
+        "3x = 54 + 15"
+      ],
+      "explication": "Le pantalon coûte x + 15, donc 2 T-shirts et 1 pantalon coûtent 2x + (x + 15) = 54. Tu trouves 3x = 39, soit x = 13 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-01",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction f définie par f(x) = 2x + 5. Calcule f(3).",
+      "type": "nombre",
+      "reponse": "11",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 3 : f(3) = 2 × 3 + 5 = 6 + 5 = 11.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-02",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction g définie par g(x) = x² − 4. Calcule g(5).",
+      "type": "nombre",
+      "reponse": "21",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 5 : g(5) = 5² − 4 = 25 − 4 = 21.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-03",
+      "notion": "fonctions",
+      "enonce": "Voici un tableau de valeurs d'une fonction f. Ligne x : −2 ; 0 ; 1 ; 3 ; 5. Ligne f(x) : 7 ; 4 ; −1 ; 0 ; 2. Quelle est l'image de 1 par f ?",
+      "type": "nombre",
+      "reponse": "-1",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu cherches 1 sur la ligne des x et tu lis la valeur juste en dessous, sur la ligne f(x) : f(1) = −1.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-04",
+      "notion": "fonctions",
+      "enonce": "Le coût de fabrication C(q), en euros, de q objets est donné par ce tableau. Ligne q : 0 ; 10 ; 20 ; 30 ; 40. Ligne C(q) : 150 ; 200 ; 280 ; 390 ; 530. Quel est l'antécédent de 280 par C ?",
+      "type": "nombre",
+      "reponse": "20",
+      "unite": null,
+      "choix": null,
+      "explication": "Un antécédent se cherche à partir de la ligne des images : tu trouves 280 sur la ligne C(q), et juste au-dessus il y a 20. Donc C(20) = 280.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-05",
+      "notion": "fonctions",
+      "enonce": "Pour une fonction f, l'égalité f(4) = 9 signifie :",
+      "type": "qcm",
+      "reponse": "9 est l'image de 4 par f",
+      "unite": null,
+      "choix": [
+        "9 est l'image de 4 par f",
+        "4 est l'image de 9 par f",
+        "9 est un antécédent de 4 par f",
+        "La courbe de f passe par le point (9 ; 4)"
+      ],
+      "explication": "Dans f(4) = 9, le nombre de départ est 4 et le nombre obtenu est 9. Donc 9 est l'image de 4, et 4 est un antécédent de 9.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-06",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction f définie par f(x) = 3x² − 2x + 1. Calcule f(−2).",
+      "type": "nombre",
+      "reponse": "17",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu calcules d'abord (−2)² = 4, donc 3 × 4 = 12, puis −2 × (−2) = 4. Donc f(−2) = 12 + 4 + 1 = 17.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-07",
+      "notion": "fonctions",
+      "enonce": "Le bénéfice d'une entreprise, en euros, pour x articles vendus est B(x) = −x² + 40x − 300. Calcule B(20), en euros.",
+      "type": "nombre",
+      "reponse": "100",
+      "unite": "€",
+      "choix": null,
+      "explication": "Attention : −x² vaut −(20²) = −400, et pas +400. Donc B(20) = −400 + 800 − 300 = 100.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-08",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction f définie par f(x) = (2x + 1)/(x − 1). Calcule f(3) et donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "3,5",
+      "unite": null,
+      "choix": null,
+      "explication": "Le numérateur vaut 2 × 3 + 1 = 7 et le dénominateur vaut 3 − 1 = 2. Donc f(3) = 7/2 = 3,5.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-09",
+      "notion": "fonctions",
+      "enonce": "Le point A(2 ; 5) appartient à la courbe représentative d'une fonction f. Que peux-tu en déduire ?",
+      "type": "qcm",
+      "reponse": "f(2) = 5",
+      "unite": null,
+      "choix": [
+        "f(2) = 5",
+        "f(5) = 2",
+        "f(0) = 5",
+        "f(2) = 0"
+      ],
+      "explication": "Un point (x ; y) est sur la courbe de f quand y = f(x). Ici x = 2 et y = 5, donc f(2) = 5.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-10",
+      "notion": "fonctions",
+      "enonce": "Voici un tableau de valeurs d'une fonction f. Ligne x : −2 ; −1 ; 0 ; 1 ; 2. Ligne f(x) : 3 ; 0 ; −1 ; 0 ; 3. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "Les antécédents de 0 lus dans le tableau sont −1 et 1",
+      "unite": null,
+      "choix": [
+        "L'image de 0 par f est 0",
+        "Les antécédents de 0 lus dans le tableau sont −1 et 1",
+        "1 est un antécédent de −1 par f",
+        "L'image de 2 par f est 0"
+      ],
+      "explication": "Sur la ligne f(x), la valeur 0 apparaît sous x = −1 et sous x = 1 : ce sont deux antécédents de 0. Les autres affirmations sont fausses car f(0) = −1, f(1) = 0 et f(2) = 3.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-11",
+      "notion": "fonctions",
+      "enonce": "Le prix total P(t), en euros, d'un abonnement à une salle de sport après t mois est P(t) = 12t + 30. Détermine l'antécédent de 150 par P, c'est-à-dire le nombre de mois pour lequel le prix total vaut 150 €.",
+      "type": "nombre",
+      "reponse": "10",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu résous 12t + 30 = 150, donc 12t = 120. Tu trouves t = 120 ÷ 12 = 10.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-12",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction f définie par f(x) = 2x³ − 5x. Calcule f(−2).",
+      "type": "nombre",
+      "reponse": "-6",
+      "unite": null,
+      "choix": null,
+      "explication": "(−2)³ = −8, donc 2 × (−8) = −16, et −5 × (−2) = 10. Donc f(−2) = −16 + 10 = −6.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-13",
+      "notion": "fonctions",
+      "enonce": "On considère la fonction f définie par f(x) = x² − 3x + 2. Calcule f(1/2) et donne le résultat sous forme de fraction irréductible.",
+      "type": "nombre",
+      "reponse": "3/4",
+      "unite": null,
+      "choix": null,
+      "explication": "(1/2)² = 1/4, puis 3 × 1/2 = 3/2 = 6/4, et 2 = 8/4. Donc f(1/2) = 1/4 − 6/4 + 8/4 = 3/4.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-14",
+      "notion": "fonctions",
+      "enonce": "Le coût total de fabrication de x objets est C(x) = x² + 10x + 200, en euros. Le coût moyen d'un objet est C(x) ÷ x. Calcule le coût moyen d'un objet quand on en fabrique 20, en euros.",
+      "type": "nombre",
+      "reponse": "40",
+      "unite": "€",
+      "choix": null,
+      "explication": "C(20) = 400 + 200 + 200 = 800. Le coût moyen d'un objet vaut donc 800 ÷ 20 = 40 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-affines-01",
+      "notion": "fonctions-affines",
+      "enonce": "La fonction affine f est définie par f(x) = 3x − 7. Quel est son coefficient directeur ?",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Une fonction affine s'écrit f(x) = ax + b, et le coefficient directeur est a, le nombre devant x. Ici a = 3.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-affines-02",
+      "notion": "fonctions-affines",
+      "enonce": "La fonction affine f est définie par f(x) = −2x + 9. Quelle est son ordonnée à l'origine ?",
+      "type": "nombre",
+      "reponse": "9",
+      "unite": null,
+      "choix": null,
+      "explication": "Dans f(x) = ax + b, l'ordonnée à l'origine est b : c'est aussi f(0). Ici b = 9.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-affines-03",
+      "notion": "fonctions-affines",
+      "enonce": "La fonction affine f est définie par f(x) = 4x − 1. Calcule f(5).",
+      "type": "nombre",
+      "reponse": "19",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 5 : f(5) = 4 × 5 − 1 = 20 − 1 = 19.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-affines-04",
+      "notion": "fonctions-affines",
+      "enonce": "La fonction affine f est définie par f(x) = −3x + 12. Quel est son sens de variation sur ℝ ?",
+      "type": "qcm",
+      "reponse": "f est décroissante sur ℝ",
+      "unite": null,
+      "choix": [
+        "f est croissante sur ℝ",
+        "f est décroissante sur ℝ",
+        "f est constante sur ℝ",
+        "f est croissante puis décroissante sur ℝ"
+      ],
+      "explication": "Le coefficient directeur est a = −3, il est négatif. Une fonction affine avec a < 0 est décroissante sur ℝ.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-affines-05",
+      "notion": "fonctions-affines",
+      "enonce": "Une droite passe par les points A(0 ; 1) et B(2 ; 7). Calcule son coefficient directeur.",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Le coefficient directeur vaut (yB − yA) ÷ (xB − xA). Ici (7 − 1) ÷ (2 − 0) = 6 ÷ 2 = 3.",
+      "difficulte": 1
+    },
+    {
+      "id": "fonctions-affines-06",
+      "notion": "fonctions-affines",
+      "enonce": "Une droite passe par les points A(1 ; 5) et B(4 ; −1). Calcule son coefficient directeur.",
+      "type": "nombre",
+      "reponse": "-2",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu calcules (yB − yA) ÷ (xB − xA) = (−1 − 5) ÷ (4 − 1). Cela donne −6 ÷ 3 = −2.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-07",
+      "notion": "fonctions-affines",
+      "enonce": "Un taxi facture f(x) = 1,5x + 4 euros pour une course de x kilomètres. Calcule le prix d'une course de 12 km, en euros.",
+      "type": "nombre",
+      "reponse": "22",
+      "unite": "€",
+      "choix": null,
+      "explication": "Tu calcules f(12) = 1,5 × 12 + 4. Comme 1,5 × 12 = 18, le prix vaut 18 + 4 = 22 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-08",
+      "notion": "fonctions-affines",
+      "enonce": "Une fonction affine f vérifie f(2) = 7 et f(5) = 16. Calcule son coefficient directeur.",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu calcules a = (f(5) − f(2)) ÷ (5 − 2) = (16 − 7) ÷ 3. Donc a = 9 ÷ 3 = 3.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-09",
+      "notion": "fonctions-affines",
+      "enonce": "Une fonction affine f a pour coefficient directeur 3 et vérifie f(2) = 7. Quelle est son ordonnée à l'origine ?",
+      "type": "nombre",
+      "reponse": "1",
+      "unite": null,
+      "choix": null,
+      "explication": "f(x) = 3x + b, donc f(2) = 3 × 2 + b = 6 + b. Comme 6 + b = 7, tu trouves b = 1.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-10",
+      "notion": "fonctions-affines",
+      "enonce": "La fonction f est définie par f(x) = 5 − 2x. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "Son coefficient directeur est −2 et f est décroissante",
+      "unite": null,
+      "choix": [
+        "Son coefficient directeur est 5 et f est croissante",
+        "Son coefficient directeur est −2 et f est décroissante",
+        "Son coefficient directeur est 2 et f est croissante",
+        "Son coefficient directeur est −2 et f est croissante"
+      ],
+      "explication": "Tu réécris f(x) = −2x + 5 : le coefficient directeur est le nombre devant x, soit −2. Il est négatif, donc f est décroissante.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-11",
+      "notion": "fonctions-affines",
+      "enonce": "Le salaire mensuel d'un commercial, en euros, est S(x) = 0,05x + 1 500, où x est le chiffre d'affaires qu'il réalise dans le mois, en euros. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "Il a un fixe de 1 500 € et touche 5 % du chiffre d'affaires",
+      "unite": null,
+      "choix": [
+        "Il a un fixe de 1 500 € et touche 5 % du chiffre d'affaires",
+        "Il a un fixe de 1 500 € et touche 0,05 % du chiffre d'affaires",
+        "Il a un fixe de 1 500 € et touche 50 % du chiffre d'affaires",
+        "Son salaire diminue quand son chiffre d'affaires augmente"
+      ],
+      "explication": "L'ordonnée à l'origine 1 500 est le salaire quand x = 0 : c'est le fixe. Le coefficient directeur 0,05 vaut 5/100, donc il touche 5 % du chiffre d'affaires.",
+      "difficulte": 2
+    },
+    {
+      "id": "fonctions-affines-12",
+      "notion": "fonctions-affines",
+      "enonce": "Une droite passe par les points A(−2 ; 3) et B(4 ; 0). Calcule son coefficient directeur et donne-le sous forme décimale.",
+      "type": "nombre",
+      "reponse": "-0,5",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu calcules (yB − yA) ÷ (xB − xA) = (0 − 3) ÷ (4 − (−2)). Cela donne −3 ÷ 6 = −0,5.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-affines-13",
+      "notion": "fonctions-affines",
+      "enonce": "Une entreprise fabrique et vend x objets. Le coût total est C(x) = 12x + 800, en euros, et chaque objet est vendu 20 €. Combien d'objets doit-elle vendre pour que la recette soit égale au coût total ?",
+      "type": "nombre",
+      "reponse": "100",
+      "unite": null,
+      "choix": null,
+      "explication": "La recette vaut 20x, donc tu résous 20x = 12x + 800. Tu obtiens 8x = 800, donc x = 800 ÷ 8 = 100.",
+      "difficulte": 3
+    },
+    {
+      "id": "fonctions-affines-14",
+      "notion": "fonctions-affines",
+      "enonce": "Une fonction affine f vérifie f(−1) = 7 et f(3) = −1. Quelle est son ordonnée à l'origine ?",
+      "type": "nombre",
+      "reponse": "5",
+      "unite": null,
+      "choix": null,
+      "explication": "Le coefficient directeur vaut a = (−1 − 7) ÷ (3 − (−1)) = −8 ÷ 4 = −2. Puis f(−1) = −2 × (−1) + b = 2 + b, et comme f(−1) = 7, tu trouves b = 5.",
+      "difficulte": 3
+    },
+    {
+      "id": "statistiques-01",
+      "notion": "statistiques",
+      "enonce": "Calcule la moyenne de la série : 8 ; 12 ; 10 ; 14.",
+      "type": "nombre",
+      "reponse": "11",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu additionnes les valeurs : 8 + 12 + 10 + 14 = 44. Puis tu divises par le nombre de valeurs : 44 ÷ 4 = 11.",
+      "difficulte": 1
+    },
+    {
+      "id": "statistiques-02",
+      "notion": "statistiques",
+      "enonce": "Calcule l'étendue de la série : 15 ; 7 ; 22 ; 9 ; 18.",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": null,
+      "choix": null,
+      "explication": "L'étendue est la plus grande valeur moins la plus petite : 22 − 7 = 15.",
+      "difficulte": 1
+    },
+    {
+      "id": "statistiques-03",
+      "notion": "statistiques",
+      "enonce": "Détermine la médiane de la série : 3 ; 9 ; 5 ; 12 ; 7.",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu ranges les valeurs dans l'ordre croissant : 3 ; 5 ; 7 ; 9 ; 12. Il y a 5 valeurs, donc la médiane est la 3e : 7.",
+      "difficulte": 1
+    },
+    {
+      "id": "statistiques-04",
+      "notion": "statistiques",
+      "enonce": "Un salarié a gagné 1 800 €, 2 000 € et 2 200 € sur trois mois. Calcule son salaire mensuel moyen, en euros.",
+      "type": "nombre",
+      "reponse": "2000",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le total vaut 1 800 + 2 000 + 2 200 = 6 000 €. Sur 3 mois, la moyenne est 6 000 ÷ 3 = 2 000 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "statistiques-05",
+      "notion": "statistiques",
+      "enonce": "La médiane des salaires d'une entreprise est 2 000 €. Que signifie cette information ?",
+      "type": "qcm",
+      "reponse": "Au moins la moitié des salariés gagnent 2 000 € ou moins",
+      "unite": null,
+      "choix": [
+        "Au moins la moitié des salariés gagnent 2 000 € ou moins",
+        "Le salaire moyen est de 2 000 €",
+        "Le salaire le plus fréquent est de 2 000 €",
+        "L'écart entre le plus haut et le plus bas salaire est de 2 000 €"
+      ],
+      "explication": "La médiane partage la série en deux moitiés : au moins la moitié des salaires sont inférieurs ou égaux à 2 000 €. Ce n'est ni la moyenne, ni l'étendue.",
+      "difficulte": 1
+    },
+    {
+      "id": "statistiques-06",
+      "notion": "statistiques",
+      "enonce": "Détermine la médiane de la série : 4 ; 10 ; 6 ; 8 ; 2 ; 12.",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "Rangée dans l'ordre : 2 ; 4 ; 6 ; 8 ; 10 ; 12. Il y a 6 valeurs, donc la médiane est la moyenne des 3e et 4e valeurs : (6 + 8) ÷ 2 = 7.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-07",
+      "notion": "statistiques",
+      "enonce": "Tu as eu 12 à un devoir de coefficient 2 et 15 à un devoir de coefficient 1. Calcule ta moyenne.",
+      "type": "nombre",
+      "reponse": "13",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu multiplies chaque note par son coefficient : 12 × 2 + 15 × 1 = 24 + 15 = 39. Puis tu divises par la somme des coefficients : 39 ÷ 3 = 13.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-08",
+      "notion": "statistiques",
+      "enonce": "Une boutique a vendu 6 articles à 5 € et 4 articles à 10 €. Calcule le prix moyen d'un article vendu, en euros.",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": "€",
+      "choix": null,
+      "explication": "La recette totale vaut 6 × 5 + 4 × 10 = 30 + 40 = 70 €. Pour 10 articles, le prix moyen est 70 ÷ 10 = 7 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-09",
+      "notion": "statistiques",
+      "enonce": "Voici des températures relevées, en °C : −3 ; 5 ; 2 ; −4 ; 6. Calcule l'étendue de cette série, en degrés.",
+      "type": "nombre",
+      "reponse": "10",
+      "unite": null,
+      "choix": null,
+      "explication": "La plus grande valeur est 6 et la plus petite est −4. L'étendue vaut 6 − (−4) = 6 + 4 = 10.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-10",
+      "notion": "statistiques",
+      "enonce": "On ajoute 10 à chaque valeur d'une série statistique. Que devient l'étendue de la série ?",
+      "type": "qcm",
+      "reponse": "Elle ne change pas",
+      "unite": null,
+      "choix": [
+        "Elle ne change pas",
+        "Elle augmente de 10",
+        "Elle est multipliée par 10",
+        "Elle augmente de 20"
+      ],
+      "explication": "La plus grande et la plus petite valeur augmentent toutes les deux de 10. Leur différence, qui est l'étendue, reste donc la même.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-11",
+      "notion": "statistiques",
+      "enonce": "Dans une petite entreprise, 5 salariés gagnent 1 600 €, 4 gagnent 2 000 € et 2 gagnent 3 500 €. Détermine le salaire médian, en euros.",
+      "type": "nombre",
+      "reponse": "2000",
+      "unite": "€",
+      "choix": null,
+      "explication": "Il y a 5 + 4 + 2 = 11 salariés, donc la médiane est la 6e valeur dans l'ordre croissant. Les 5 premiers gagnent 1 600 €, et le 6e gagne 2 000 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "statistiques-12",
+      "notion": "statistiques",
+      "enonce": "Dans un groupe, 2 élèves ont eu 8, 5 élèves ont eu 10 et 3 élèves ont eu 14. Calcule la moyenne du groupe et donne-la sous forme décimale.",
+      "type": "nombre",
+      "reponse": "10,8",
+      "unite": null,
+      "choix": null,
+      "explication": "La somme des notes vaut 8 × 2 + 10 × 5 + 14 × 3 = 16 + 50 + 42 = 108. Il y a 10 élèves, donc la moyenne est 108 ÷ 10 = 10,8.",
+      "difficulte": 3
+    },
+    {
+      "id": "statistiques-13",
+      "notion": "statistiques",
+      "enonce": "Tu as une moyenne de 12 sur 4 devoirs de même coefficient. Quelle note dois-tu avoir au 5e devoir pour que ta moyenne passe à 13 ?",
+      "type": "nombre",
+      "reponse": "17",
+      "unite": null,
+      "choix": null,
+      "explication": "Sur 4 devoirs, la somme de tes notes est 4 × 12 = 48. Pour 13 de moyenne sur 5 devoirs, il faut une somme de 5 × 13 = 65, donc une note de 65 − 48 = 17.",
+      "difficulte": 3
+    },
+    {
+      "id": "statistiques-14",
+      "notion": "statistiques",
+      "enonce": "Dans une entreprise, les salaires mensuels sont : 1 500 € ; 1 600 € ; 1 700 € ; 1 800 € ; 8 000 €. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "La médiane est 1 700 € et la moyenne est plus grande que la médiane",
+      "unite": null,
+      "choix": [
+        "La médiane est 1 700 € et la moyenne est plus grande que la médiane",
+        "La médiane est 1 700 € et la moyenne est plus petite que la médiane",
+        "La médiane et la moyenne valent toutes les deux 1 700 €",
+        "La moyenne est 1 700 € et la médiane est 2 920 €"
+      ],
+      "explication": "La médiane est la 3e valeur : 1 700 €. La somme vaut 14 600 €, donc la moyenne est 14 600 ÷ 5 = 2 920 €, tirée vers le haut par le salaire de 8 000 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "evolutions-01",
+      "notion": "evolutions",
+      "enonce": "Un article coûte 80 €. Son prix augmente de 25 %. Quel est son nouveau prix, en euros ?",
+      "type": "nombre",
+      "reponse": "100",
+      "unite": "€",
+      "choix": null,
+      "explication": "Augmenter de 25 %, c'est multiplier par 1 + 25/100 = 1,25. Tu calcules 80 × 1,25 = 100 : le nouveau prix est 100 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "evolutions-02",
+      "notion": "evolutions",
+      "enonce": "Quel est le coefficient multiplicateur associé à une baisse de 15 % ? Donne un nombre décimal.",
+      "type": "nombre",
+      "reponse": "0,85",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour une baisse de t %, le coefficient multiplicateur est 1 − t/100. Ici, tu calcules 1 − 0,15 = 0,85.",
+      "difficulte": 1
+    },
+    {
+      "id": "evolutions-03",
+      "notion": "evolutions",
+      "enonce": "Un salaire passe de 1 500 € à 1 800 €. Quel est le taux d'évolution du salaire, en pourcentage ?",
+      "type": "nombre",
+      "reponse": "20",
+      "unite": "%",
+      "choix": null,
+      "explication": "Le taux d'évolution vaut (valeur d'arrivée − valeur de départ) ÷ valeur de départ. Ici, (1 800 − 1 500) ÷ 1 500 = 300 ÷ 1 500 = 0,2, soit 20 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "evolutions-04",
+      "notion": "evolutions",
+      "enonce": "Le coefficient multiplicateur d'une évolution vaut 1,08. À quelle évolution correspond-il ?",
+      "type": "qcm",
+      "reponse": "Une hausse de 8 %",
+      "unite": null,
+      "choix": [
+        "Une hausse de 8 %",
+        "Une hausse de 108 %",
+        "Une baisse de 8 %",
+        "Une hausse de 0,08 %"
+      ],
+      "explication": "Le coefficient est supérieur à 1, donc c'est une hausse. Tu calcules 1,08 − 1 = 0,08, soit une hausse de 8 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "evolutions-05",
+      "notion": "evolutions",
+      "enonce": "Un téléphone coûte 400 €. Pendant les soldes, son prix baisse de 30 %. Quel est son prix soldé, en euros ?",
+      "type": "nombre",
+      "reponse": "280",
+      "unite": "€",
+      "choix": null,
+      "explication": "Baisser de 30 %, c'est multiplier par 1 − 0,3 = 0,7. Tu calcules 400 × 0,7 = 280 : le prix soldé est 280 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "evolutions-06",
+      "notion": "evolutions",
+      "enonce": "Un prix augmente de 10 %, puis encore de 10 %. Quel est le taux d'évolution global, en pourcentage ?",
+      "type": "nombre",
+      "reponse": "21",
+      "unite": "%",
+      "choix": null,
+      "explication": "Les coefficients se multiplient : 1,1 × 1,1 = 1,21. Le coefficient global 1,21 correspond à une hausse de 21 %, et pas de 20 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-07",
+      "notion": "evolutions",
+      "enonce": "Un prix augmente de 20 %, puis baisse de 20 %. Quel est le taux d'évolution global, en pourcentage ? Mets un signe − si c'est une baisse.",
+      "type": "nombre",
+      "reponse": "-4",
+      "unite": "%",
+      "choix": null,
+      "explication": "Tu multiplies les coefficients : 1,2 × 0,8 = 0,96. Le coefficient global 0,96 donne 0,96 − 1 = −0,04, soit une baisse de 4 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-08",
+      "notion": "evolutions",
+      "enonce": "Après une hausse de 25 %, un loyer vaut 750 €. Quel était le loyer avant la hausse, en euros ?",
+      "type": "nombre",
+      "reponse": "600",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le loyer de départ multiplié par 1,25 donne 750 €, donc tu divises : 750 ÷ 1,25 = 600. Le loyer était de 600 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-09",
+      "notion": "evolutions",
+      "enonce": "Une entreprise comptait 250 salariés. Elle en compte maintenant 200. Quel est le taux d'évolution du nombre de salariés, en pourcentage ? Mets un signe − si c'est une baisse.",
+      "type": "nombre",
+      "reponse": "-20",
+      "unite": "%",
+      "choix": null,
+      "explication": "Tu calcules (200 − 250) ÷ 250 = −50 ÷ 250 = −0,2. Le taux d'évolution est donc −20 % : c'est une baisse de 20 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-10",
+      "notion": "evolutions",
+      "enonce": "Un prix baisse de 50 %. Quelle évolution permet de revenir au prix de départ ?",
+      "type": "qcm",
+      "reponse": "Une hausse de 100 %",
+      "unite": null,
+      "choix": [
+        "Une hausse de 100 %",
+        "Une hausse de 50 %",
+        "Une hausse de 200 %",
+        "Une hausse de 150 %"
+      ],
+      "explication": "La baisse de 50 % a pour coefficient 0,5, donc l'évolution réciproque a pour coefficient 1 ÷ 0,5 = 2. Multiplier par 2, c'est une hausse de 100 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-11",
+      "notion": "evolutions",
+      "enonce": "Un prix baisse de 10 %, puis augmente de 30 %. Quel est le taux d'évolution global, en pourcentage ? Mets un signe − si c'est une baisse.",
+      "type": "nombre",
+      "reponse": "17",
+      "unite": "%",
+      "choix": null,
+      "explication": "Tu multiplies les coefficients : 0,9 × 1,3 = 1,17. Le coefficient global 1,17 correspond à une hausse de 17 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "evolutions-12",
+      "notion": "evolutions",
+      "enonce": "Un prix baisse de 20 %. De quel pourcentage doit-il ensuite augmenter pour revenir à sa valeur de départ ?",
+      "type": "nombre",
+      "reponse": "25",
+      "unite": "%",
+      "choix": null,
+      "explication": "Le coefficient de la baisse est 0,8, donc celui de l'évolution réciproque est 1 ÷ 0,8 = 1,25. Il faut une hausse de 25 %, et pas de 20 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "evolutions-13",
+      "notion": "evolutions",
+      "enonce": "Le prix d'un article augmente de 25 %, puis baisse de 20 %. Que peux-tu dire du prix final ?",
+      "type": "qcm",
+      "reponse": "Il est égal au prix de départ",
+      "unite": null,
+      "choix": [
+        "Il est égal au prix de départ",
+        "Il a augmenté de 5 %",
+        "Il a baissé de 5 %",
+        "Il a augmenté de 45 %"
+      ],
+      "explication": "Tu multiplies les coefficients : 1,25 × 0,8 = 1. Un coefficient global égal à 1 signifie que le prix n'a pas changé.",
+      "difficulte": 3
+    },
+    {
+      "id": "evolutions-14",
+      "notion": "evolutions",
+      "enonce": "Le chiffre d'affaires d'une entreprise baisse de 40 %, puis augmente de 50 %. Quel est le taux d'évolution global, en pourcentage ? Mets un signe − si c'est une baisse.",
+      "type": "nombre",
+      "reponse": "-10",
+      "unite": "%",
+      "choix": null,
+      "explication": "Tu multiplies les coefficients : 0,6 × 1,5 = 0,9. Le coefficient global 0,9 donne 0,9 − 1 = −0,1, soit une baisse de 10 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "indices-01",
+      "notion": "indices",
+      "enonce": "Le prix d'un produit vaut 50 € en 2020 et 60 € en 2025. Quel est l'indice du prix en 2025, base 100 en 2020 ?",
+      "type": "nombre",
+      "reponse": "120",
+      "unite": null,
+      "choix": null,
+      "explication": "L'indice se calcule par valeur ÷ valeur de base × 100. Ici, 60 ÷ 50 × 100 = 1,2 × 100 = 120.",
+      "difficulte": 1
+    },
+    {
+      "id": "indices-02",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du loyer d'un appartement vaut 112 en 2025. Quel est le taux d'évolution du loyer entre 2020 et 2025, en pourcentage ?",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": "%",
+      "choix": null,
+      "explication": "Depuis l'année de base, le taux d'évolution en % est l'indice moins 100. Ici, 112 − 100 = 12, donc le loyer a augmenté de 12 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "indices-03",
+      "notion": "indices",
+      "enonce": "Une grandeur vaut V₀ l'année de base (indice 100) et V₁ une autre année. Quelle formule donne l'indice I₁ de cette autre année ?",
+      "type": "qcm",
+      "reponse": "I₁ = V₁ ÷ V₀ × 100",
+      "unite": null,
+      "choix": [
+        "I₁ = V₁ ÷ V₀ × 100",
+        "I₁ = V₀ ÷ V₁ × 100",
+        "I₁ = (V₁ − V₀) × 100",
+        "I₁ = V₁ × V₀ ÷ 100"
+      ],
+      "explication": "L'indice est proportionnel à la valeur : V₀ correspond à 100, donc V₁ correspond à V₁ ÷ V₀ × 100. Si V₁ = V₀, tu retrouves bien l'indice 100.",
+      "difficulte": 1
+    },
+    {
+      "id": "indices-04",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du prix d'un produit vaut 130 en 2025. Quelle affirmation est juste ?",
+      "type": "qcm",
+      "reponse": "Le prix a augmenté de 30 % entre 2020 et 2025",
+      "unite": null,
+      "choix": [
+        "Le prix a augmenté de 30 % entre 2020 et 2025",
+        "Le prix vaut 130 € en 2025",
+        "Le prix a augmenté de 130 % entre 2020 et 2025",
+        "Le prix a été multiplié par 130 entre 2020 et 2025"
+      ],
+      "explication": "L'indice passe de 100 à 130, donc le prix est multiplié par 130 ÷ 100 = 1,3. Un coefficient de 1,3 correspond à une hausse de 30 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "indices-05",
+      "notion": "indices",
+      "enonce": "En 2020, année de base (indice 100), une entreprise compte 200 salariés. En 2025, l'indice du nombre de salariés vaut 110. Combien de salariés compte-t-elle en 2025 ?",
+      "type": "nombre",
+      "reponse": "220",
+      "unite": null,
+      "choix": null,
+      "explication": "L'indice 110 signifie que le nombre de salariés est multiplié par 1,1. Tu calcules 200 × 1,1 = 220 salariés.",
+      "difficulte": 1
+    },
+    {
+      "id": "indices-06",
+      "notion": "indices",
+      "enonce": "Une entreprise a vendu 400 vélos en 2021 et 300 vélos en 2025. Quel est l'indice des ventes en 2025, base 100 en 2021 ?",
+      "type": "nombre",
+      "reponse": "75",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu calcules 300 ÷ 400 × 100 = 0,75 × 100 = 75. L'indice 75 traduit une baisse de 25 % des ventes.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-07",
+      "notion": "indices",
+      "enonce": "En 2020, année de base (indice 100), un kilo de café coûte 12 €. En 2025, l'indice du prix vaut 125. Quel est le prix du kilo de café en 2025, en euros ?",
+      "type": "nombre",
+      "reponse": "15",
+      "unite": "€",
+      "choix": null,
+      "explication": "L'indice 125 signifie que le prix est multiplié par 1,25. Tu calcules 12 × 1,25 = 15, donc le kilo coûte 15 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-08",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du prix d'un produit vaut 140 en 2025. En 2025, ce produit coûte 70 €. Quel était son prix en 2020, en euros ?",
+      "type": "nombre",
+      "reponse": "50",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le prix de 2020 multiplié par 1,4 donne 70 €, donc tu divises : 70 ÷ 1,4 = 50. Le prix était de 50 € en 2020.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-09",
+      "notion": "indices",
+      "enonce": "Le chiffre d'affaires d'une boutique est de 80 000 € en 2022 et de 92 000 € en 2025. Quel est l'indice du chiffre d'affaires en 2025, base 100 en 2022 ?",
+      "type": "nombre",
+      "reponse": "115",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu simplifies par 1 000 : 92 ÷ 80 = 1,15. L'indice vaut donc 1,15 × 100 = 115.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-10",
+      "notion": "indices",
+      "enonce": "En 2020, année de base (indice 100), un article coûte 40 €. En 2025, son indice vaut 90. De combien d'euros son prix a-t-il baissé entre 2020 et 2025 ?",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": "€",
+      "choix": null,
+      "explication": "L'indice 90 signifie que le prix est multiplié par 0,9, donc il vaut 40 × 0,9 = 36 € en 2025. La baisse est de 40 − 36 = 4 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-11",
+      "notion": "indices",
+      "enonce": "En 2020, année de base (indice 100), un salaire vaut 2 000 €. Il augmente de 150 € entre 2020 et 2025. Quel est l'indice du salaire en 2025 ? Donne un nombre décimal.",
+      "type": "nombre",
+      "reponse": "107,5",
+      "unite": null,
+      "choix": null,
+      "explication": "En 2025, le salaire vaut 2 000 + 150 = 2 150 €. Tu calcules 2 150 ÷ 2 000 × 100 = 1,075 × 100 = 107,5.",
+      "difficulte": 2
+    },
+    {
+      "id": "indices-12",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du prix d'un produit vaut 120 en 2023 et 132 en 2025. Quel est le taux d'évolution du prix entre 2023 et 2025 ?",
+      "type": "qcm",
+      "reponse": "10 %",
+      "unite": null,
+      "choix": [
+        "10 %",
+        "12 %",
+        "32 %",
+        "1,1 %"
+      ],
+      "explication": "Entre 2023 et 2025, le prix est multiplié par 132 ÷ 120 = 1,1, soit une hausse de 10 %. Attention : un écart de 12 points d'indice n'est pas une hausse de 12 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "indices-13",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du prix d'un produit vaut 80 en 2022 et 120 en 2025. Quel est l'indice du prix en 2025 si l'on prend 2022 comme année de base (indice 100) ?",
+      "type": "nombre",
+      "reponse": "150",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu changes de référence : l'indice 80 de 2022 devient 100. L'indice de 2025 vaut alors 120 ÷ 80 × 100 = 1,5 × 100 = 150.",
+      "difficulte": 3
+    },
+    {
+      "id": "indices-14",
+      "notion": "indices",
+      "enonce": "Base 100 en 2020, l'indice du nombre de clients d'un magasin vaut 80 en 2025. De quel pourcentage ce nombre doit-il augmenter pour revenir à son niveau de 2020 ?",
+      "type": "nombre",
+      "reponse": "25",
+      "unite": "%",
+      "choix": null,
+      "explication": "Pour passer de l'indice 80 à l'indice 100, il faut multiplier par 100 ÷ 80 = 1,25. C'est une hausse de 25 %, et pas de 20 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-arithmetiques-01",
+      "notion": "suites-arithmetiques",
+      "enonce": "La suite (uₙ) est arithmétique, de premier terme u₀ = 5 et de raison 3. Calcule u₁.",
+      "type": "nombre",
+      "reponse": "8",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour une suite arithmétique, tu ajoutes la raison : u₁ = u₀ + 3 = 5 + 3 = 8.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-arithmetiques-02",
+      "notion": "suites-arithmetiques",
+      "enonce": "La suite (uₙ) est arithmétique avec u₀ = 12 et u₁ = 7. Quelle est sa raison ?",
+      "type": "nombre",
+      "reponse": "-5",
+      "unite": null,
+      "choix": null,
+      "explication": "La raison est la différence entre deux termes consécutifs : r = u₁ − u₀ = 7 − 12 = −5.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-arithmetiques-03",
+      "notion": "suites-arithmetiques",
+      "enonce": "Une suite arithmétique a pour premier terme u₀ = 200 et pour raison 15. Calcule u₂.",
+      "type": "nombre",
+      "reponse": "230",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu ajoutes deux fois la raison : u₂ = u₀ + 2 × 15 = 200 + 30 = 230.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-arithmetiques-04",
+      "notion": "suites-arithmetiques",
+      "enonce": "Une suite arithmétique a pour raison 4 et u₅ = 23. Calcule u₆.",
+      "type": "nombre",
+      "reponse": "27",
+      "unite": null,
+      "choix": null,
+      "explication": "Le terme suivant s'obtient en ajoutant la raison : u₆ = u₅ + 4 = 23 + 4 = 27.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-arithmetiques-05",
+      "notion": "suites-arithmetiques",
+      "enonce": "Laquelle de ces listes donne les premiers termes d'une suite arithmétique ?",
+      "type": "qcm",
+      "reponse": "2 ; 5 ; 8 ; 11",
+      "unite": null,
+      "choix": [
+        "2 ; 5 ; 8 ; 11",
+        "2 ; 4 ; 8 ; 16",
+        "1 ; 4 ; 9 ; 16",
+        "3 ; 5 ; 9 ; 15"
+      ],
+      "explication": "Dans 2 ; 5 ; 8 ; 11, tu ajoutes toujours 3 : c'est une suite arithmétique de raison 3. Dans 2 ; 4 ; 8 ; 16, tu multiplies par 2, et les deux autres listes n'ont pas d'écart constant.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-arithmetiques-06",
+      "notion": "suites-arithmetiques",
+      "enonce": "Une suite arithmétique a pour premier terme u₀ = 7 et pour raison 3. Calcule u₁₀.",
+      "type": "nombre",
+      "reponse": "37",
+      "unite": null,
+      "choix": null,
+      "explication": "Avec uₙ = u₀ + n × r, tu obtiens u₁₀ = 7 + 10 × 3. Donc u₁₀ = 7 + 30 = 37.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-07",
+      "notion": "suites-arithmetiques",
+      "enonce": "Un loyer mensuel vaut 650 € en 2026 et augmente de 12 € chaque année. Quel sera ce loyer en 2031 ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "710",
+      "unite": "€",
+      "choix": null,
+      "explication": "De 2026 à 2031, il y a 5 augmentations de 12 €. Le loyer vaut donc 650 + 5 × 12 = 650 + 60 = 710 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-08",
+      "notion": "suites-arithmetiques",
+      "enonce": "Tu places 150 € sur un compte, puis tu ajoutes 40 € à la fin de chaque mois. Combien as-tu sur le compte au bout de 12 mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "630",
+      "unite": "€",
+      "choix": null,
+      "explication": "C'est une suite arithmétique de premier terme 150 et de raison 40. Au bout de 12 mois : 150 + 12 × 40 = 150 + 480 = 630 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-09",
+      "notion": "suites-arithmetiques",
+      "enonce": "La suite (uₙ) est arithmétique de premier terme u₀ = 4 et de raison −2. Quelle est l'expression de uₙ ?",
+      "type": "qcm",
+      "reponse": "uₙ = 4 − 2n",
+      "unite": null,
+      "choix": [
+        "uₙ = 4 − 2n",
+        "uₙ = −2 + 4n",
+        "uₙ = 4 × (−2)ⁿ",
+        "uₙ = 4 − 2ⁿ"
+      ],
+      "explication": "Tu utilises uₙ = u₀ + n × r = 4 + n × (−2), c'est-à-dire uₙ = 4 − 2n. La forme 4 × (−2)ⁿ serait celle d'une suite géométrique.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-10",
+      "notion": "suites-arithmetiques",
+      "enonce": "Une suite arithmétique vérifie u₂ = 11 et u₅ = 20. Quelle est sa raison ?",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "De u₂ à u₅, tu ajoutes 3 fois la raison : 3r = 20 − 11 = 9. Donc r = 9 ÷ 3 = 3.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-11",
+      "notion": "suites-arithmetiques",
+      "enonce": "Pour tout entier n, uₙ = 20 − 3n. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "(uₙ) est arithmétique de raison −3, donc décroissante",
+      "unite": null,
+      "choix": [
+        "(uₙ) est arithmétique de raison −3, donc décroissante",
+        "(uₙ) est arithmétique de raison 20, donc croissante",
+        "(uₙ) est arithmétique de raison 3, donc croissante",
+        "(uₙ) est géométrique de raison −3, donc décroissante"
+      ],
+      "explication": "Tu peux écrire uₙ = 20 + n × (−3) : c'est une suite arithmétique de premier terme 20 et de raison −3. La raison est négative, donc la suite est décroissante.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-arithmetiques-12",
+      "notion": "suites-arithmetiques",
+      "enonce": "Une suite arithmétique vérifie u₃ = 14 et u₇ = 26. Calcule u₀.",
+      "type": "nombre",
+      "reponse": "5",
+      "unite": null,
+      "choix": null,
+      "explication": "De u₃ à u₇, tu ajoutes 4 fois la raison : 4r = 26 − 14 = 12, donc r = 3. Ensuite, u₀ = u₃ − 3 × 3 = 14 − 9 = 5.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-arithmetiques-13",
+      "notion": "suites-arithmetiques",
+      "enonce": "Un salaire mensuel vaut 1 800 € en 2026 et augmente de 30 € chaque année. En quelle année dépassera-t-il 2 000 € pour la première fois ? Donne l'année.",
+      "type": "nombre",
+      "reponse": "2033",
+      "unite": null,
+      "choix": null,
+      "explication": "L'année 2026 + n, le salaire vaut 1 800 + 30n : pour n = 6 tu trouves 1 980 €, et pour n = 7 tu trouves 2 010 €. Il dépasse donc 2 000 € pour la première fois en 2026 + 7 = 2033.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-arithmetiques-14",
+      "notion": "suites-arithmetiques",
+      "enonce": "Un abonnement coûte 25 € le 1er mois, puis son prix augmente de 2 € chaque mois. On note u₁ = 25 le prix du 1er mois. Quel est le prix du 10e mois ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "43",
+      "unite": "€",
+      "choix": null,
+      "explication": "Du 1er au 10e mois, il y a 9 augmentations, pas 10 : u₁₀ = u₁ + 9 × 2. Donc u₁₀ = 25 + 18 = 43 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-geometriques-01",
+      "notion": "suites-geometriques",
+      "enonce": "La suite (uₙ) est géométrique, de premier terme u₀ = 5 et de raison 2. Calcule u₁.",
+      "type": "nombre",
+      "reponse": "10",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour une suite géométrique, tu multiplies par la raison : u₁ = u₀ × 2 = 5 × 2 = 10.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-geometriques-02",
+      "notion": "suites-geometriques",
+      "enonce": "La suite (uₙ) est géométrique avec u₀ = 3 et u₁ = 12. Quelle est sa raison ?",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": null,
+      "choix": null,
+      "explication": "La raison est le quotient de deux termes consécutifs : q = u₁ ÷ u₀ = 12 ÷ 3 = 4.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-geometriques-03",
+      "notion": "suites-geometriques",
+      "enonce": "Une suite géométrique a pour premier terme u₀ = 2 et pour raison 3. Calcule u₂.",
+      "type": "nombre",
+      "reponse": "18",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu multiplies deux fois par 3 : u₁ = 2 × 3 = 6. Puis u₂ = 6 × 3 = 18.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-geometriques-04",
+      "notion": "suites-geometriques",
+      "enonce": "Une suite géométrique a pour raison 0,5 et u₄ = 40. Calcule u₅.",
+      "type": "nombre",
+      "reponse": "20",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu multiplies par la raison : u₅ = u₄ × 0,5 = 40 × 0,5 = 20. Multiplier par 0,5 revient à diviser par 2.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-geometriques-05",
+      "notion": "suites-geometriques",
+      "enonce": "Laquelle de ces listes donne les premiers termes d'une suite géométrique ?",
+      "type": "qcm",
+      "reponse": "3 ; 6 ; 12 ; 24",
+      "unite": null,
+      "choix": [
+        "3 ; 6 ; 12 ; 24",
+        "3 ; 6 ; 9 ; 12",
+        "1 ; 4 ; 9 ; 16",
+        "2 ; 4 ; 8 ; 14"
+      ],
+      "explication": "Dans 3 ; 6 ; 12 ; 24, tu multiplies toujours par 2 : c'est une suite géométrique de raison 2. Dans 3 ; 6 ; 9 ; 12, tu ajoutes 3 (suite arithmétique), et les deux autres listes n'ont pas de quotient constant.",
+      "difficulte": 1
+    },
+    {
+      "id": "suites-geometriques-06",
+      "notion": "suites-geometriques",
+      "enonce": "Une suite géométrique a pour premier terme u₀ = 3 et pour raison 2. Calcule u₄ avec la formule uₙ = u₀ × qⁿ.",
+      "type": "nombre",
+      "reponse": "48",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu obtiens u₄ = 3 × 2⁴, et 2⁴ = 16. Donc u₄ = 3 × 16 = 48.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-07",
+      "notion": "suites-geometriques",
+      "enonce": "Un capital augmente de 3 % par an. Les capitaux successifs forment une suite géométrique. Quelle est sa raison ? Donne un nombre décimal.",
+      "type": "nombre",
+      "reponse": "1,03",
+      "unite": null,
+      "choix": null,
+      "explication": "Augmenter de 3 %, c'est multiplier par 1 + 3/100, soit 1,03. La raison est donc 1,03.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-08",
+      "notion": "suites-geometriques",
+      "enonce": "Le nombre d'abonnés d'un journal baisse de 20 % chaque année. Ces nombres forment une suite géométrique. Quelle est sa raison ? Donne un nombre décimal.",
+      "type": "nombre",
+      "reponse": "0,8",
+      "unite": null,
+      "choix": null,
+      "explication": "Baisser de 20 %, c'est multiplier par 1 − 20/100, soit 0,8. La raison est donc 0,8.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-09",
+      "notion": "suites-geometriques",
+      "enonce": "Le nombre de visiteurs d'un site internet double chaque mois. Il y en a 500 en janvier. Combien y en a-t-il en avril ?",
+      "type": "nombre",
+      "reponse": "4000",
+      "unite": null,
+      "choix": null,
+      "explication": "De janvier à avril, le nombre double 3 fois : 500 × 2³. Comme 2³ = 8, tu trouves 500 × 8 = 4 000 visiteurs.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-10",
+      "notion": "suites-geometriques",
+      "enonce": "La suite (uₙ) est géométrique de premier terme u₀ = 50 et de raison 0,9. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "(uₙ) est décroissante",
+      "unite": null,
+      "choix": [
+        "(uₙ) est décroissante",
+        "(uₙ) est croissante",
+        "(uₙ) est constante",
+        "(uₙ) est croissante puis décroissante"
+      ],
+      "explication": "Le premier terme 50 est positif et la raison 0,9 est comprise entre 0 et 1 : chaque terme vaut 90 % du précédent. La suite est donc décroissante.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-11",
+      "notion": "suites-geometriques",
+      "enonce": "Un salaire de 2 000 € augmente de 5 % par an. Quel est ce salaire au bout de 2 ans ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "2205",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le coefficient multiplicateur est 1,05 : au bout d'un an, 2 000 × 1,05 = 2 100 €. Au bout de deux ans, 2 100 × 1,05 = 2 205 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "suites-geometriques-12",
+      "notion": "suites-geometriques",
+      "enonce": "Une voiture achetée 20 000 € perd 15 % de sa valeur chaque année. On note vₙ sa valeur, en euros, au bout de n années. Quelle expression donne vₙ ?",
+      "type": "qcm",
+      "reponse": "vₙ = 20 000 × 0,85ⁿ",
+      "unite": null,
+      "choix": [
+        "vₙ = 20 000 × 0,85ⁿ",
+        "vₙ = 20 000 × 1,15ⁿ",
+        "vₙ = 20 000 − 3 000n",
+        "vₙ = 20 000 × 0,15ⁿ"
+      ],
+      "explication": "Perdre 15 %, c'est multiplier par 1 − 0,15, soit 0,85, chaque année : vₙ = 20 000 × 0,85ⁿ. Retirer 3 000 € par an donnerait une baisse arithmétique, pas une baisse de 15 % chaque année.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-geometriques-13",
+      "notion": "suites-geometriques",
+      "enonce": "La suite (uₙ) est géométrique, de raison positive, avec u₁ = 6 et u₃ = 54. Quelle est sa raison ?",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour passer de u₁ à u₃, tu multiplies deux fois par q : q² = 54 ÷ 6 = 9. La raison est positive, donc q = 3.",
+      "difficulte": 3
+    },
+    {
+      "id": "suites-geometriques-14",
+      "notion": "suites-geometriques",
+      "enonce": "Un capital de 1 000 € augmente de 10 % chaque année. Quel est ce capital au bout de 3 ans ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "1331",
+      "unite": "€",
+      "choix": null,
+      "explication": "Augmenter de 10 %, c'est multiplier par 1,1 : 1 000 × 1,1 = 1 100, puis 1 100 × 1,1 = 1 210. Enfin, 1 210 × 1,1 = 1 331 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "second-degre-01",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = 2(x − 3)(x + 5). Donne la racine positive de f.",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "Un produit est nul si l'un de ses facteurs est nul : x − 3 = 0 donne x = 3 et x + 5 = 0 donne x = −5. La racine positive est 3.",
+      "difficulte": 1
+    },
+    {
+      "id": "second-degre-02",
+      "notion": "second-degre",
+      "enonce": "Quelles sont les racines de f(x) = 4(x + 2)(x − 9) ?",
+      "type": "qcm",
+      "reponse": "−2 et 9",
+      "unite": null,
+      "choix": [
+        "−2 et 9",
+        "2 et −9",
+        "2 et 9",
+        "4, −2 et 9"
+      ],
+      "explication": "Tu cherches quand chaque facteur s'annule : x + 2 = 0 donne x = −2 et x − 9 = 0 donne x = 9. Le coefficient 4 n'est pas une racine.",
+      "difficulte": 1
+    },
+    {
+      "id": "second-degre-03",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = 3(x − 1)(x − 2). Calcule f(4).",
+      "type": "nombre",
+      "reponse": "18",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 4 : f(4) = 3 × (4 − 1) × (4 − 2) = 3 × 3 × 2. Donc f(4) = 18.",
+      "difficulte": 1
+    },
+    {
+      "id": "second-degre-04",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = (x − 2)(x − 8). Donne l'abscisse du sommet de sa parabole.",
+      "type": "nombre",
+      "reponse": "5",
+      "unite": null,
+      "choix": null,
+      "explication": "Les racines sont 2 et 8. Le sommet est sur l'axe de symétrie, au milieu des racines : (2 + 8) ÷ 2 = 5.",
+      "difficulte": 1
+    },
+    {
+      "id": "second-degre-05",
+      "notion": "second-degre",
+      "enonce": "On donne P(x) = 5(x − 1)(x − 2)(x + 4), de degré 3. Donne la plus petite racine de P.",
+      "type": "nombre",
+      "reponse": "-4",
+      "unite": null,
+      "choix": null,
+      "explication": "Les racines sont 1, 2 et −4, car x + 4 = 0 donne x = −4. La plus petite est −4.",
+      "difficulte": 1
+    },
+    {
+      "id": "second-degre-06",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = 5(x + 6)(x − 2). Sa parabole a pour axe de symétrie la droite d'équation x = c. Donne c.",
+      "type": "nombre",
+      "reponse": "-2",
+      "unite": null,
+      "choix": null,
+      "explication": "Les racines sont −6 et 2. L'axe de symétrie passe par leur milieu : (−6 + 2) ÷ 2 = −4 ÷ 2 = −2.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-07",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = 2(x − 3)(x + 4). Calcule f(0).",
+      "type": "nombre",
+      "reponse": "-24",
+      "unite": null,
+      "choix": null,
+      "explication": "Tu remplaces x par 0 : f(0) = 2 × (0 − 3) × (0 + 4) = 2 × (−3) × 4. Donc f(0) = −24.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-08",
+      "notion": "second-degre",
+      "enonce": "Une boutique vend un article x euros. Son bénéfice, en euros, est B(x) = −10(x − 2)(x − 12). Calcule le bénéfice pour un prix de 4 €, en euros.",
+      "type": "nombre",
+      "reponse": "160",
+      "unite": "€",
+      "choix": null,
+      "explication": "B(4) = −10 × (4 − 2) × (4 − 12) = −10 × 2 × (−8). Deux facteurs négatifs donnent un produit positif : B(4) = 160 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-09",
+      "notion": "second-degre",
+      "enonce": "On donne f(x) = 2(x − 1)(x − 5). Sur quel intervalle f(x) est-il strictement négatif ?",
+      "type": "qcm",
+      "reponse": "]1 ; 5[",
+      "unite": null,
+      "choix": [
+        "]1 ; 5[",
+        "]−∞ ; 1[ ∪ ]5 ; +∞[",
+        "]−5 ; −1[",
+        "]−∞ ; 5["
+      ],
+      "explication": "Ici a = 2 > 0 : f(x) est du signe de a à l'extérieur des racines 1 et 5, et du signe contraire entre elles. Donc f(x) < 0 sur ]1 ; 5[.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-10",
+      "notion": "second-degre",
+      "enonce": "Une entreprise produit x tonnes, avec x entre 0 et 10. Son résultat, en milliers d'euros, est R(x) = −3(x − 2)(x − 8). Sur quel intervalle R(x) est-il strictement positif ?",
+      "type": "qcm",
+      "reponse": "]2 ; 8[",
+      "unite": null,
+      "choix": [
+        "]2 ; 8[",
+        "[0 ; 2[ ∪ ]8 ; 10]",
+        "]8 ; 10]",
+        "[0 ; 8["
+      ],
+      "explication": "Ici a = −3 < 0 : R(x) est négatif à l'extérieur des racines 2 et 8, et positif entre elles. Donc R(x) > 0 sur ]2 ; 8[.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-11",
+      "notion": "second-degre",
+      "enonce": "Une usine fabrique x milliers de pièces. Son bénéfice est B(x) = −4(x − 3)(x − 11), en milliers d'euros. Pour combien de milliers de pièces le bénéfice est-il maximal ?",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": null,
+      "choix": null,
+      "explication": "a = −4 < 0, donc la parabole est tournée vers le bas et a un maximum. Il est atteint au milieu des racines : (3 + 11) ÷ 2 = 7.",
+      "difficulte": 2
+    },
+    {
+      "id": "second-degre-12",
+      "notion": "second-degre",
+      "enonce": "Un artisan fabrique x objets. Son bénéfice, en euros, est B(x) = −2(x − 10)(x − 50). Calcule son bénéfice maximal, en euros.",
+      "type": "nombre",
+      "reponse": "800",
+      "unite": "€",
+      "choix": null,
+      "explication": "a = −2 < 0 : le maximum est atteint au milieu des racines, (10 + 50) ÷ 2 = 30. B(30) = −2 × 20 × (−20) = 800, donc le bénéfice maximal est 800 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "second-degre-13",
+      "notion": "second-degre",
+      "enonce": "Un polynôme du second degré s'écrit f(x) = a(x − 1)(x − 5). On sait que f(0) = 10. Donne a.",
+      "type": "nombre",
+      "reponse": "2",
+      "unite": null,
+      "choix": null,
+      "explication": "f(0) = a × (0 − 1) × (0 − 5) = a × (−1) × (−5) = 5a. Comme f(0) = 10, 5a = 10, donc a = 2.",
+      "difficulte": 3
+    },
+    {
+      "id": "second-degre-14",
+      "notion": "second-degre",
+      "enonce": "On donne P(x) = 2(x + 1)(x − 2)(x − 4). Quel est le signe de P(x) sur l'intervalle ]2 ; 4[ ?",
+      "type": "qcm",
+      "reponse": "strictement négatif",
+      "unite": null,
+      "choix": [
+        "strictement négatif",
+        "strictement positif",
+        "positif puis négatif",
+        "négatif puis positif"
+      ],
+      "explication": "Pour x entre 2 et 4 : x + 1 > 0, x − 2 > 0 et x − 4 < 0. Avec 2 > 0, le produit a un seul facteur négatif, donc P(x) < 0 sur ]2 ; 4[.",
+      "difficulte": 3
+    },
+    {
+      "id": "derivation-01",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x² + 5x. Quelle est sa dérivée f'(x) ?",
+      "type": "qcm",
+      "reponse": "2x + 5",
+      "unite": null,
+      "choix": [
+        "2x + 5",
+        "2x",
+        "x + 5",
+        "2x² + 5"
+      ],
+      "explication": "La dérivée de x² est 2x et celle de 5x est 5. Donc f'(x) = 2x + 5.",
+      "difficulte": 1
+    },
+    {
+      "id": "derivation-02",
+      "notion": "derivation",
+      "enonce": "La tangente à la courbe de f au point d'abscisse 1 passe par A(1 ; 3) et B(3 ; 7). Donne f'(1).",
+      "type": "nombre",
+      "reponse": "2",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(1) est le coefficient directeur de la tangente : (7 − 3) ÷ (3 − 1) = 4 ÷ 2 = 2.",
+      "difficulte": 1
+    },
+    {
+      "id": "derivation-03",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x². Donne le coefficient directeur de la tangente à sa courbe au point d'abscisse 5.",
+      "type": "nombre",
+      "reponse": "10",
+      "unite": null,
+      "choix": null,
+      "explication": "Le coefficient directeur de la tangente en 5 est f'(5). Ici f'(x) = 2x, donc f'(5) = 2 × 5 = 10.",
+      "difficulte": 1
+    },
+    {
+      "id": "derivation-04",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = 4x − 7. Calcule f'(10).",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": null,
+      "choix": null,
+      "explication": "La dérivée de 4x est 4 et celle de la constante −7 est 0. Donc f'(x) = 4 pour tout x, et f'(10) = 4.",
+      "difficulte": 1
+    },
+    {
+      "id": "derivation-05",
+      "notion": "derivation",
+      "enonce": "Sur [0 ; 10], la dérivée B' du bénéfice B d'une entreprise est strictement positive. Sur [0 ; 10], la fonction B est…",
+      "type": "qcm",
+      "reponse": "strictement croissante",
+      "unite": null,
+      "choix": [
+        "strictement croissante",
+        "strictement décroissante",
+        "constante",
+        "strictement positive"
+      ],
+      "explication": "Si la dérivée est strictement positive sur un intervalle, la fonction est strictement croissante sur cet intervalle. Le signe de B' ne dit rien du signe de B.",
+      "difficulte": 1
+    },
+    {
+      "id": "derivation-06",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x³ − 6x² + 2. Quelle est sa dérivée f'(x) ?",
+      "type": "qcm",
+      "reponse": "3x² − 12x",
+      "unite": null,
+      "choix": [
+        "3x² − 12x",
+        "3x² − 12x + 2",
+        "3x² − 6x",
+        "x² − 12x"
+      ],
+      "explication": "La dérivée de x³ est 3x², celle de −6x² est −12x et celle de la constante 2 est 0. Donc f'(x) = 3x² − 12x.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-07",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = 2x³ − 5x. Calcule f'(−1).",
+      "type": "nombre",
+      "reponse": "1",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(x) = 2 × 3x² − 5 = 6x² − 5. Avec (−1)² = 1, f'(−1) = 6 × 1 − 5 = 1.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-08",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = −x² + 6x. Donne le coefficient directeur de la tangente à sa courbe au point d'abscisse 4.",
+      "type": "nombre",
+      "reponse": "-2",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(x) = −2x + 6. Le coefficient directeur cherché est f'(4) = −2 × 4 + 6 = −2.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-09",
+      "notion": "derivation",
+      "enonce": "Le coût de production, en euros, de x objets est C(x) = 0,5x² + 20x + 100. Calcule C'(10).",
+      "type": "nombre",
+      "reponse": "30",
+      "unite": null,
+      "choix": null,
+      "explication": "La dérivée de 0,5x² est 0,5 × 2x = x, celle de 20x est 20 et celle de 100 est 0 : C'(x) = x + 20. Donc C'(10) = 10 + 20 = 30.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-10",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x² − 8x + 3. En quelle abscisse la tangente à sa courbe est-elle horizontale ?",
+      "type": "nombre",
+      "reponse": "4",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(x) = 2x − 8. Une tangente horizontale a un coefficient directeur nul : 2x − 8 = 0, donc x = 4.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-11",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x³. Calcule f'(−2).",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(x) = 3x². Avec (−2)² = 4, f'(−2) = 3 × 4 = 12.",
+      "difficulte": 2
+    },
+    {
+      "id": "derivation-12",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x² + 1. La tangente à sa courbe au point A(2 ; 5) a pour équation y = mx + p. Donne p.",
+      "type": "nombre",
+      "reponse": "-3",
+      "unite": null,
+      "choix": null,
+      "explication": "m = f'(2), avec f'(x) = 2x : m = 4. La droite passe par A(2 ; 5), donc 5 = 4 × 2 + p, d'où p = 5 − 8 = −3.",
+      "difficulte": 3
+    },
+    {
+      "id": "derivation-13",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = x³ − 3x, de dérivée f'(x) = 3(x − 1)(x + 1). Sur [−1 ; 1], la fonction f est…",
+      "type": "qcm",
+      "reponse": "décroissante",
+      "unite": null,
+      "choix": [
+        "décroissante",
+        "croissante",
+        "croissante puis décroissante",
+        "décroissante puis croissante"
+      ],
+      "explication": "f'(x) est un polynôme de degré 2 avec a = 3 > 0 : il est négatif entre ses racines −1 et 1. Comme f'(x) ≤ 0 sur [−1 ; 1], f est décroissante sur cet intervalle.",
+      "difficulte": 3
+    },
+    {
+      "id": "derivation-14",
+      "notion": "derivation",
+      "enonce": "On donne f(x) = 2x² + bx, où b est un nombre. La tangente à sa courbe au point d'abscisse 1 a pour coefficient directeur 7. Donne b.",
+      "type": "nombre",
+      "reponse": "3",
+      "unite": null,
+      "choix": null,
+      "explication": "f'(x) = 4x + b, donc f'(1) = 4 + b. Le coefficient directeur vaut 7 : 4 + b = 7, donc b = 3.",
+      "difficulte": 3
+    },
+    {
+      "id": "tableaux-croises-01",
+      "notion": "tableaux-croises",
+      "enonce": "On interroge 200 élèves d'un lycée. Externes : 50 filles et 30 garçons. Demi-pensionnaires : 70 filles et 50 garçons. Quelle est la fréquence marginale des externes ? Donne-la sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,4",
+      "unite": null,
+      "choix": null,
+      "explication": "Il y a 50 + 30 = 80 externes sur 200 élèves. La fréquence marginale est 80/200 = 0,4.",
+      "difficulte": 1
+    },
+    {
+      "id": "tableaux-croises-02",
+      "notion": "tableaux-croises",
+      "enonce": "Une entreprise compte 200 salariés. Cadres : 30 hommes et 20 femmes. Employés : 70 hommes et 80 femmes. Quelle est la fréquence des cadres parmi les salariés ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "25",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 30 + 20 = 50 cadres sur 200 salariés. 50/200 = 0,25, soit 25 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "tableaux-croises-03",
+      "notion": "tableaux-croises",
+      "enonce": "Une agence compte 50 employés. Temps plein : 20 hommes et 15 femmes. Temps partiel : 5 hommes et 10 femmes. Quelle est la fréquence du temps partiel parmi les femmes ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "40",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 15 + 10 = 25 femmes, dont 10 à temps partiel. 10/25 = 0,4, soit 40 %.",
+      "difficulte": 1
+    },
+    {
+      "id": "tableaux-croises-04",
+      "notion": "tableaux-croises",
+      "enonce": "Dans une entreprise : cadres, 30 hommes et 20 femmes ; employés, 70 hommes et 80 femmes. Quel calcul donne la fréquence des femmes parmi les cadres ?",
+      "type": "qcm",
+      "reponse": "20/50",
+      "unite": null,
+      "choix": [
+        "20/50",
+        "20/100",
+        "20/200",
+        "50/200"
+      ],
+      "explication": "On se place parmi les cadres : il y en a 30 + 20 = 50, dont 20 femmes. La fréquence est donc 20/50.",
+      "difficulte": 1
+    },
+    {
+      "id": "tableaux-croises-05",
+      "notion": "tableaux-croises",
+      "enonce": "Un samedi, un magasin a 300 clients. Paiement par carte : 120 hommes et 90 femmes. Paiement en espèces : 30 hommes et 60 femmes. Quelle est la fréquence des femmes parmi les clients qui paient en espèces ? Donne-la sous forme de fraction irréductible.",
+      "type": "nombre",
+      "reponse": "2/3",
+      "unite": null,
+      "choix": null,
+      "explication": "Il y a 30 + 60 = 90 clients qui paient en espèces, dont 60 femmes. La fréquence est 60/90 = 2/3.",
+      "difficulte": 1
+    },
+    {
+      "id": "tableaux-croises-06",
+      "notion": "tableaux-croises",
+      "enonce": "Une entreprise compte 400 salariés. Production : 150 hommes et 90 femmes. Service commercial : 60 hommes et 100 femmes. Quelle est la fréquence marginale des femmes ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "47,5",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 90 + 100 = 190 femmes sur 400 salariés. 190/400 = 0,475, soit 47,5 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-07",
+      "notion": "tableaux-croises",
+      "enonce": "On interroge 200 personnes : 80 sont des seniors et 90 ont un vélo. Parmi les seniors, 30 ont un vélo. Quelle est la fréquence des personnes qui ont un vélo parmi les non-seniors ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "50",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 200 − 80 = 120 non-seniors, dont 90 − 30 = 60 ont un vélo. La fréquence est 60/120 = 0,5, soit 50 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-08",
+      "notion": "tableaux-croises",
+      "enonce": "Une entreprise compte 250 salariés, dont 100 femmes. Elle a 50 cadres, dont 20 femmes. Quelle est la fréquence des cadres parmi les hommes ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "20",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 250 − 100 = 150 hommes et 50 − 20 = 30 hommes cadres. 30/150 = 0,2, soit 20 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-09",
+      "notion": "tableaux-croises",
+      "enonce": "Une agence de voyages a 300 clients. Séjours en France : 90 en été et 60 en hiver. Séjours à l'étranger : 110 en été et 40 en hiver. Quelle est la fréquence des séjours à l'étranger parmi les séjours d'été ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "55",
+      "unite": "%",
+      "choix": null,
+      "explication": "Il y a 90 + 110 = 200 séjours d'été, dont 110 à l'étranger. 110/200 = 0,55, soit 55 %.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-10",
+      "notion": "tableaux-croises",
+      "enonce": "Une entreprise compte 40 cadres, dont 10 en télétravail, et 160 employés, dont 48 en télétravail. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "Le télétravail est plus fréquent chez les employés que chez les cadres",
+      "unite": null,
+      "choix": [
+        "Le télétravail est plus fréquent chez les employés que chez les cadres",
+        "Le télétravail est plus fréquent chez les cadres que chez les employés",
+        "25 % des salariés en télétravail sont des cadres",
+        "30 % des salariés sont en télétravail"
+      ],
+      "explication": "Chez les cadres : 10/40 = 25 %. Chez les employés : 48/160 = 30 %, donc le télétravail est plus fréquent chez les employés.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-11",
+      "notion": "tableaux-croises",
+      "enonce": "Une entreprise compte 500 salariés : 40 % sont des femmes et, parmi elles, 25 % sont cadres. Combien y a-t-il de femmes cadres ?",
+      "type": "nombre",
+      "reponse": "50",
+      "unite": null,
+      "choix": null,
+      "explication": "Il y a 0,4 × 500 = 200 femmes. Parmi elles, 0,25 × 200 = 50 sont cadres.",
+      "difficulte": 2
+    },
+    {
+      "id": "tableaux-croises-12",
+      "notion": "tableaux-croises",
+      "enonce": "Une banque a 400 clients, dont 60 % ont un crédit. Parmi ceux qui ont un crédit, 25 % ont moins de 30 ans ; parmi ceux sans crédit, 40 % ont moins de 30 ans. Quelle est la fréquence des moins de 30 ans parmi tous les clients ? Donne-la en pourcentage.",
+      "type": "nombre",
+      "reponse": "31",
+      "unite": "%",
+      "choix": null,
+      "explication": "Avec crédit : 240 clients, dont 0,25 × 240 = 60 jeunes. Sans crédit : 160 clients, dont 0,4 × 160 = 64 jeunes, donc 124/400 = 0,31, soit 31 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "tableaux-croises-13",
+      "notion": "tableaux-croises",
+      "enonce": "Dans une entreprise, 40 % des cadres sont des femmes et 20 % des femmes sont cadres. L'entreprise compte 30 cadres. Combien compte-t-elle de femmes ?",
+      "type": "nombre",
+      "reponse": "60",
+      "unite": null,
+      "choix": null,
+      "explication": "Il y a 0,4 × 30 = 12 femmes cadres. Elles représentent 20 % des femmes, donc il y a 12 ÷ 0,2 = 60 femmes.",
+      "difficulte": 3
+    },
+    {
+      "id": "tableaux-croises-14",
+      "notion": "tableaux-croises",
+      "enonce": "Dans un lycée, il y a autant de filles que de garçons. 60 % des filles et 40 % des garçons font du sport. Quelle affirmation est vraie ?",
+      "type": "qcm",
+      "reponse": "50 % des élèves font du sport",
+      "unite": null,
+      "choix": [
+        "50 % des élèves font du sport",
+        "100 % des élèves font du sport",
+        "60 % des élèves font du sport",
+        "On ne peut pas conclure sans l'effectif total"
+      ],
+      "explication": "Les filles sont la moitié des élèves : 0,5 × 0,6 + 0,5 × 0,4 = 0,3 + 0,2. On obtient 0,5, donc 50 % des élèves font du sport.",
+      "difficulte": 3
+    },
+    {
+      "id": "probabilites-conditionnelles-01",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Sur un arbre, P(A) = 0,4 et P_A(B) = 0,3. Calcule P(A ∩ B). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,12",
+      "unite": null,
+      "choix": null,
+      "explication": "On multiplie les probabilités le long du chemin : P(A ∩ B) = P(A) × P_A(B) = 0,4 × 0,3 = 0,12.",
+      "difficulte": 1
+    },
+    {
+      "id": "probabilites-conditionnelles-02",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Sur un arbre, P_A(B) = 0,85. Calcule P_A(B̄), où B̄ est l'événement contraire de B. Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,15",
+      "unite": null,
+      "choix": null,
+      "explication": "Les branches issues d'un même nœud ont une somme égale à 1. Donc P_A(B̄) = 1 − 0,85 = 0,15.",
+      "difficulte": 1
+    },
+    {
+      "id": "probabilites-conditionnelles-03",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Dans une entreprise, 60 % des salariés sont des femmes et la moitié des femmes travaille à temps partiel. On choisit un salarié au hasard. Quelle est la probabilité que ce soit une femme à temps partiel ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,3",
+      "unite": null,
+      "choix": null,
+      "explication": "On multiplie le long de la branche « femme » puis « temps partiel » : 0,6 × 0,5 = 0,3.",
+      "difficulte": 1
+    },
+    {
+      "id": "probabilites-conditionnelles-04",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "On sait que P(A) = 0,5 et P(A ∩ B) = 0,2. Calcule P_A(B). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,4",
+      "unite": null,
+      "choix": null,
+      "explication": "P_A(B) = P(A ∩ B) ÷ P(A). Ici 0,2 ÷ 0,5 = 0,4.",
+      "difficulte": 1
+    },
+    {
+      "id": "probabilites-conditionnelles-05",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Dans un magasin, 30 % des clients ont la carte de fidélité. Parmi eux, 80 % achètent un article en promotion. On note F « le client a la carte » et A « le client achète en promotion ». Que représente 0,8 ?",
+      "type": "qcm",
+      "reponse": "P_F(A)",
+      "unite": null,
+      "choix": [
+        "P_F(A)",
+        "P(F ∩ A)",
+        "P_A(F)",
+        "P(A)"
+      ],
+      "explication": "« Parmi les clients qui ont la carte » veut dire « sachant F ». Donc 0,8 = P_F(A).",
+      "difficulte": 1
+    },
+    {
+      "id": "probabilites-conditionnelles-06",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Sur un arbre, P(A) = 0,4, P_A(B) = 0,5 et P_Ā(B) = 0,25. Calcule P(B). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,35",
+      "unite": null,
+      "choix": null,
+      "explication": "P(A ∩ B) = 0,4 × 0,5 = 0,2 et P(Ā ∩ B) = 0,6 × 0,25 = 0,15. On additionne : P(B) = 0,2 + 0,15 = 0,35.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-07",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Sur un arbre, la première étape donne A ou Ā, la seconde donne B ou B̄. Quelle formule donne P(B) ?",
+      "type": "qcm",
+      "reponse": "P(A) × P_A(B) + P(Ā) × P_Ā(B)",
+      "unite": null,
+      "choix": [
+        "P(A) × P_A(B) + P(Ā) × P_Ā(B)",
+        "P_A(B) + P_Ā(B)",
+        "P(A) × P_A(B)",
+        "P(A) × P_A(B) + P(Ā)"
+      ],
+      "explication": "Deux chemins mènent à B : A puis B, et Ā puis B. On additionne leurs probabilités, chacune étant un produit le long du chemin.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-08",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Sur un arbre, P(A) = 0,3, P_A(B) = 0,6 et P_Ā(B) = 0,2. Calcule P(Ā ∩ B). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,14",
+      "unite": null,
+      "choix": null,
+      "explication": "D'abord P(Ā) = 1 − 0,3 = 0,7. Puis P(Ā ∩ B) = 0,7 × 0,2 = 0,14.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-09",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Dans un club, 40 % des adhérents sont adultes, et 10 % des adhérents sont des adultes qui font de la compétition. On choisit un adulte au hasard. Quelle est la probabilité qu'il fasse de la compétition ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,25",
+      "unite": null,
+      "choix": null,
+      "explication": "On divise la probabilité « adulte et compétition » par la probabilité « adulte ». 0,1 ÷ 0,4 = 0,25.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-10",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "On note A « le client est un particulier » et B « le client paie en ligne ». On lit : « 30 % des clients qui paient en ligne sont des particuliers ». Quelle égalité traduit cette phrase ?",
+      "type": "qcm",
+      "reponse": "P_B(A) = 0,3",
+      "unite": null,
+      "choix": [
+        "P_B(A) = 0,3",
+        "P_A(B) = 0,3",
+        "P(A ∩ B) = 0,3",
+        "P(A) = 0,3"
+      ],
+      "explication": "On se place parmi les clients qui paient en ligne, donc sachant B. La phrase se traduit par P_B(A) = 0,3.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-11",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Une entreprise compte 200 salariés, dont 80 cadres. 20 cadres et 30 non-cadres parlent allemand. On choisit au hasard un salarié qui parle allemand. Quelle est la probabilité que ce soit un cadre ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,4",
+      "unite": null,
+      "choix": null,
+      "explication": "Il y a 20 + 30 = 50 salariés qui parlent allemand, dont 20 cadres. La probabilité est 20/50 = 0,4.",
+      "difficulte": 2
+    },
+    {
+      "id": "probabilites-conditionnelles-12",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Dans un magasin, 60 % des clients sont des femmes. 50 % des femmes et 30 % des hommes achètent un article en solde. Quel pourcentage des clients achète un article en solde ?",
+      "type": "nombre",
+      "reponse": "42",
+      "unite": "%",
+      "choix": null,
+      "explication": "Femmes qui achètent : 0,6 × 0,5 = 0,3. Hommes qui achètent : 0,4 × 0,3 = 0,12, donc au total 0,3 + 0,12 = 0,42, soit 42 %.",
+      "difficulte": 3
+    },
+    {
+      "id": "probabilites-conditionnelles-13",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Une usine a deux machines. La machine M₁ fabrique 70 % des pièces, la machine M₂ le reste. 2 % des pièces de M₁ et 5 % des pièces de M₂ sont défectueuses. Quelle est la probabilité qu'une pièce choisie au hasard soit défectueuse ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,029",
+      "unite": null,
+      "choix": null,
+      "explication": "Chemin M₁ : 0,7 × 0,02 = 0,014. Chemin M₂ : 0,3 × 0,05 = 0,015, donc la probabilité est 0,014 + 0,015 = 0,029.",
+      "difficulte": 3
+    },
+    {
+      "id": "probabilites-conditionnelles-14",
+      "notion": "probabilites-conditionnelles",
+      "enonce": "Dans une entreprise, 40 % des salariés sont cadres. La moitié des cadres fait du télétravail, et 32 % de l'ensemble des salariés font du télétravail. Quelle est la probabilité qu'un non-cadre fasse du télétravail ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,2",
+      "unite": null,
+      "choix": null,
+      "explication": "Cadres en télétravail : 0,4 × 0,5 = 0,2, donc non-cadres en télétravail : 0,32 − 0,2 = 0,12. Les non-cadres représentent 0,6, d'où 0,12 ÷ 0,6 = 0,2.",
+      "difficulte": 3
+    },
+    {
+      "id": "variables-aleatoires-01",
+      "notion": "variables-aleatoires",
+      "enonce": "Un vendeur touche une prime X : 0 € avec la probabilité 0,5, 10 € avec la probabilité 0,3 et 20 € avec la probabilité 0,2. Calcule l'espérance de X. Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "7",
+      "unite": "€",
+      "choix": null,
+      "explication": "E(X) = 0 × 0,5 + 10 × 0,3 + 20 × 0,2. On obtient 0 + 3 + 4 = 7 €.",
+      "difficulte": 1
+    },
+    {
+      "id": "variables-aleatoires-02",
+      "notion": "variables-aleatoires",
+      "enonce": "Un client achète avec la probabilité 0,3. On note X la variable qui vaut 1 s'il achète et 0 sinon. Quelle est l'espérance E(X) ? Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,3",
+      "unite": null,
+      "choix": null,
+      "explication": "X suit une loi de Bernoulli de paramètre p = 0,3. Pour une telle loi, E(X) = p = 0,3.",
+      "difficulte": 1
+    },
+    {
+      "id": "variables-aleatoires-03",
+      "notion": "variables-aleatoires",
+      "enonce": "Une variable aléatoire X prend les valeurs 1, 2 et 3. On sait que P(X = 1) = 0,2 et P(X = 2) = 0,5. Calcule P(X = 3). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,3",
+      "unite": null,
+      "choix": null,
+      "explication": "La somme des probabilités vaut 1. Donc P(X = 3) = 1 − 0,2 − 0,5 = 0,3.",
+      "difficulte": 1
+    },
+    {
+      "id": "variables-aleatoires-04",
+      "notion": "variables-aleatoires",
+      "enonce": "X suit une loi de Bernoulli de paramètre 0,8. Calcule P(X = 0). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,2",
+      "unite": null,
+      "choix": null,
+      "explication": "Pour une loi de Bernoulli de paramètre p, P(X = 1) = p et P(X = 0) = 1 − p. Ici 1 − 0,8 = 0,2.",
+      "difficulte": 1
+    },
+    {
+      "id": "variables-aleatoires-05",
+      "notion": "variables-aleatoires",
+      "enonce": "Laquelle de ces variables aléatoires suit une loi de Bernoulli ?",
+      "type": "qcm",
+      "reponse": "X vaut 1 si un client achète, et 0 sinon",
+      "unite": null,
+      "choix": [
+        "X vaut 1 si un client achète, et 0 sinon",
+        "X est le résultat d'un lancer de dé",
+        "X est le nombre de clients entrés dans la journée",
+        "X est le montant dépensé par un client"
+      ],
+      "explication": "Une loi de Bernoulli n'a que deux issues, codées 1 (succès) et 0 (échec). C'est le cas de « le client achète ou non ».",
+      "difficulte": 1
+    },
+    {
+      "id": "variables-aleatoires-06",
+      "notion": "variables-aleatoires",
+      "enonce": "Un jeu coûte 2 € la partie. On reçoit 10 € avec la probabilité 0,1 et rien sinon. Quel est le gain moyen par partie, mise déduite ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "-1",
+      "unite": "€",
+      "choix": null,
+      "explication": "En moyenne, on reçoit 10 × 0,1 = 1 € par partie. On retire la mise : 1 − 2 = −1 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-07",
+      "notion": "variables-aleatoires",
+      "enonce": "X prend les valeurs −5, 0 et 10 avec les probabilités 0,4 ; 0,4 et 0,2. Calcule l'espérance E(X).",
+      "type": "nombre",
+      "reponse": "0",
+      "unite": null,
+      "choix": null,
+      "explication": "E(X) = (−5) × 0,4 + 0 × 0,4 + 10 × 0,2. On obtient −2 + 0 + 2 = 0.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-08",
+      "notion": "variables-aleatoires",
+      "enonce": "X prend les valeurs 0, 1 et 2. Laquelle de ces listes peut être la loi de probabilité de X ?",
+      "type": "qcm",
+      "reponse": "P(X = 0) = 0,2 ; P(X = 1) = 0,5 ; P(X = 2) = 0,3",
+      "unite": null,
+      "choix": [
+        "P(X = 0) = 0,2 ; P(X = 1) = 0,5 ; P(X = 2) = 0,3",
+        "P(X = 0) = 0,2 ; P(X = 1) = 0,5 ; P(X = 2) = 0,4",
+        "P(X = 0) = 0,3 ; P(X = 1) = 0,3 ; P(X = 2) = 0,3",
+        "P(X = 0) = 0,5 ; P(X = 1) = 0,6 ; P(X = 2) = −0,1"
+      ],
+      "explication": "Les probabilités doivent être positives et de somme 1. Seule la liste 0,2 ; 0,5 ; 0,3 convient, car la dernière contient une probabilité négative.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-09",
+      "notion": "variables-aleatoires",
+      "enonce": "On lance un dé équilibré à six faces. On reçoit 12 € si on obtient 6, 3 € si on obtient 5, et rien sinon. Quelle somme reçoit-on en moyenne par lancer ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "2,5",
+      "unite": "€",
+      "choix": null,
+      "explication": "Chaque face a la probabilité 1/6 : 12 × 1/6 = 2 et 3 × 1/6 = 0,5. En moyenne, on reçoit 2 + 0,5 = 2,5 €.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-10",
+      "notion": "variables-aleatoires",
+      "enonce": "Dans un jeu, l'espérance du gain, mise déduite, est égale à −0,5 €. Que signifie ce résultat ?",
+      "type": "qcm",
+      "reponse": "Sur un grand nombre de parties, on perd en moyenne 0,50 € par partie",
+      "unite": null,
+      "choix": [
+        "Sur un grand nombre de parties, on perd en moyenne 0,50 € par partie",
+        "On perd exactement 0,50 € à chaque partie",
+        "On gagne en moyenne 0,50 € par partie",
+        "On a une chance sur deux de perdre"
+      ],
+      "explication": "L'espérance est un gain moyen sur un grand nombre de parties. Une espérance de −0,5 € signifie une perte moyenne de 0,50 € par partie, pas à chaque partie.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-11",
+      "notion": "variables-aleatoires",
+      "enonce": "X prend les valeurs 0, 2 et 4. On sait que P(X = 0) = 0,5 et P(X = 2) = 0,3. Calcule l'espérance E(X). Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "1,4",
+      "unite": null,
+      "choix": null,
+      "explication": "D'abord P(X = 4) = 1 − 0,5 − 0,3 = 0,2. Puis E(X) = 0 + 2 × 0,3 + 4 × 0,2 = 0,6 + 0,8 = 1,4.",
+      "difficulte": 2
+    },
+    {
+      "id": "variables-aleatoires-12",
+      "notion": "variables-aleatoires",
+      "enonce": "Une tombola vend 100 billets à 5 € chacun. Un billet fait gagner 200 €, deux billets font gagner 50 € chacun, les autres ne gagnent rien. Quel est le gain moyen par billet, prix du billet déduit ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "-2",
+      "unite": "€",
+      "choix": null,
+      "explication": "Les lots valent 200 + 2 × 50 = 300 € pour 100 billets, soit 3 € en moyenne par billet. On retire le prix du billet : 3 − 5 = −2 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "variables-aleatoires-13",
+      "notion": "variables-aleatoires",
+      "enonce": "Un jeu coûte 3 € la partie. On reçoit G euros avec la probabilité 0,25 et rien sinon. Quelle valeur de G rend le jeu équitable (gain moyen nul, mise déduite) ? Donne le résultat en euros.",
+      "type": "nombre",
+      "reponse": "12",
+      "unite": "€",
+      "choix": null,
+      "explication": "Le jeu est équitable si 0,25 × G − 3 = 0, c'est-à-dire 0,25 × G = 3. Donc G = 3 ÷ 0,25 = 12 €.",
+      "difficulte": 3
+    },
+    {
+      "id": "variables-aleatoires-14",
+      "notion": "variables-aleatoires",
+      "enonce": "X prend la valeur 8 avec la probabilité p et la valeur −2 avec la probabilité 1 − p. On sait que E(X) = 3. Calcule p. Donne le résultat sous forme décimale.",
+      "type": "nombre",
+      "reponse": "0,5",
+      "unite": null,
+      "choix": null,
+      "explication": "E(X) = 8p − 2(1 − p), ce qui donne 10p − 2. On résout 10p − 2 = 3, donc 10p = 5 et p = 0,5.",
+      "difficulte": 3
+    }
+  ]
+}
