@@ -20,7 +20,7 @@ Il te faut un iPhone avec iOS 17 ou plus récent (Réglages → Général → In
 
 3. L'icône **Maths STMG** apparaît sur ton écran d'accueil, avec un petit point orange à côté du nom : c'est la marque des apps en test. Ouvre-la comme n'importe quelle app.
 
-**Astuce.** Si tu lis cette page sur un ordinateur, envoie-toi le lien par message pour l'ouvrir sur ton iPhone : <https://testflight.apple.com/join/DWr2yQRf>. Si TestFlight dit que la version n'est pas encore disponible, c'est qu'Apple ne l'a pas encore validée : réessaie un peu plus tard.
+**Astuce.** Si tu lis cette page sur un ordinateur, envoie-toi le lien par message pour l'ouvrir sur ton iPhone : <https://testflight.apple.com/join/DWr2yQRf>.
 
 ## Au premier lancement
 
@@ -44,10 +44,11 @@ Et si l'app te pose souci, tout ce qu'elle contient est aussi sur ce site, sur t
 
 ## Confidentialité
 
-L'app Maths STMG ne collecte aucune donnée personnelle : pas de compte, pas de publicité, pas de mesure d'audience, aucun traceur.
+L'app Maths STMG ne collecte elle-même aucune donnée personnelle : pas de compte, pas de publicité, pas de mesure d'audience, aucun traceur.
 
 - Ta progression (réponses, séries de jours, réglages) est enregistrée seulement sur ton iPhone, et sauvegardée avec lui si tu utilises la sauvegarde iCloud.
 - L'app télécharge le contenu du cours (séances, questions, PDF) depuis ce site, hébergé par GitHub Pages, et n'envoie rien en retour. Comme pour toute page web, l'hébergeur voit passer l'adresse IP de la connexion.
 - Les rappels sont des notifications programmées sur le téléphone lui-même, sans serveur.
+- Comme tu l'installes avec TestFlight, Apple me montre quelques chiffres : la date d'installation, la version installée, le nombre d'ouvertures et les éventuels plantages. Avec le lien public, je ne vois ni ton nom ni ton e-mail.
 - Si tu m'envoies un retour par TestFlight, il passe par Apple, avec les informations qu'Apple y ajoute (modèle d'iPhone, version d'iOS).
 - Pour tout effacer : dans l'app, Réglages → Réinitialiser ma progression, ou supprime l'app.
