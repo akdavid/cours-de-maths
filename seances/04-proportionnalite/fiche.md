@@ -64,7 +64,7 @@ $$p = \frac{4{,}50 \times 5}{3} = \frac{22{,}50}{3} = 7{,}50 \text{ €}$$
 
 Ainsi, 2 h 15 min = 2,25 h. Attention : 1,15 h ne fait pas 1 h 15 min, mais 1 h 09 min.
 
-**Rédiger comme au bac.** Écris un calcul par ligne. Le signe $=$ relie seulement deux quantités égales. Termine par une phrase de réponse, avec l'unité.
+**Rédiger comme au bac.** Écris un calcul par ligne. Le signe $=$ relie seulement deux quantités égales. Termine par une phrase de réponse, avec l'unité. Toutes les règles, avec un exemple corrigé : page [Rédiger comme au bac](https://akdavid.github.io/cours-de-maths/rediger.html).
 
 | À éviter | À écrire |
 | --- | --- |
@@ -144,7 +144,7 @@ b) Une salariée est payée 12 € de l'heure. Lundi, elle a travaillé 7 h 45 m
 
 ## 5. Exercice en autonomie, comme au bac (20 min)
 
-Rédige sur une copie, comme au bac. Pour chaque question, écris tes calculs, puis une phrase de réponse avec l'unité.
+Rédige sur une copie, comme au bac. Pour chaque question, écris tes calculs, puis une phrase de réponse avec l'unité. Toutes les règles sont sur la page [Rédiger comme au bac](https://akdavid.github.io/cours-de-maths/rediger.html) du site.
 
 **Le traiteur**
 

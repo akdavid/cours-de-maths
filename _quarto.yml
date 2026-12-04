@@ -17,9 +17,11 @@ project:
     - progression.md
     - ressources.md
     - application.md
+    - rediger.md
     - seances/*/*.md
   resources:
     - "seances/*/*.pdf"
+    - rediger.pdf
     - "images/*"
 
 lang: fr
@@ -59,6 +61,8 @@ website:
       contents:
         - text: "Toutes les séances"
           href: seances.qmd
+        - text: "Méthode · Rédiger comme au bac"
+          href: rediger.md
         - text: "01 · Test de positionnement"
           href: seances/01-positionnement/test-positionnement.md
         - text: "01 · Corrigé détaillé du test"

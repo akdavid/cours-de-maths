@@ -4,7 +4,8 @@
 -- 2. Pages de séance : surtitre « Séance 02 · semaine du 30 novembre » et bouton PDF sous le titre.
 -- 3. Habille les fiches à partir des habitudes de rédaction, sans rien changer au Markdown :
 --    numéros et durées des parties « ## 1. … (10 min) », numéros de question **1.** / **1.1**,
---    encadrés **Méthode.**, **Erreur fréquente.**, **Attention.**, **À toi.**, pastille **Réponse : …**,
+--    encadrés **Méthode.**, **Erreur fréquente.**, **Attention.**, **À toi.**, **Copie à éviter.**,
+--    **Copie modèle.**, pastille **Réponse : …**,
 --    panneau « À retenir » pour les parties « … : l'essentiel », tableaux qui défilent sur téléphone,
 --    formules courtes jamais coupées en fin de ligne.
 -- 4. Accueil, page Séances et page Parcours : tableau de bord tiré de progression.md, du README
@@ -729,6 +730,8 @@ local ENCADRES = {
   { "^Méthode", "methode", "bi-lightbulb" },
   { "^Astuce", "methode", "bi-lightbulb" },
   { "^Rédiger comme au bac", "methode", "bi-pencil-square" },
+  { "^Copie à éviter", "attention", "bi-x-circle" },
+  { "^Copie modèle", "pret", "bi-check2-circle" },
   { "^Erreur fréquente", "attention", "bi-exclamation-triangle" },
   { "^Attention", "attention", "bi-exclamation-triangle" },
   { "^À toi", "atoi", "bi-pencil" },
@@ -738,7 +741,8 @@ local ENCADRES = {
 -- Étiquettes courtes, affichées en pastille ; les autres (« Méthode 1 : passer par l'unité. »)
 -- restent un titre en gras en tête de l'encadré.
 local COURTES = { ["Méthode."] = true, ["Astuce."] = true, ["Erreur fréquente."] = true, ["Attention."] = true,
-  ["À toi."] = true, ["Prêt pour la suite"] = true, ["Objectif"] = true }
+  ["À toi."] = true, ["Prêt pour la suite"] = true, ["Objectif"] = true,
+  ["Copie à éviter."] = true, ["Copie modèle."] = true }
 
 local function etiquette(b)
   if (b.t == "Para" or b.t == "Plain") and b.content[1] and b.content[1].t == "Strong" then
@@ -900,6 +904,7 @@ local INTROS = {
   ["progression.md"] = "Cinq blocs, de A à E, à raison d’une séance par semaine jusqu’à l’épreuve du 21&nbsp;juin. Ici, le calendrier complet.",
   ["ressources.md"] = "Des sites sûrs pour t’entraîner entre deux séances, et les textes officiels de l’épreuve.",
   ["application.md"] = "Tes automatismes du jour, tes fiches et le compte à rebours sur ton iPhone. Voici comment l’installer.",
+  ["rediger.md"] = "Au bac, le correcteur ne lit que ta copie. Voici comment y écrire tes réponses pour qu’il y trouve tous tes points.",
 }
 
 local function en_tete_page(h)

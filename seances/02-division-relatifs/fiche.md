@@ -108,7 +108,7 @@ a) $3 \times (-4) + 5$ ; b) $(-2) \times (-3) - 10$ ; c) $-8 + 2 \times (-3)$
 
 ## 5. Exercice en autonomie, comme au bac (20 min)
 
-Rédige sur une copie, comme au bac. Pour chaque question, écris tes calculs, puis une phrase de réponse avec l'unité.
+Rédige sur une copie, comme au bac. Pour chaque question, écris tes calculs, puis une phrase de réponse avec l'unité. Toutes les règles sont sur la page [Rédiger comme au bac](https://akdavid.github.io/cours-de-maths/rediger.html) du site.
 
 **La trésorerie d'un commerce**
 

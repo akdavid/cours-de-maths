@@ -13,7 +13,7 @@ Les deux épreuves portent sur le programme de maths de première STMG.
 - **2 heures, sans calculatrice**, coefficient 2 ;
 - **Partie 1 (6 points)** : automatismes, des questions à réponses courtes sans justification ;
 - **Partie 2 (14 points)** : 2 ou 3 exercices indépendants, à rédiger ;
-- la qualité de la rédaction compte pour 2 points sur 20.
+- la maîtrise de la langue (orthographe, phrases, vocabulaire, raisonnement) compte pour 2 points sur 20.
 
 ## Comment on travaille
 
@@ -21,6 +21,7 @@ Les deux épreuves portent sur le programme de maths de première STMG.
 - Chaque séance commence par 5 questions flash d'automatismes, sans calculatrice.
 - Entre deux séances : 30 à 45 minutes de travail perso, en 2 ou 3 fois. Trois fois 15 minutes valent mieux qu'une fois 45 minutes.
 - Pas de calculatrice à la maison non plus : c'est comme ça que les réflexes reviennent.
+- Les exercices « comme au bac » se rédigent sur une copie. La page [Rédiger comme au bac](rediger.md) explique comment.
 
 ## Organisation du dépôt
 
