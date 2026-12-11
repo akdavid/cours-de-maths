@@ -36,6 +36,6 @@ Les deux épreuves portent sur le programme de maths de première STMG.
 | N° | Date | Thème |
 | --- | --- | --- |
 | 01 | 29/11/2026 | [Test de positionnement](seances/01-positionnement/test-positionnement.md) et son [corrigé détaillé](seances/01-positionnement/corrige.md) |
-| 02 | semaine du 30/11 | [Division et nombres relatifs](seances/02-division-relatifs/fiche.md) et son [corrigé des parties 1 à 4](seances/02-division-relatifs/corrige.md) |
-| 03 | semaine du 7/12 | [Fractions et puissances de 10](seances/03-fractions-puissances/fiche.md) |
+| 02 | semaine du 30/11 | [Division et nombres relatifs](seances/02-division-relatifs/fiche.md) et son [corrigé détaillé](seances/02-division-relatifs/corrige.md) |
+| 03 | semaine du 7/12 | [Fractions et puissances de 10](seances/03-fractions-puissances/fiche.md) et son [corrigé des parties 1 à 4](seances/03-fractions-puissances/corrige.md) |
 | 04 | semaine du 14/12 | [Proportionnalité](seances/04-proportionnalite/fiche.md) |

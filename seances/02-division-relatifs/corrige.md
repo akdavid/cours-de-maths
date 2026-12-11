@@ -1,6 +1,6 @@
-# Séance 2 – Corrigé des parties 1 à 4
+# Séance 2 – Corrigé détaillé
 
-Ce corrigé couvre les parties 1 à 4 de la fiche, celles que tu peux faire seul. Cherche d'abord chaque question, puis compare ta méthode à celle proposée ici, pas seulement ton résultat. Les parties 5 et 6 viennent après la séance : leur corrigé aussi.
+Ce corrigé reprend toute la fiche. Cherche d'abord chaque question, puis compare ta méthode à celle proposée ici, pas seulement ton résultat.
 
 ## 1. Automatismes flash
 
@@ -124,4 +124,172 @@ $= -70$
 
 Le solde est de −70 € : le compte est à découvert de 70 €.
 
-**Prêt pour la suite** : note les questions où tu t'es trompé. On commencera la séance par elles.
+<!-- saut de page -->
+
+## 5. Exercice en autonomie : la trésorerie d'un commerce
+
+Compare ta copie question par question : les calculs, mais aussi les phrases de réponse et les unités. Les règles sont sur la page [Rédiger comme au bac](https://akdavid.github.io/cours-de-maths/rediger.html) du site.
+
+### Question 1 – Les soldes de fin de mois
+
+**Réponse : 1 700 € ; 900 € ; −600 € ; 0 € ; −300 € ; 1 100 €**
+
+**Méthode.** Chaque mois, on part du solde du mois précédent et on ajoute la variation, positive ou négative.
+
+Janvier : $500 + 1\,200 = 1\,700$\
+Février : $1\,700 - 800 = 900$\
+Mars : $900 - 1\,500 = -600$\
+Avril : $-600 + 600 = 0$\
+Mai : $0 - 300 = -300$\
+Juin : $-300 + 1\,400 = 1\,100$
+
+| Mois | janvier | février | mars | avril | mai | juin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Solde en fin de mois (€) | 1 700 | 900 | −600 | 0 | −300 | 1 100 |
+
+**Erreur fréquente.** En mars, écrire $900 - 1\,500 = 600$. On enlève plus qu'il n'y a sur le compte : le résultat est négatif. J'ai 900 €, je dépense 1 500 €, je suis à −600 €.
+
+### Question 2 – Les mois à découvert
+
+**Réponse : mars et mai**
+
+**Méthode.** On cherche les soldes négatifs dans le tableau : −600 € en mars et −300 € en mai. Le compte se termine à découvert en mars et en mai.
+
+**Attention.** En avril, le solde est de 0 € : il n'est pas négatif, donc le compte n'est pas à découvert.
+
+### Question 3 – Les frais
+
+**Réponse : 24 €**
+
+**Méthode.** Le compte est à découvert deux mois, à 12 € de frais par mois :\
+$2 \times 12 = 24$\
+Le commerce a payé 24 € de frais.
+
+### Question 4 – La variation totale et la moyenne
+
+**Réponse : +600 € en six mois, soit +100 € par mois en moyenne**
+
+**Méthode.** La variation totale est la somme des six variations. On regroupe ce qui entre et ce qui sort :\
+Entrées : $1\,200 + 600 + 1\,400 = 3\,200$\
+Sorties : $800 + 1\,500 + 300 = 2\,600$\
+Variation totale : $3\,200 - 2\,600 = 600$\
+Moyenne : $600 \div 6 = 100$\
+Le solde a augmenté de 600 € en six mois, soit de 100 € par mois en moyenne.
+
+Pour vérifier : le solde est passé de 500 € à 1 100 €, et $1\,100 - 500 = 600$.
+
+**Erreur fréquente.** Diviser par 5 au lieu de 6 : de janvier à juin, il y a six mois. Ou oublier un signe « − » dans la somme.
+
+### Question 5 – La prévision
+
+**Réponse : 350 €**
+
+**Méthode.** Trois baisses de 250 €, c'est un produit :\
+$3 \times (-250) = -750$\
+La prévision commence après juin, donc on part du solde de fin juin :\
+$1\,100 - 750 = 350$\
+Le solde prévu à la fin de septembre est de 350 €.
+
+**Erreur fréquente.** Repartir de 500 €, le solde du 1er janvier, au lieu de 1 100 €.
+
+**La rédaction.** Au bac, une partie des points va à la rédaction : un calcul par ligne, des « = » justes, et à chaque question une phrase de réponse avec l'unité. Relis ta copie avec la liste de la page [Rédiger comme au bac](https://akdavid.github.io/cours-de-maths/rediger.html).
+
+<!-- saut de page -->
+
+## 6. Travail pour la semaine
+
+### Question 1 – Diviser sans poser l'opération
+
+**Réponse : a) 12 ; b) 12 ; c) 2,25 ; d) 2,10 ; e) 15**
+
+**Méthode.** Cherche le nombre qui manque dans la multiplication, et vérifie par une multiplication.
+
+**a)** $6 \times 10 = 60$, il reste $72 - 60 = 12$, et $12 = 6 \times 2$. Donc $72 \div 6 = 12$.
+
+**b)** $11 \times 12 = 132$. Donc $132 \div 11 = 12$.
+
+**c)** 4 va deux fois dans 9, et il reste 1. Un quart, c'est 0,25. Donc $9 \div 4 = 2{,}25$.
+
+**d)** 6,30 €, c'est 630 centimes. $630 \div 3 = 210$ centimes, soit 2,10 €.
+
+**e)** On divise les deux nombres par 2 : $180 \div 12 = 90 \div 6 = 15$.
+
+**Erreur fréquente.** En c), écrire $9 \div 4 = 2{,}1$ : le reste 1 n'est pas le chiffre après la virgule. Vérifie : $4 \times 2{,}25 = 9$.
+
+### Question 2 – L'abonnement
+
+**Réponse : 19,50 € par mois**
+
+**Méthode.** $12 \times 19 = 228$, il reste $234 - 228 = 6$, et $6 \div 12 = 0{,}5$. Donc $234 \div 12 = 19{,}5$.\
+Payé en 12 fois, l'abonnement coûte 19,50 € par mois.
+
+### Question 3 – Additionner et soustraire
+
+**Réponse : a) −5 ; b) −7 ; c) −10 ; d) 9 ; e) 0**
+
+**Méthode.** Pense au solde d'un compte.
+
+**a)** $-9 + 4 = -5$ : je dois 9 €, je rembourse 4 €, je dois encore 5 €.
+
+**b)** $2 - 9 = -7$ : j'ai 2 €, je dépense 9 €, je suis à −7 €.
+
+**c)** $-6 - 4 = -10$ : deux dépenses s'ajoutent.
+
+**d)** $7 - (-2) = 7 + 2 = 9$ : soustraire un nombre négatif, c'est ajouter son opposé.
+
+**e)** $-3 - (-3) = -3 + 3 = 0$.
+
+### Question 4 – La règle des signes
+
+**Réponse : a) 12 ; b) −12 ; c) −7 ; d) −1**
+
+**Méthode.** Calcule sans les signes, puis choisis le signe : même signe, résultat positif ; signes contraires, résultat négatif.
+
+**a)** $(-4) \times (-3) = 12$ : même signe.
+
+**b)** $(-4) \times 3 = -12$ : signes contraires.
+
+**c)** $35 \div 5 = 7$, et les signes sont contraires : $(-35) \div 5 = -7$.
+
+**d)** On multiplie deux par deux : $(-1) \times (-1) = 1$, puis $1 \times (-1) = -1$.
+
+**Erreur fréquente.** En d), répondre 1. Avec trois facteurs négatifs, le résultat est négatif : les deux premiers donnent un résultat positif, et le troisième le rend négatif.
+
+### Question 5 – Avec les priorités
+
+**Réponse : a) −7 ; b) −10**
+
+**Méthode.** La multiplication d'abord, une étape par ligne.
+
+**a)** $2 \times (-5) + 3$\
+$= -10 + 3$\
+$= -7$
+
+**b)** $-4 - 3 \times 2$\
+$= -4 - 6$\
+$= -10$
+
+**Erreur fréquente.** En b), calculer d'abord $-4 - 3 = -7$, puis $-7 \times 2 = -14$ : la multiplication passe avant la soustraction.
+
+### Question 6 – Les résultats trimestriels
+
+**Réponse : a) 2 000 €, un bénéfice ; b) 500 € ; c) le troisième trimestre, 11 000 €**
+
+**Méthode.**
+
+**a)** On regroupe les gains et les pertes :\
+$12\,000 + 3\,000 = 15\,000$\
+$5\,000 + 8\,000 = 13\,000$\
+$15\,000 - 13\,000 = 2\,000$\
+Le résultat de l'année est de 2 000 € : l'entreprise est en bénéfice.
+
+**b)** $2\,000 \div 4 = 500$\
+Le résultat moyen est de 500 € par trimestre.
+
+**c)** Le plus mauvais trimestre est le troisième, avec −8 000 €. L'écart avec le quatrième :\
+$3\,000 - (-8\,000) = 3\,000 + 8\,000 = 11\,000$\
+Le quatrième trimestre a été meilleur que le troisième de 11 000 €.
+
+**Erreur fréquente.** En c), calculer $3\,000 - 8\,000 = -5\,000$. Pour l'écart entre +3 000 € et −8 000 €, on soustrait un nombre négatif : on ajoute donc 8 000.
+
+**Prêt pour la suite** : note les questions où tu t'es trompé. On commencera la prochaine séance par elles.
