@@ -69,6 +69,8 @@ website:
           href: seances/01-positionnement/corrige.md
         - text: "02 · Division et nombres relatifs"
           href: seances/02-division-relatifs/fiche.md
+        - text: "02 · Corrigé des parties 1 à 4"
+          href: seances/02-division-relatifs/corrige.md
         - text: "03 · Fractions et puissances de 10"
           href: seances/03-fractions-puissances/fiche.md
         - text: "04 · Proportionnalité"
