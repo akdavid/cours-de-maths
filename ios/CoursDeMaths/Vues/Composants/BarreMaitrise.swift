@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Barre à deux teintes : foncée pour les questions maîtrisées (le pourcentage affiché),
-/// claire pour celles en cours. Les questions à revoir et à découvrir restent en gris.
-/// Dessous, une légende dit ce que montrent les deux teintes : « ● 0 % maîtrisé  ● 2 en cours ».
-/// Sans elle, les premiers jours, la barre se remplirait en clair à côté d'un « 0 % » trompeur.
+/// Barre à deux teintes : foncée pour l'avancement (le pourcentage affiché), claire pour ce qu'il
+/// reste à consolider sur les questions déjà réussies. Les questions à revoir et à découvrir restent
+/// en gris. Dessous, une légende : « ● 12 % acquis  ● 5 en cours ». Le pourcentage avance dès la
+/// première bonne réponse (voir `RepartitionMaitrise.avancement`).
 struct BarreMaitrise: View {
     let repartition: RepartitionMaitrise
     var afficherPourcentage = true
@@ -14,13 +14,15 @@ struct BarreMaitrise: View {
             GeometryReader { geo in
                 let total = max(1, repartition.total)
                 let largeur = geo.size.width
+                let reussies = CGFloat(repartition.maitrisees + repartition.enCours) / CGFloat(total)
+                let acquis = CGFloat(repartition.avancement)
                 HStack(spacing: 0) {
                     Rectangle()
                         .fill(Palette.accent)
-                        .frame(width: largeur * CGFloat(repartition.maitrisees) / CGFloat(total))
+                        .frame(width: largeur * acquis)
                     Rectangle()
                         .fill(Palette.accent.opacity(0.35))
-                        .frame(width: largeur * CGFloat(repartition.enCours) / CGFloat(total))
+                        .frame(width: largeur * max(0, reussies - acquis))
                     Rectangle()
                         .fill(Color(uiColor: .systemFill))
                 }
@@ -36,7 +38,7 @@ struct BarreMaitrise: View {
         .accessibilityValue(BarreMaitrise.texteOral(repartition))
     }
 
-    /// « ● 40 % maîtrisé  ● 2 en cours · 1 à revoir » : chaque pastille reprend la teinte de la barre.
+    /// « ● 40 % acquis  ● 2 en cours · 1 à revoir » : chaque pastille reprend la teinte de la barre.
     private var legende: some View {
         let l = BarreMaitrise.legende(repartition)
         var texte = pastille(Palette.accent) + Text(verbatim: " " + l.maitrise)
@@ -61,7 +63,7 @@ struct BarreMaitrise: View {
 
     /// Les textes de la légende visible, sans les pastilles.
     struct Legende: Hashable, Sendable {
-        /// « 40 % maîtrisé », toujours là (« 0 % maîtrisé » au début).
+        /// « 40 % acquis », toujours là (« 0 % acquis » au début).
         var maitrise: String
         /// « 2 en cours », s'il y en a.
         var enCours: String?
@@ -71,17 +73,17 @@ struct BarreMaitrise: View {
 
     /// La source des textes de la légende visible (`legende`).
     nonisolated static func legende(_ r: RepartitionMaitrise) -> Legende {
-        Legende(maitrise: "\(r.pourcentage ?? 0)\u{00A0}% maîtrisé",
+        Legende(maitrise: "\(r.pourcentage ?? 0)\u{00A0}% acquis",
                 enCours: r.enCours > 0 ? "\(r.enCours) en cours" : nil,
                 aRevoir: r.aRevoir > 0 ? "\(r.aRevoir) à revoir" : nil)
     }
 
-    /// « 40 % maîtrisé. 2 maîtrisées, 1 en cours, 2 à découvrir. » (« 1 à revoir » s'il y en a).
+    /// « 47 % acquis. 2 maîtrisées, 1 en cours, 2 à découvrir. » (« 1 à revoir » s'il y en a).
     nonisolated static func texteOral(_ r: RepartitionMaitrise) -> String {
         var morceaux = [FormatDate.pluriel(r.maitrisees, "maîtrisée"), "\(r.enCours) en cours"]
         if r.aRevoir > 0 { morceaux.append("\(r.aRevoir) à revoir") }
         morceaux.append("\(r.aDecouvrir) à découvrir")
-        return "\(r.pourcentage ?? 0) % maîtrisé. " + morceaux.joined(separator: ", ") + "."
+        return "\(r.pourcentage ?? 0) % acquis. " + morceaux.joined(separator: ", ") + "."
     }
 }
 

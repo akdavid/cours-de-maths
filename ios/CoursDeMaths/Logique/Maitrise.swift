@@ -6,15 +6,28 @@
 struct RepartitionMaitrise: Sendable, Hashable {
     var maitrisees: Int
     var enCours: Int
+    /// Parmi les questions en cours, celles de la boîte 3 : à une bonne réponse de la maîtrise.
+    var enCoursAvancees: Int = 0
     var aRevoir: Int = 0
     var aDecouvrir: Int
 
     var total: Int { maitrisees + enCours + aRevoir + aDecouvrir }
 
-    /// nil si la notion n'a aucune question.
+    /// Chemin parcouru vers la maîtrise, de 0 à 1. Une question en boîte 2 compte pour un tiers,
+    /// en boîte 3 pour deux tiers, et en entier à partir de la boîte 4. Compter seulement les questions
+    /// maîtrisées laissait « 0 % » pendant au moins 6 jours, même sans aucune faute (échéances à 2 puis 4 jours).
+    var avancement: Double {
+        guard total > 0 else { return 0 }
+        return Double(3 * maitrisees + enCours + enCoursAvancees) / Double(3 * total)
+    }
+
+    /// L'avancement en pourcentage ; nil si la notion n'a aucune question. Jamais 0 dès qu'une question
+    /// est réussie, jamais 100 tant qu'il en reste une à maîtriser.
     var pourcentage: Int? {
         guard total > 0 else { return nil }
-        return Int((100 * Double(maitrisees) / Double(total)).rounded())
+        if maitrisees == total { return 100 }
+        if maitrisees + enCours == 0 { return 0 }
+        return min(max(Int((100 * avancement).rounded()), 1), 99)
     }
 
     static let vide = RepartitionMaitrise(maitrisees: 0, enCours: 0, aRevoir: 0, aDecouvrir: 0)
@@ -22,6 +35,7 @@ struct RepartitionMaitrise: Sendable, Hashable {
     static func + (a: RepartitionMaitrise, b: RepartitionMaitrise) -> RepartitionMaitrise {
         RepartitionMaitrise(maitrisees: a.maitrisees + b.maitrisees,
                             enCours: a.enCours + b.enCours,
+                            enCoursAvancees: a.enCoursAvancees + b.enCoursAvancees,
                             aRevoir: a.aRevoir + b.aRevoir,
                             aDecouvrir: a.aDecouvrir + b.aDecouvrir)
     }
@@ -40,6 +54,7 @@ enum Maitrise {
                     r.aRevoir += 1
                 } else {
                     r.enCours += 1
+                    if e.boite == MoteurLeitner.boiteMaitrise - 1 { r.enCoursAvancees += 1 }
                 }
             } else {
                 r.aDecouvrir += 1

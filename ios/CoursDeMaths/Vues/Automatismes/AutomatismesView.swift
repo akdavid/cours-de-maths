@@ -82,7 +82,7 @@ struct AutomatismesView: View {
                 DisclosureGroup("Comment ça marche\u{00A0}?", isExpanded: $commentDeplie) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Chaque bonne réponse fait monter la question d'une boîte\u{00A0}: elle revient de plus en plus tard (après 1, 2, 4, 8 puis 16\u{00A0}jours). Une erreur la renvoie dans la boîte\u{00A0}1\u{00A0}: elle revient demain. Une question est maîtrisée à partir de la boîte\u{00A0}4.")
-                        Text("Dans les barres, la teinte foncée compte les questions maîtrisées\u{00A0}: c'est le pourcentage. La teinte claire montre celles en cours, déjà réussies mais pas encore maîtrisées. Une question ratée sort de la barre jusqu'à ce que tu la réussisses.")
+                        Text("Dans les barres, la teinte foncée est le pourcentage acquis. Il avance à chaque palier\u{00A0}: une question en boîte\u{00A0}2 compte pour un tiers, en boîte\u{00A0}3 pour deux tiers, et en entier une fois maîtrisée. La teinte claire montre ce qu'il te reste à consolider sur les questions déjà réussies. Une question ratée sort de la barre jusqu'à ce que tu la réussisses.")
                     }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

@@ -1,0 +1,68 @@
+# Compile l'app iPhone et lance ses tests sur un Mac de GitHub, à chaque changement dans ios/.
+# Rien n'est signé ni envoyé : TestFlight passe toujours par ios/scripts/testflight.sh.
+name: Tester l'app
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Générer le projet
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Choisir un simulateur iPhone
+        run: |
+          id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted((k for k in d if "iOS" in k and d[k]), key=lambda k: [int(n) for n in k.split("iOS-")[1].split("-")])
+          iphones = [x for k in reversed(ios) for x in d[k] if x["name"].startswith("iPhone")]
+          print(iphones[0]["udid"])')
+          echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
+      - name: Tests unitaires
+        run: |
+          set -o pipefail
+          xcodebuild test -project CoursDeMaths.xcodeproj -scheme CoursDeMaths \
+            -destination "id=$SIMULATEUR" -only-testing:CoursDeMathsTests \
+            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -n 300
+      - name: Tests d'interface du quiz
+        run: |
+          set -o pipefail
+          xcodebuild test -project CoursDeMaths.xcodeproj -scheme CoursDeMaths \
+            -destination "id=$SIMULATEUR" \
+            -only-testing:CoursDeMathsUITests/CoursDeMathsUITests/testBrouillonPendantLeQuiz \
+            -only-testing:CoursDeMathsUITests/CoursDeMathsUITests/testSerieAutomatismes \
+            -resultBundlePath /tmp/interface.xcresult \
+            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -n 300
+      - name: Extraire les captures d'écran
+        if: always()
+        run: |
+          [ -d /tmp/interface.xcresult ] && xcrun xcresulttool export attachments \
+            --path /tmp/interface.xcresult --output-path /tmp/captures || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: /tmp/captures
+          if-no-files-found: ignore

@@ -5,7 +5,8 @@ L'app **Maths STMG** met le cours dans ta poche : les automatismes à faire chaq
 ## Ce que fait l'app
 
 - **Aujourd'hui** : le compte à rebours, ta séance de la semaine et le bouton des automatismes du jour.
-- **Automatismes** : 10 questions flash sans calculatrice, environ 5 minutes, comme la partie 1 de l'épreuve. Une question ratée revient le lendemain, une question réussie revient de plus en plus tard.
+- **Automatismes** : 10 questions flash sans calculatrice, environ 5 minutes, comme la partie 1 de l'épreuve. Une question ratée revient le lendemain, une question réussie revient de plus en plus tard. Le pourcentage acquis avance dès ta première bonne réponse.
+- **Brouillon** : pendant une question, touche **Brouillon** pour poser ton calcul au doigt. Tu peux gommer, annuler et agrandir la feuille. Elle se vide à la question suivante.
 - **Séances** : les fiches et leurs corrigés. Les PDF se gardent sur ton iPhone et s'ouvrent même sans connexion.
 - **Calendrier** : le parcours semaine par semaine, jusqu'aux deux épreuves.
 - **Un rappel par jour**, à l'heure que tu choisis, seulement si tu n'as pas encore fait tes automatismes.

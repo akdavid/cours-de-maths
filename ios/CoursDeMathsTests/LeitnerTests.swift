@@ -254,10 +254,11 @@ struct MaitriseTests {
         ]
         let r = Maitrise.repartition(questions: questions, etats: etats)
         #expect(r.maitrisees == 2 && r.enCours == 1 && r.aDecouvrir == 2)
-        #expect(r.pourcentage == 40)
-        #expect(BarreMaitrise.texteOral(r) == "40 % maîtrisé. 2 maîtrisées, 1 en cours, 2 à découvrir.")
+        // (2 × 3/3 + 1 × 1/3) sur 5 questions : 46,7 %.
+        #expect(r.pourcentage == 47)
+        #expect(BarreMaitrise.texteOral(r) == "47 % acquis. 2 maîtrisées, 1 en cours, 2 à découvrir.")
         // La légende visible : pourcentage collé à « % », morceaux non nuls seulement.
-        #expect(BarreMaitrise.legende(r) == .init(maitrise: "40\u{00A0}% maîtrisé", enCours: "1 en cours", aRevoir: nil))
+        #expect(BarreMaitrise.legende(r) == .init(maitrise: "47\u{00A0}% acquis", enCours: "1 en cours", aRevoir: nil))
     }
 
     @Test func uneQuestionRateeNeRemplitPasLaBarre() {
@@ -271,20 +272,49 @@ struct MaitriseTests {
         let r = Maitrise.repartition(questions: questions, etats: etats)
         #expect(r.maitrisees == 0 && r.enCours == 1 && r.aRevoir == 2 && r.aDecouvrir == 1)
         #expect(r.total == 4)
-        #expect(r.pourcentage == 0)
-        #expect(BarreMaitrise.texteOral(r) == "0 % maîtrisé. 0 maîtrisée, 1 en cours, 2 à revoir, 1 à découvrir.")
-        #expect(BarreMaitrise.legende(r) == .init(maitrise: "0\u{00A0}% maîtrisé", enCours: "1 en cours", aRevoir: "2 à revoir"))
+        // Une question en boîte 3 (deux tiers) sur 4 : 16,7 %.
+        #expect(r.pourcentage == 17)
+        #expect(BarreMaitrise.texteOral(r) == "17 % acquis. 0 maîtrisée, 1 en cours, 2 à revoir, 1 à découvrir.")
+        #expect(BarreMaitrise.legende(r) == .init(maitrise: "17\u{00A0}% acquis", enCours: "1 en cours", aRevoir: "2 à revoir"))
         // Tout faux : rien dans la barre, ni foncé ni clair.
         let toutFaux = Maitrise.repartition(questions: Array(questions.prefix(2)), etats: etats)
         #expect(toutFaux.maitrisees + toutFaux.enCours == 0)
         #expect(toutFaux.aRevoir == 2)
+        #expect(toutFaux.pourcentage == 0)
+    }
+
+    /// Le défaut corrigé : « 0 % » pendant les six premiers jours, malgré des séries réussies.
+    @Test func lePourcentageAvanceDesLaPremiereBonneReponse() {
+        let questions = (1...14).map { FabriqueContenu.question("q\($0)", notion: "fractions") }
+        let premiere = Maitrise.repartition(questions: questions, etats: ["q1": etat(boite: 2, echeance: "2026-12-04")])
+        #expect(premiere.maitrisees == 0)
+        #expect(premiere.pourcentage == 2)
+
+        // Cinq bonnes réponses le premier jour, puis les mêmes deux jours plus tard.
+        let jour1 = Dictionary(uniqueKeysWithValues: (1...5).map { ("q\($0)", etat(boite: 2, echeance: "2026-12-04")) })
+        let jour3 = Dictionary(uniqueKeysWithValues: (1...5).map { ("q\($0)", etat(boite: 3, echeance: "2026-12-08")) })
+        #expect(Maitrise.repartition(questions: questions, etats: jour1).pourcentage == 12)
+        #expect(Maitrise.repartition(questions: questions, etats: jour3).pourcentage == 24)
+    }
+
+    @Test func pourcentageJamaisZeroNiCentTropTot() {
+        #expect(RepartitionMaitrise(maitrisees: 0, enCours: 1, aDecouvrir: 299).pourcentage == 1)
+        #expect(RepartitionMaitrise(maitrisees: 299, enCours: 1, enCoursAvancees: 1, aDecouvrir: 0).pourcentage == 99)
+        #expect(RepartitionMaitrise(maitrisees: 300, enCours: 0, aDecouvrir: 0).pourcentage == 100)
+    }
+
+    @Test func laSommeGardeLAvancement() {
+        let a = RepartitionMaitrise(maitrisees: 1, enCours: 2, enCoursAvancees: 1, aDecouvrir: 1)
+        let somme = a + a
+        #expect(somme.enCoursAvancees == 2)
+        #expect(somme.pourcentage == a.pourcentage)
     }
 
     @Test func notionSansQuestion() {
         let r = Maitrise.repartition(questions: [], etats: [:])
         #expect(r.total == 0)
         #expect(r.pourcentage == nil)
-        #expect(BarreMaitrise.legende(r) == .init(maitrise: "0\u{00A0}% maîtrisé", enCours: nil, aRevoir: nil))
+        #expect(BarreMaitrise.legende(r) == .init(maitrise: "0\u{00A0}% acquis", enCours: nil, aRevoir: nil))
     }
 
     @Test func boitesEtProchaineRevision() {

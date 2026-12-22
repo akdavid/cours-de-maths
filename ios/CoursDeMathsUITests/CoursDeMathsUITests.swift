@@ -385,6 +385,72 @@ final class CoursDeMathsUITests: XCTestCase {
         capture(app, "15-aujourdhui-bas")
     }
 
+    /// Un trait au doigt sur `e`, en coordonnées de 0 à 1.
+    private func tracer(_ e: XCUIElement, de depart: CGVector, a arrivee: CGVector) {
+        e.coordinate(withNormalizedOffset: depart)
+            .press(forDuration: 0.05, thenDragTo: e.coordinate(withNormalizedOffset: arrivee))
+    }
+
+    func testBrouillonPendantLeQuiz() {
+        let app = lancer(["--serie-demo"])
+        let bouton = element(app, "aujourdhui.automatismes")
+        attendre(bouton)
+        let enonce = element(app, "serie.enonce")
+        toucher(bouton, puisAttendre: enonce)
+
+        // Question 1, au pavé : le brouillon s'ouvre, l'énoncé et le pavé restent à l'écran.
+        let feuille = element(app, "brouillon.feuille")
+        let ouvrir = element(app, "brouillon.ouvrir")
+        let pave = element(app, "pave.0")
+        toucher(ouvrir, puisAttendre: feuille)
+        XCTAssertEqual(feuille.value as? String, "vide")
+        XCTAssertTrue(enonce.isHittable)
+        XCTAssertTrue(pave.isHittable)
+
+        func attendreTraits(_ valeur: String) {
+            XCTAssertTrue(attendreQue(attenteToucher) { feuille.value as? String == valeur },
+                          "« \(valeur) » attendu, « \(feuille.value as? String ?? "") » trouvé")
+        }
+        tracer(feuille, de: CGVector(dx: 0.2, dy: 0.2), a: CGVector(dx: 0.2, dy: 0.8))
+        attendreTraits("1 trait")
+        tracer(feuille, de: CGVector(dx: 0.5, dy: 0.2), a: CGVector(dx: 0.8, dy: 0.8))
+        attendreTraits("2 traits")
+        capture(app, "16-brouillon")
+
+        // La gomme retire le premier trait, l'annulation le rend.
+        let gomme = element(app, "brouillon.gomme")
+        toucher(gomme, "la gomme devait être choisie") { gomme.isSelected }
+        tracer(feuille, de: CGVector(dx: 0.1, dy: 0.5), a: CGVector(dx: 0.3, dy: 0.5))
+        attendreTraits("1 trait")
+        toucher(element(app, "brouillon.annuler"), "le trait gommé devait revenir") {
+            feuille.value as? String == "2 traits"
+        }
+
+        // Agrandi : le pavé laisse sa place, puis revient, sans perdre les traits.
+        let hauteur = feuille.frame.height
+        let agrandir = element(app, "brouillon.agrandir")
+        toucher(agrandir, "la feuille devait s'agrandir") { !pave.exists && feuille.frame.height > hauteur + 100 }
+        capture(app, "16b-brouillon-agrandi")
+        toucher(agrandir, puisAttendre: pave)
+        attendreTraits("2 traits")
+
+        // Répondre sans fermer le brouillon : il s'efface pour la correction.
+        let titre = element(app, "retour.titre")
+        taper(app, "30")
+        valider(app, puisAttendre: titre)
+        XCTAssertEqual(titre.label, "Juste")
+        XCTAssertFalse(feuille.exists)
+
+        // Question 2, un qcm : la feuille est de nouveau là, vide, sous les choix.
+        continuer(app, versQuestion: 2)
+        attendre(feuille)
+        XCTAssertEqual(feuille.value as? String, "vide")
+        XCTAssertTrue(element(app, "qcm.choix.0").isHittable)
+        capture(app, "16c-brouillon-qcm")
+        toucher(element(app, "brouillon.fermer"), puisAttendre: ouvrir)
+        XCTAssertFalse(feuille.exists)
+    }
+
     func testOuvertureSeance() {
         let app = lancer()
         onglet(app, "Séances")

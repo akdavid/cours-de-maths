@@ -145,13 +145,34 @@ struct BarreHautSerie: View {
 
 /// Énoncé, réponse et pavé. Au retour, le panneau « Juste / Faux » prend place sous l'énoncé,
 /// dans la zone qui défile, et « Continuer » reste épinglé en bas, à la place du pavé.
+/// Pendant la question, un brouillon où poser le calcul au doigt s'ouvre entre l'énoncé et la
+/// réponse : le pavé reste visible, l'élève recopie son résultat sans rien refermer. Agrandi, le
+/// brouillon prend aussi la place de la réponse et du pavé, qui reviennent quand on le réduit.
 struct ZoneQuestion: View {
     let serie: SerieEnCours
     let compacte: Bool
     @Environment(\.modeTestsUI) private var modeTestsUI
     @Environment(\.dynamicTypeSize) private var tailleTexte
+    /// Reste ouvert d'une question à l'autre ; les traits, eux, s'effacent à chaque question.
+    @State private var brouillonOuvert = false
+    @State private var brouillonAgrandi = false
+    @State private var brouillon = Brouillon()
+    /// Hauteur réelle de l'énoncé (et des choix d'un qcm), pour laisser le reste au brouillon.
+    @State private var hauteurEnonce: CGFloat = 0
 
-    private var hauteurTouche: CGFloat { compacte ? 48 : 56 }
+    private var brouillonVisible: Bool { brouillonOuvert && serie.phase == .question }
+    private var brouillonPleinePage: Bool { brouillonVisible && brouillonAgrandi }
+    private var hauteurTouche: CGFloat { compacte || brouillonVisible ? 48 : 56 }
+
+    /// Brouillon ouvert, l'énoncé ne prend que sa hauteur, plafonnée (il défile au-delà).
+    private func hauteurMaxEnonce(_ question: Question) -> CGFloat {
+        guard brouillonVisible else { return .infinity }
+        // Un qcm garde ses choix sous les yeux, sauf quand le brouillon est agrandi.
+        let montreLesChoix = question.type == .qcm && !brouillonAgrandi
+        let plafond: CGFloat = montreLesChoix ? (compacte ? 330 : 440) : (compacte ? 120 : 190)
+        return min(max(hauteurEnonce, 60), plafond)
+    }
+
     private static let ancreRetour = "retour"
 
     private var resultat: SerieEnCours.Resultat? {
@@ -186,6 +207,7 @@ struct ZoneQuestion: View {
                             }
                         }
                         .padding(20)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { hauteurEnonce = $0 }
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .scrollIndicatorsFlash(trigger: resultat != nil)
@@ -196,8 +218,21 @@ struct ZoneQuestion: View {
                     }
                 }
                 .id(element.id)
+                .frame(maxHeight: hauteurMaxEnonce(element.question))
+                .layoutPriority(brouillonVisible ? 1 : 0)
 
-                if element.question.type == .nombre {
+                if brouillonVisible {
+                    ZoneBrouillon(brouillon: $brouillon, agrandi: $brouillonAgrandi) { brouillonOuvert = false }
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
+                } else if serie.phase == .question {
+                    BoutonBrouillon { brouillonOuvert = true }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
+                }
+
+                if element.question.type == .nombre, !brouillonPleinePage {
                     VStack(spacing: 6) {
                         ZoneReponse(serie: serie, unite: element.question.unite)
                         LigneErreurSaisie(erreur: serie.erreurSaisie)
@@ -212,12 +247,17 @@ struct ZoneQuestion: View {
                         .padding(.top, 4)
                         .padding(.bottom, 12)
                         .transition(.opacity)
-                } else if element.question.type == .nombre {
+                } else if element.question.type == .nombre, !brouillonPleinePage {
                     PaveNumerique(serie: serie, hauteurTouche: hauteurTouche)
                         .padding(.horizontal, 16)
                         .padding(.bottom, 8)
                         .transition(.opacity)
                 }
+            }
+            .onChange(of: element.id) {
+                // Une feuille neuve à chaque question, avec le pavé de nouveau à l'écran.
+                brouillon = Brouillon()
+                brouillonAgrandi = false
             }
         }
     }
