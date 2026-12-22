@@ -157,8 +157,9 @@ struct ZoneQuestion: View {
     @State private var brouillonOuvert = false
     @State private var brouillonAgrandi = false
     @State private var brouillon = Brouillon()
-    /// Hauteur réelle de l'énoncé (et des choix d'un qcm), pour laisser le reste au brouillon.
-    @State private var hauteurEnonce: CGFloat = 0
+    /// Hauteur réelle de l'énoncé (et des choix d'un qcm), par question, pour laisser le reste au
+    /// brouillon. Par question : celle qui s'en va ne doit pas imposer sa hauteur à la suivante.
+    @State private var hauteursEnonce: [String: CGFloat] = [:]
 
     private var brouillonVisible: Bool { brouillonOuvert && serie.phase == .question }
     private var brouillonPleinePage: Bool { brouillonVisible && brouillonAgrandi }
@@ -170,7 +171,8 @@ struct ZoneQuestion: View {
         // Un qcm garde ses choix sous les yeux, sauf quand le brouillon est agrandi.
         let montreLesChoix = question.type == .qcm && !brouillonAgrandi
         let plafond: CGFloat = montreLesChoix ? (compacte ? 330 : 440) : (compacte ? 120 : 190)
-        return min(max(hauteurEnonce, 60), plafond)
+        // Pas encore mesuré : toute la place permise, plutôt que de cacher les choix.
+        return min(max(hauteursEnonce[question.id] ?? plafond, 60), plafond)
     }
 
     private static let ancreRetour = "retour"
@@ -207,7 +209,9 @@ struct ZoneQuestion: View {
                             }
                         }
                         .padding(20)
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { hauteurEnonce = $0 }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { hauteur in
+                            hauteursEnonce[element.id] = hauteur
+                        }
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .scrollIndicatorsFlash(trigger: resultat != nil)

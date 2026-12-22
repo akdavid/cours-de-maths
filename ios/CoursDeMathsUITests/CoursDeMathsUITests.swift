@@ -393,8 +393,9 @@ final class CoursDeMathsUITests: XCTestCase {
 
     func testBrouillonPendantLeQuiz() {
         let app = lancer(["--serie-demo"])
-        let bouton = element(app, "aujourdhui.automatismes")
-        attendre(bouton)
+        // Sur un petit iPhone, le bouton est sous le bas de l'écran.
+        attendre(element(app, "aujourdhui.compteARebours"))
+        let bouton = defilerJusqua(element(app, "aujourdhui.automatismes"), dans: app)
         let enonce = element(app, "serie.enonce")
         toucher(bouton, puisAttendre: enonce)
 
@@ -459,9 +460,9 @@ final class CoursDeMathsUITests: XCTestCase {
         continuer(app, versQuestion: 2)
         attendre(feuille)
         XCTAssertEqual(feuille.value as? String, "vide")
-        XCTAssertTrue(element(app, "qcm.choix.0").isHittable)
         capture(app, "16c-brouillon-qcm")
         mesurer("qcm")
+        XCTAssertTrue(element(app, "qcm.choix.0").isHittable)
         toucher(element(app, "brouillon.fermer"), puisAttendre: ouvrir)
         XCTAssertFalse(feuille.exists)
     }
