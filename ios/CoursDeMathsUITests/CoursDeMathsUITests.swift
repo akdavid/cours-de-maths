@@ -407,6 +407,18 @@ final class CoursDeMathsUITests: XCTestCase {
         XCTAssertTrue(enonce.isHittable)
         XCTAssertTrue(pave.isHittable)
 
+        /// Les cadres à l'écran, dans le journal du test : de quoi vérifier la mise en page sans capture.
+        func mesurer(_ moment: String) {
+            let cadres = ["serie.enonce", "qcm.choix.0", "qcm.choix.3", "brouillon.feuille", "serie.saisie", "pave.0"]
+                .map { id -> String in
+                    let e = element(app, id)
+                    guard e.exists else { return "\(id) absent" }
+                    let f = e.frame
+                    return "\(id) y \(Int(f.minY))-\(Int(f.maxY)) l \(Int(f.width))"
+                }
+            print("MESURE \(moment), écran \(Int(app.frame.height)) : " + cadres.joined(separator: " | "))
+        }
+
         func attendreTraits(_ valeur: String) {
             XCTAssertTrue(attendreQue(attenteToucher) { feuille.value as? String == valeur },
                           "« \(valeur) » attendu, « \(feuille.value as? String ?? "") » trouvé")
@@ -416,6 +428,7 @@ final class CoursDeMathsUITests: XCTestCase {
         tracer(feuille, de: CGVector(dx: 0.5, dy: 0.2), a: CGVector(dx: 0.8, dy: 0.8))
         attendreTraits("2 traits")
         capture(app, "16-brouillon")
+        mesurer("pavé")
 
         // La gomme retire le premier trait, l'annulation le rend.
         let gomme = element(app, "brouillon.gomme")
@@ -431,6 +444,7 @@ final class CoursDeMathsUITests: XCTestCase {
         let agrandir = element(app, "brouillon.agrandir")
         toucher(agrandir, "la feuille devait s'agrandir") { !pave.exists && feuille.frame.height > hauteur + 100 }
         capture(app, "16b-brouillon-agrandi")
+        mesurer("agrandi")
         toucher(agrandir, puisAttendre: pave)
         attendreTraits("2 traits")
 
@@ -447,6 +461,7 @@ final class CoursDeMathsUITests: XCTestCase {
         XCTAssertEqual(feuille.value as? String, "vide")
         XCTAssertTrue(element(app, "qcm.choix.0").isHittable)
         capture(app, "16c-brouillon-qcm")
+        mesurer("qcm")
         toucher(element(app, "brouillon.fermer"), puisAttendre: ouvrir)
         XCTAssertFalse(feuille.exists)
     }

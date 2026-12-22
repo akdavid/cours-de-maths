@@ -31,7 +31,7 @@ jobs:
           brew install xcodegen
           xcodegen generate
           xcodebuild -version
-      - name: Choisir un simulateur iPhone
+      - name: Choisir deux simulateurs, un iPhone récent et un petit
         run: |
           id=$(xcrun simctl list devices available --json | python3 -c '
           import json, sys
@@ -40,26 +40,48 @@ jobs:
           iphones = [x for k in reversed(ios) for x in d[k] if x["name"].startswith("iPhone")]
           print(iphones[0]["udid"])')
           echo "SIMULATEUR=$id" >> "$GITHUB_ENV"
+          petit=$(xcrun simctl create "Petit iPhone" "iPhone SE (3rd generation)")
+          echo "PETIT=$petit" >> "$GITHUB_ENV"
       - name: Tests unitaires
         run: |
           set -o pipefail
           xcodebuild test -project CoursDeMaths.xcodeproj -scheme CoursDeMaths \
             -destination "id=$SIMULATEUR" -only-testing:CoursDeMathsTests \
             -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -n 300
-      - name: Tests d'interface du quiz
+      - name: Brouillon, sur les deux iPhone
         run: |
-          set -o pipefail
+          code=0
+          for nom in SIMULATEUR PETIT; do
+            echo "=== $nom"
+            xcodebuild test -project CoursDeMaths.xcodeproj -scheme CoursDeMaths \
+              -destination "id=${!nom}" \
+              -only-testing:CoursDeMathsUITests/CoursDeMathsUITests/testBrouillonPendantLeQuiz \
+              -resultBundlePath "/tmp/brouillon-$nom.xcresult" \
+              -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > "/tmp/$nom.log" 2>&1 || code=1
+            # L'essentiel : mesures, erreurs (avec les gestes qui précèdent) et résultat.
+            grep -E "MESURE|Executed" "/tmp/$nom.log" || true
+            grep -B 25 -E "error: " "/tmp/$nom.log" | tail -n 120 || true
+          done
+          exit $code
+      - name: Quiz complet
+        if: always()
+        run: |
+          code=0
           xcodebuild test -project CoursDeMaths.xcodeproj -scheme CoursDeMaths \
             -destination "id=$SIMULATEUR" \
-            -only-testing:CoursDeMathsUITests/CoursDeMathsUITests/testBrouillonPendantLeQuiz \
             -only-testing:CoursDeMathsUITests/CoursDeMathsUITests/testSerieAutomatismes \
-            -resultBundlePath /tmp/interface.xcresult \
-            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -n 300
+            -resultBundlePath /tmp/quiz.xcresult \
+            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/quiz.log 2>&1 || code=1
+          grep -E "Executed" /tmp/quiz.log || true
+          grep -B 25 -E "error: " /tmp/quiz.log | tail -n 80 || true
+          exit $code
       - name: Extraire les captures d'écran
         if: always()
         run: |
-          [ -d /tmp/interface.xcresult ] && xcrun xcresulttool export attachments \
-            --path /tmp/interface.xcresult --output-path /tmp/captures || true
+          for r in /tmp/*.xcresult; do
+            [ -d "$r" ] && xcrun xcresulttool export attachments --path "$r" \
+              --output-path "/tmp/captures/$(basename "$r" .xcresult)" || true
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
