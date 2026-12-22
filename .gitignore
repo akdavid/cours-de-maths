@@ -1,8 +1,12 @@
 # Dossier du prof : corrigés, grilles, suivi. Ne jamais le publier.
 prof/
 
-# Consignes privées pour Claude Code.
+# Consignes privées pour les assistants de code.
 CLAUDE.md
+AGENTS.md
+
+# Copies et notes manuscrites de l'élève.
+seances/*/notes_de_la_seance/
 
 .DS_Store
 *.aux
