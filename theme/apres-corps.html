@@ -1,10 +1,10 @@
 <script>
 // Script du site (sans dépendance, sans requête réseau, sans donnée envoyée) :
-// compte à rebours, séances faites / en cours / à venir, prochaine séance, calendrier,
+// compte à rebours, prochaine séance, calendrier,
 // barre d'onglets du téléphone, puces « aller à » et bouton PDF flottant des fiches,
 // tableaux trop larges (signal de défilement, présentation en colonnes) et coupure des formules.
 // Tout se calcule dans le navigateur avec la date du jour : le site reste juste sans être régénéré.
-// Une séance compte comme « faite » quand le journal du README porte sa date exacte (« 2/12/2026 »).
+// Une séance compte comme « faite » quand le prof l'a validée sur la page admin (suivi.json).
 // Pour tester un autre jour : ajouter ?date=2027-01-12 à l'adresse.
 (function () {
   "use strict";
@@ -23,7 +23,7 @@
     return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 864e5);
   }
   function lire(el) {
-    return { debut: el.dataset.debut || "", fin: el.dataset.fin || el.dataset.debut || "", fait: el.dataset.fait || "" };
+    return { debut: el.dataset.debut || "", fin: el.dataset.fin || el.dataset.debut || "", etat: el.dataset.etat || "" };
   }
   // Où en est le calendrier pour cette semaine : "passee", "en-cours" ou "a-venir".
   function temps(x) {
@@ -31,15 +31,6 @@
     if (x.fin < auj) return "passee";
     if (x.debut <= auj) return "en-cours";
     return "a-venir";
-  }
-  // Statut d'une séance : « faite » si le journal porte sa date exacte (passée), sinon d'après le calendrier.
-  function statut(x) {
-    if (x.fait && x.fait <= auj) return "faite";
-    return temps(x);
-  }
-  function poser(el, s) {
-    el.classList.remove("est-faite", "est-en-cours", "est-passee", "est-a-venir");
-    el.classList.add("est-" + s);
   }
   function creer(tag, classe, texte) {
     var e = doc.createElement(tag);
@@ -78,7 +69,7 @@
   qsa(".ligne-cal").forEach(function (sp) {
     var tr = sp.closest("tr"), table = sp.closest("table");
     if (!tr) return;
-    ["debut", "fin", "num", "fait"].forEach(function (k) { if (sp.dataset[k]) tr.dataset[k] = sp.dataset[k]; });
+    ["debut", "fin", "num", "etat"].forEach(function (k) { if (sp.dataset[k]) tr.dataset[k] = sp.dataset[k]; });
     if (sp.dataset.genre) tr.classList.add("ligne-" + sp.dataset.genre);
     if (table) table.classList.add("calendrier");
   });
@@ -87,66 +78,18 @@
     tr.classList.toggle("ligne-passee", t === "passee");
     tr.classList.toggle("ligne-en-cours", t === "en-cours");
     if (t === "en-cours") tr.setAttribute("aria-current", "date");
-    tr.classList.toggle("ligne-faite", !!x.fait && x.fait <= auj);
+    tr.classList.toggle("ligne-faite", x.etat === "faite");
+    tr.classList.toggle("ligne-moitie", x.etat === "moitie");
+    // Semaine passée sans la séance : « reportée ».
+    tr.classList.toggle("ligne-reportee", t === "passee" && tr.classList.contains("ligne-seance") &&
+      x.etat !== "faite" && x.etat !== "moitie");
   });
 
-  // 3. Parcours A → E (accueil et page Parcours) : pastilles, blocs, jauge et compteur.
-  var total = 0, faites = 0;
-  qsa(".blocs").forEach(function (liste, k) {
-    var blocs = qsa(".bloc", liste), actif = false;
-    blocs.forEach(function (b) {
-      var pas = qsa(".pas", b), f = 0, enCours = false;
-      pas.forEach(function (x) {
-        var s = statut(lire(x));
-        poser(x, s);
-        if (s === "faite") f++;
-        if (s === "en-cours") enCours = true;
-      });
-      if (k === 0) { total += pas.length; faites += f; }
-      b.querySelector("[data-faites-bloc]").textContent = f;
-      var etat = (pas.length && f === pas.length) ? "fini" : (enCours || f > 0) ? "en-cours" : "";
-      b.dataset.etat = etat;
-      if (etat === "en-cours") actif = true;
-    });
-    // Aucun bloc commencé : le prochain bloc à faire est marqué « à suivre ».
-    if (!actif) {
-      var suivant = blocs.filter(function (b) { return b.dataset.etat !== "fini"; })[0];
-      if (suivant) suivant.dataset.etat = "a-suivre";
-    }
-    var LIBELLES = { "fini": "terminé", "en-cours": "en cours", "a-suivre": "à suivre" };
-    blocs.forEach(function (b) {
-      var e = b.querySelector(".bloc-etat");
-      if (e) e.textContent = LIBELLES[b.dataset.etat] ? " " + LIBELLES[b.dataset.etat] : "";
-    });
-  });
-  if (total) {
-    var mot = faites > 1 ? "séances faites" : "séance faite";
-    qsa("[data-faites]").forEach(function (el) { el.textContent = faites; });
-    qsa("[data-faites-mot]").forEach(function (el) { el.textContent = mot; });
-    qsa(".jauge").forEach(function (j) {
-      j.setAttribute("aria-valuemax", total);
-      j.setAttribute("aria-valuenow", faites);
-      j.setAttribute("aria-valuetext", faites + " " + mot + " sur " + total);
-      var r = j.querySelector(".jauge-remplie");
-      r.style.width = (100 * faites / total).toFixed(2) + "%";
-      if (faites) r.style.backgroundSize = (100 * total / faites).toFixed(2) + "% 100%";
-    });
-  }
-
-  // 4. Cartes des séances (accueil et page Séances).
-  var MOTS_STATUT = { "faite": "faite", "en-cours": "cette semaine", "a-venir": "à venir", "passee": "" };
-  qsa(".seance[data-num]").forEach(function (el) {
-    var x = lire(el), s = statut(x);
-    poser(el, s);
-    var t = MOTS_STATUT[s];
-    if (s === "en-cours" && x.debut === x.fin) t = "aujourd’hui";
-    var st = el.querySelector(".seance-statut");
-    if (st) st.textContent = t ? " · " + t : "";
-  });
-  // Sur l'accueil, seules les deux dernières séances passées restent ; toutes sont sur la page Séances.
-  qsa(".seances-accueil").forEach(function (liste) {
-    var derriere = qsa(".seance.est-faite, .seance.est-passee", liste);
-    derriere.slice(0, Math.max(0, derriere.length - 2)).forEach(function (el) { el.hidden = true; });
+  // 3. Une séance prévue une semaine passée et pas encore faite : on masque la semaine, devenue fausse.
+  //    L'avancement lui-même (faite, à moitié, prochaine) vient de suivi.json, calculé au rendu.
+  qsa("[data-quand]").forEach(function (el) {
+    var etat = el.dataset.etat;
+    if (el.dataset.fin && el.dataset.fin < auj && etat !== "faite" && etat !== "moitie") el.hidden = true;
   });
 
   // 5. Carte « prochaine séance » de l'accueil.
@@ -156,9 +99,12 @@
 
   function prochaine(donnees) {
     var q = function (sel) { return carte.querySelector(sel); };
-    var seances = (donnees.seances || []).filter(function (s) { return s.debut; })
-      .sort(function (a, b) { return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; });
-    var cible = seances.filter(function (s) { var t = statut(s); return t === "en-cours" || t === "a-venir"; })[0];
+    // La première séance pas encore commencée, quelle que soit la semaine prévue au calendrier.
+    var seances = donnees.seances || [];
+    var cible = seances.filter(function (s) { return s.etat === "suivante"; })[0];
+    // Une séance faite à moitié : on la termine au début de la prochaine.
+    var aFinir = seances.filter(function (s) { return s.etat === "moitie"; }).pop();
+    var rendezVous = ((donnees.prochaine || {}).quand || "").trim();
     var pause = (donnees.pauses || []).filter(function (x) { return x.debut <= auj && auj <= x.fin; })[0];
     var nomBloc = {};
     (donnees.blocs || []).forEach(function (b) { nomBloc[b.lettre] = b.nom; });
@@ -192,16 +138,18 @@
       mot.hidden = true;
       return;
     }
-    var dans = joursEntre(auj, cible.debut);
+    var dans = joursEntre(auj, cible.debut || auj), reportee = !!cible.fin && cible.fin < auj;
     // Une séance du calendrier est fixée à la semaine (qui commence le lundi), pas au jour :
     // on ne dit jamais « demain » ni « dans 6 jours » pour elle, seulement « la semaine prochaine ».
     var auJour = cible.debut === cible.fin;
-    var etiquette = pause ? "Pendant la pause" :
+    var etiquette = rendezVous || reportee ? "Ta prochaine séance" : pause ? "Après la pause" :
       cible.debut <= auj ? (auJour ? "Aujourd’hui" : "Cette semaine") :
       (!auJour && dans <= 7) ? "La semaine prochaine" : "Prochaine séance";
     q("[data-p-etiquette]").textContent = etiquette;
+    // Le rendez-vous noté par le prof l'emporte sur la semaine du calendrier ; une semaine passée ne s'affiche pas.
     // Espaces insécables : « · dans 11 jours » ne commence jamais une ligne.
-    q("[data-p-quand]").textContent = "Séance " + cible.num + " · " + cible.quand + (!auJour ? "" :
+    q("[data-p-quand]").textContent = "Séance " + cible.num + (rendezVous ? " · " + rendezVous :
+      reportee ? "" : " · " + cible.quand) + (rendezVous || !auJour ? "" :
       dans > 1 ? NBSP + "·" + NBSP + "dans" + NBSP + dans + NBSP + "jours" : dans === 1 ? NBSP + "·" + NBSP + "demain" : "");
     q("[data-p-titre]").textContent = cible.titre;
     var meta = q("[data-p-meta]");
@@ -226,6 +174,11 @@
       "D": "Bloc D : le programme de première. Le plus gros morceau, et tu as maintenant les bases pour le faire.",
       "E": "Bloc E : de vrais sujets, en conditions réelles. C’est là que tout se met en place."
     };
+    var debut = q("[data-p-debut]");
+    if (debut && aFinir) {
+      debut.textContent = "Pour commencer, on termine la séance " + aFinir.num + (aFinir.reste ? NBSP + ": " + aFinir.reste : "") + ".";
+      debut.hidden = false;
+    }
     mot.textContent = pause ? pause.titre + ". Dix minutes d’automatismes par jour suffisent à garder le rythme." : (MOTS[cible.bloc] || "");
     if (pause && donnees.entrainement) {
       var lien = creer("a", "lien-entrainement");
@@ -268,6 +221,7 @@
     var nav = creer("nav", "onglets");
     nav.setAttribute("aria-label", "Navigation principale");
     liens.forEach(function (a) {
+      if (/autres-matieres\.html$/.test(a.getAttribute("href"))) return;   // cinq onglets au plus
       var o = creer("a");
       o.href = a.getAttribute("href");
       var i = a.querySelector(".bi");

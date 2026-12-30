@@ -1,0 +1,87 @@
+---
+pagetitle: "Espace prof"
+toc: false
+page-navigation: false
+search: false
+include-in-header:
+  - text: '<meta name="robots" content="noindex">'
+---
+
+<!--
+  Page du prof : séances faites, consignes, notes. Elle écrit suivi.json dans le dépôt par l'API de
+  GitHub, avec une clé que le prof crée et colle lui-même (voir theme/admin.js). Tout le monde peut
+  ouvrir cette page ; sans la clé, elle ne peut rien enregistrer. Rien de privé ici : le site est public.
+-->
+
+```{=html}
+<div class="admin" data-depot="akdavid/cours-de-maths" data-branche="main">
+  <header class="accueil-hero accueil-hero-court">
+    <p class="surtitre">Espace prof</p>
+    <h1 class="accueil-titre">Suivi des séances</h1>
+    <p class="accueil-intro">Valide les séances, note ce qu’il doit faire. Rien n’est en ligne tant que tu n’as pas appuyé sur Publier.</p>
+  </header>
+  <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+  <p class="admin-etat" data-etat-page role="status">Chargement…</p>
+
+  <form data-formulaire hidden autocomplete="on">
+    <section class="carte" aria-labelledby="a-seances">
+      <h2 id="a-seances">Les séances</h2>
+      <ol class="admin-seances" data-liste-seances></ol>
+      <button type="button" class="bouton bouton-discret" data-toutes>Voir toutes les séances</button>
+    </section>
+
+    <section class="carte" aria-labelledby="a-prochaine">
+      <h2 id="a-prochaine">La prochaine séance</h2>
+      <label for="a-quand">Quand et où</label>
+      <input id="a-quand" type="text" data-quand-libre maxlength="80" autocomplete="off" placeholder="mercredi 6 janvier, 18 h, en visio">
+      <p class="admin-aide">Laisse vide si ce n’est pas encore fixé.</p>
+    </section>
+
+    <section class="carte" aria-labelledby="a-faire">
+      <h2 id="a-faire">À faire avant la prochaine séance</h2>
+      <ul class="admin-lignes" data-lignes="a_faire"></ul>
+      <button type="button" class="bouton bouton-discret" data-ajouter="a_faire">Ajouter une consigne</button>
+    </section>
+
+    <section class="carte" aria-labelledby="a-notes">
+      <h2 id="a-notes">À retravailler</h2>
+      <ul class="admin-lignes" data-lignes="notes"></ul>
+      <button type="button" class="bouton bouton-discret" data-ajouter="notes">Ajouter une note</button>
+    </section>
+
+    <section class="carte" aria-labelledby="a-demandes">
+      <h2 id="a-demandes">Ses demandes</h2>
+      <ul class="admin-lignes" data-lignes="demandes"></ul>
+      <button type="button" class="bouton bouton-discret" data-ajouter="demandes">Ajouter une demande</button>
+    </section>
+
+    <section class="carte" aria-labelledby="a-publier">
+      <h2 id="a-publier">Publier</h2>
+      <p class="admin-aide admin-public"><strong>Tout le monde peut lire le site.</strong> N’écris rien de personnel sur lui.</p>
+      <label for="a-interdits">Mots à ne jamais publier</label>
+      <input id="a-interdits" type="text" data-interdits autocomplete="off" placeholder="son prénom, son nom">
+      <p class="admin-aide">Sépare-les par des virgules. Ils restent sur cet appareil : la page refuse de publier un texte qui les contient.</p>
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="cours-de-maths" tabindex="-1" aria-hidden="true" readonly>
+      <label for="a-cle">Ta clé GitHub</label>
+      <input id="a-cle" type="password" name="password" data-cle autocomplete="current-password">
+      <p class="admin-aide">Ton navigateur peut la retenir comme un mot de passe. La page ne l’enregistre pas.</p>
+      <details class="admin-details">
+        <summary>Créer la clé, une seule fois</summary>
+        <ol>
+          <li>Ouvre <a data-lien-cle href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création sur GitHub</a>. Le nom, la durée et le droit d’écriture sont déjà remplis.</li>
+          <li>Dans «&nbsp;Repository access&nbsp;», choisis «&nbsp;Only select repositories&nbsp;», puis <strong>cours-de-maths</strong>.</li>
+          <li>Appuie sur «&nbsp;Generate token&nbsp;», copie la clé et colle-la ici.</li>
+        </ol>
+        <p>Cette clé ne peut modifier que ce dépôt. Ne la donne à personne.</p>
+      </details>
+      <div class="admin-actions">
+        <button type="submit" class="bouton" data-publier>Publier sur le site</button>
+        <button type="button" class="bouton bouton-discret" data-annuler hidden>Annuler mes changements</button>
+      </div>
+      <p class="admin-message" data-message role="alert" hidden></p>
+    </section>
+  </form>
+  <!--@admin-->
+  <script src="theme/admin.js" defer></script>
+</div>
+```

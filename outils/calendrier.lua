@@ -1,16 +1,18 @@
 -- Données du tableau de bord du site et du contenu de l'app iPhone (outils/donnees-appli.lua),
 -- lues dans les Markdown qui restent les seules sources :
 --   progression.md : les blocs et le calendrier semaine par semaine ;
---   README.md      : le journal des séances (liens, PDF, date exacte d'une séance faite)
---                    et les deux épreuves de la section « Les objectifs » ;
+--   README.md      : le journal des séances (liens, PDF) et les deux épreuves de la section
+--                    « Les objectifs » ;
+--   suivi.json     : l'avancement réel (séance faite ou à moitié), les consignes et les notes,
+--                    écrits par la page admin (admin.qmd). Seule source de ce qui est « fait » ;
 --   ressources.md  : le lien d'entraînement proposé pendant les pauses.
 -- Aucun fichier de données en double. Conventions lues (à garder, sinon le tableau de bord
 -- se vide et `quarto render` affiche un avertissement) :
 --   progression.md : titres « ## Bloc A – Calcul (2 séances) » ; tableau dont la 1re colonne
 --                    s'appelle « Semaine du », avec des dates comme « 30 nov. », « 1er févr. »,
 --                    « 4 janvier » ou « 21 et 28 déc. » (deux semaines) ; contenu « A1 – Titre ».
---   README.md      : tableau dont la 1re colonne s'appelle « N° ». Colonne Date : « semaine du 30/11 »
---                    tant que la séance est à venir, la date exacte « 2/12/2026 » une fois faite.
+--   README.md      : tableau dont la 1re colonne s'appelle « N° ». Colonne Date : la semaine prévue,
+--                    « semaine du 30/11 » (ou une date exacte pour une séance hors calendrier).
 local M = {}
 
 -- Année de la rentrée : de août à décembre → RENTREE, de janvier à juillet → RENTREE + 1.
@@ -154,6 +156,20 @@ function M.a_une_date(s)
   return s:match("%d+%S* %S+ %d%d%d%d") ~= nil
 end
 
+-- suivi.json, avec toutes ses clés même si le fichier manque ou est illisible.
+function M.suivi(racine)
+  local brut = lire(pandoc.path.join({ racine, "suivi.json" }))
+  local ok, t = pcall(function() return brut and pandoc.json.decode(brut, false) end)
+  if not ok or type(t) ~= "table" then
+    avertir("suivi.json absent ou illisible : aucune séance ne sera comptée comme faite.")
+    t = {}
+  end
+  for _, cle in ipairs({ "seances", "a_faire", "notes", "demandes", "prochaine" }) do
+    if type(t[cle]) ~= "table" then t[cle] = {} end
+  end
+  return t
+end
+
 local cache = nil
 function M.charger(racine)
   if cache then return cache end
@@ -234,7 +250,6 @@ function M.charger(racine)
           table.insert(donnees.seances, s)
           index[num] = s
         end
-        s.fait = M.date_exacte(quand)
         for _, l in ipairs(liens(c[3])) do
           if l.href:match("%.md$") then
             local pdf = l.href:gsub("%.md$", ".pdf")
@@ -261,6 +276,22 @@ function M.charger(racine)
     end,
   })
   donnees.entrainement = donnees.entrainement or premier
+
+  -- 4. suivi.json : ce qui est vraiment fait, et ce que le prof a noté.
+  donnees.suivi = M.suivi(racine)
+  for num, x in pairs(donnees.suivi.seances) do
+    local s = index[num]
+    if not s then
+      avertir("suivi.json : la séance « " .. tostring(num) .. " » n'est pas dans le calendrier.")
+    elseif x.etat == "faite" or x.etat == "moitie" then
+      s.etat, s.reste = x.etat, x.reste
+      if type(x.date) == "string" and x.date:match("^%d%d%d%d%-%d%d%-%d%d$") then s.fait = x.date end
+    end
+  end
+  -- La prochaine séance : la première, dans l'ordre, qui n'est pas encore commencée.
+  for _, s in ipairs(donnees.seances) do
+    if not s.etat then s.etat = "suivante" break end
+  end
 
   cache = donnees
   return donnees

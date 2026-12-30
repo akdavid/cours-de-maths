@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "maj": "2026-12-30T07:00:00.000Z",
+  "prochaine": {
+    "quand": ""
+  },
+  "seances": {
+    "01": {
+      "etat": "faite",
+      "date": "2026-11-29"
+    },
+    "02": {
+      "etat": "faite"
+    },
+    "03": {
+      "etat": "moitie",
+      "reste": "les puissances de 10 (parties 5 à 7)"
+    }
+  },
+  "a_faire": [
+    {
+      "texte": "Si tu veux, fais les exercices A et B sur la fraction d'une quantité. Tu peux les faire seul, le corrigé est en ligne.",
+      "page": "seances/03-fractions-puissances/exercice-fraction-quantite.html"
+    },
+    {
+      "texte": "Lis le programme des autres matières et note ce que tu veux changer : on l'ajuste ensemble.",
+      "page": "autres-matieres.html"
+    }
+  ],
+  "notes": [
+    {
+      "texte": "Un solde qui baisse de 300 € : 0 − 300 = −300. Un seul signe moins, car 0 − (−300) donnerait +300."
+    },
+    {
+      "texte": "Simplifier une fraction jusqu'au bout : 15/25 devient 3/5, et 42/56 devient 3/4."
+    },
+    {
+      "texte": "Multiplier une fraction par un nombre entier : seul le numérateur change. 4 × 3/8 = 12/8 = 3/2."
+    },
+    {
+      "texte": "Diviser par 8, c'est prendre la moitié trois fois : 12 000 → 6 000 → 3 000 → 1 500."
+    }
+  ],
+  "demandes": [
+    {
+      "texte": "Refaire un exercice comme l'exercice 4 de la séance 3.",
+      "fait": true
+    },
+    {
+      "texte": "Poser un calcul avec le doigt pendant le quiz de l'app.",
+      "fait": true
+    },
+    {
+      "texte": "Voir le pourcentage de l'app avancer dès la première bonne réponse.",
+      "fait": true
+    },
+    {
+      "texte": "Avoir un programme de révision pour les autres matières : première version en ligne.",
+      "fait": true
+    }
+  ]
+}

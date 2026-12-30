@@ -2,6 +2,7 @@
 -- iPhone télécharge (ios/CoursDeMaths/Logique/AdresseSite.swift). Aucun fichier à tenir à la main :
 --   * séances, liens des fiches et des PDF, blocs, pauses et épreuves viennent des Markdown, comme le
 --     tableau de bord du site (outils/calendrier.lua : progression.md et le journal du README) ;
+--   * l'avancement réel, les consignes et les notes viennent de suivi.json (page admin) ;
 --   * les notions et les questions d'automatismes, propres à l'app, viennent de l'instantané embarqué
 --     ios/CoursDeMaths/Resources/donnees.json (clés « notions » et « automatismes »), seul endroit où
 --     elles sont écrites. Ses autres clés ne servent qu'au premier lancement hors connexion.
@@ -180,6 +181,9 @@ for _, s in ipairs(d.seances) do
       { "numero", numero }, { "titre", s.titre },
       { "bloc", (s.bloc ~= "" and s.bloc ~= "0") and s.bloc or NULL },
       { "semaine", s.debut },
+      -- Avancement réel (suivi.json) : « faite », « moitie » ou null. Ignoré par les builds 1 et 2.
+      { "etat", (s.etat == "faite" or s.etat == "moitie") and s.etat or NULL },
+      { "reste", s.reste or NULL },
       { "page", chemin(principal and principal.href, "séance " .. s.num) },
       { "pdf", chemin(principal and principal.pdf, "séance " .. s.num) },
       { "documents", documents },
@@ -212,12 +216,32 @@ local aujourdhui = os.date("!%Y-%m-%d")
 local mis_a_jour = aujourdhui
 if type(instantane.mis_a_jour) == "string" and instantane.mis_a_jour > mis_a_jour then mis_a_jour = instantane.mis_a_jour end
 
+-- Ce que le prof a noté sur la page admin (suivi.json), pour les prochaines versions de l'app.
+-- Les builds 1 et 2 ne lisent pas ces clés et les ignorent.
+local function lignes_suivi(liste, avec)
+  local res = {}
+  for _, x in ipairs(liste) do
+    if type(x) == "table" and type(x.texte) == "string" and x.texte:match("%S") then table.insert(res, objet(avec(x))) end
+  end
+  return res
+end
+local suivi = objet({
+  { "prochaine", type(d.suivi.prochaine.quand) == "string" and d.suivi.prochaine.quand:match("%S") and d.suivi.prochaine.quand or NULL },
+  { "a_faire", lignes_suivi(d.suivi.a_faire, function(x)
+      local page = type(x.page) == "string" and x.page:match("^[%w%-_/]+%.html$") and x.page or nil
+      return { { "texte", x.texte }, { "page", page or NULL } }
+    end) },
+  { "notes", lignes_suivi(d.suivi.notes, function(x) return { { "texte", x.texte } } end) },
+  { "demandes", lignes_suivi(d.suivi.demandes, function(x) return { { "texte", x.texte }, { "fait", x.fait == true } } end) },
+})
+
 local contenu = objet({
   { "version", 1 },
   { "mis_a_jour", mis_a_jour },
   { "epreuves", epreuves },
   { "blocs", blocs },
   { "seances", seances },
+  { "suivi", suivi },
   { "marges", marges },
   { "notions", instantane.notions },
   { "automatismes", instantane.automatismes },

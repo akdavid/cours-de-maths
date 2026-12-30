@@ -14,7 +14,7 @@ page-navigation: false
   <header class="accueil-hero accueil-hero-court">
     <p class="surtitre">Maths · bac STMG 2027</p>
     <h1 class="accueil-titre">Les séances</h1>
-    <p class="accueil-intro">Chaque fiche se lit ici et s’imprime en PDF. Le travail pour la semaine est à la fin de chaque fiche.</p>
+    <p class="accueil-intro">Chaque fiche se lit ici et s’imprime en PDF. Les exercices en autonomie ont leur corrigé en ligne&nbsp;: tu peux avancer seul.</p>
   </header>
 
   <h2 class="titre-section-accueil">En ligne</h2>

@@ -21,6 +21,7 @@ local relatif = pandoc.path.make_relative(entree, racine):gsub("\\", "/"):gsub("
 local num_seance = relatif:match("^seances/(%d%d)%-")
 local est_accueil = relatif == "index.qmd"
 local est_page_seances = relatif == "seances.qmd"
+local est_admin = relatif == "admin.qmd"
 local est_progression = relatif == "progression.md"
 local est_ressources = relatif == "ressources.md"
 local _, profondeur = relatif:gsub("/", "")
@@ -243,7 +244,7 @@ local function habiller_tableau(t)
     t.attr.classes:insert("calendrier")
     local faites, fiches = {}, {}
     for _, s in ipairs(calendrier().seances) do
-      faites[s.num] = s.fait
+      faites[s.num] = s.etat
       fiches[s.num] = s.liens[1] and s.liens[1].href
     end
     for _, corps in ipairs(t.bodies) do
@@ -268,7 +269,7 @@ local function habiller_tableau(t)
         end
         if genre == "seance" then
           marque_ligne.attributes["data-num"] = num
-          if faites[num] then marque_ligne.attributes["data-fait"] = faites[num] end
+          if faites[num] then marque_ligne.attributes["data-etat"] = faites[num] end
         end
         local premiere = ligne.cells[1].contents[1]
         if premiere and (premiere.t == "Plain" or premiere.t == "Para") then
@@ -276,7 +277,7 @@ local function habiller_tableau(t)
         end
         if genre == "seance" then
           ligne.attr.attributes["data-num"] = num
-          if faites[num] then ligne.attr.attributes["data-fait"] = faites[num] end
+          if faites[num] then ligne.attr.attributes["data-etat"] = faites[num] end
           -- Une séance dont la fiche est en ligne (journal du README) : son titre y mène.
           local c = ligne.cells[3].contents[1]
           if fiches[num] and c and (c.t == "Plain" or c.t == "Para") then
@@ -442,17 +443,28 @@ end
 
 ----------------------------------------------------------------------------
 -- Parcours A → E : une ligne par bloc, une pastille par séance.
--- Les compteurs sont déjà justes dans le HTML (séances du journal datées au jour près, jusqu'au
--- jour du rendu) ; le script du navigateur les recalcule avec la date du jour.
+-- L'avancement vient de suivi.json (page admin) : une séance faite compte 1, une séance faite à
+-- moitié compte 0,5. Tout est calculé ici, au rendu ; chaque enregistrement relance le rendu.
 ----------------------------------------------------------------------------
-local JOUR_RENDU = os.date("%Y-%m-%d")
-local function est_faite(s) return s.fait ~= nil and s.fait <= JOUR_RENDU end
+local VALEUR = { faite = 1, moitie = 0.5 }
 local function nb_faites(liste)
   local n = 0
-  for _, s in ipairs(liste) do if est_faite(s) then n = n + 1 end end
+  for _, s in ipairs(liste) do n = n + (VALEUR[s.etat] or 0) end
   return n
 end
-local function mot_faites(n) return n > 1 and "séances faites" or "séance faite" end
+local function mot_faites(n) return n >= 2 and "séances faites" or "séance faite" end
+-- 2.5 → « 2,5 » ; 3.0 → « 3 »
+local function nombre(n)
+  if n == math.floor(n) then return string.format("%d", n) end
+  return (string.format("%.1f", n):gsub("%.", ","))
+end
+-- La semaine prévue, dans un <span> que le navigateur masque si elle est passée sans que la
+-- séance ait eu lieu (theme/apres-corps.html) : « semaine du 14 décembre » serait faux.
+local function html_quand(s, avant)
+  if not s.quand then return "" end
+  return string.format('<span data-quand data-fin="%s" data-etat="%s">%s%s</span>', s.fin or "", s.etat or "",
+    avant or "", echapper(s.quand))
+end
 
 local function html_parcours(d)
   local par_bloc, ordre = {}, { "0" }
@@ -464,24 +476,26 @@ local function html_parcours(d)
   end
   local noms = { ["0"] = "Point de départ" }
   for _, b in ipairs(d.blocs) do noms[b.lettre] = b.nom end
+  local LIBELLES = { fini = "terminé", ["en-cours"] = "en cours", ["a-suivre"] = "à suivre" }
   local out = { '<ol class="blocs">' }
   for _, lettre in ipairs(ordre) do
     local liste = par_bloc[lettre] or {}
     if #liste > 0 then
-      local pas = {}
+      local pas, n, suivante = {}, nb_faites(liste), false
       for _, s in ipairs(liste) do
-        table.insert(pas, string.format(
-          '<span class="pas" data-debut="%s" data-fin="%s" data-fait="%s" title="Séance %s · %s"></span>',
-          s.debut or "", s.fin or "", s.fait or "", s.num, echapper(s.titre)))
+        if s.etat == "suivante" then suivante = true end
+        table.insert(pas, string.format('<span class="pas est-%s" title="Séance %s · %s"></span>',
+          s.etat or "a-venir", s.num, echapper(s.titre)))
       end
+      local etat = n == #liste and "fini" or n > 0 and "en-cours" or suivante and "a-suivre" or ""
       table.insert(out, string.format(
-        '<li class="bloc bloc-%s" data-bloc="%s"><span class="puce-bloc" aria-hidden="true">%s</span>' ..
-        '<span class="bloc-nom">%s<span class="bloc-etat"></span></span>' ..
-        '<span class="bloc-compte"><span data-faites-bloc>%d</span>/%d<span class="visually-hidden"> séances faites</span></span>' ..
+        '<li class="bloc bloc-%s" data-bloc="%s" data-etat="%s"><span class="puce-bloc" aria-hidden="true">%s</span>' ..
+        '<span class="bloc-nom">%s<span class="bloc-etat">%s</span></span>' ..
+        '<span class="bloc-compte">%s/%d<span class="visually-hidden"> séances faites</span></span>' ..
         '<span class="pas-liste" aria-hidden="true">%s</span></li>',
-        lettre, lettre, lettre == "0" and '<i class="bi bi-flag-fill"></i>' or lettre,
+        lettre, lettre, etat, lettre == "0" and '<i class="bi bi-flag-fill"></i>' or lettre,
         (lettre == "0" and "" or ("<span class=\"visually-hidden\">Bloc " .. lettre .. " : </span>")) .. echapper(noms[lettre] or lettre),
-        nb_faites(liste), #liste, table.concat(pas)))
+        LIBELLES[etat] and (" " .. LIBELLES[etat]) or "", nombre(n), #liste, table.concat(pas)))
     end
   end
   table.insert(out, "</ol>")
@@ -492,20 +506,29 @@ local function html_jauge(d)
   local total, n = #d.seances, nb_faites(d.seances)
   return string.format(
     '<div class="jauge" role="progressbar" aria-label="Séances faites" aria-valuemin="0" aria-valuemax="%d" ' ..
-    'aria-valuenow="%d" aria-valuetext="%d %s sur %d"><div class="jauge-remplie" style="width: %.2f%%%s"></div></div>',
-    total, n, n, mot_faites(n), total, total > 0 and 100 * n / total or 0,
+    'aria-valuenow="%.1f" aria-valuetext="%s %s sur %d"><div class="jauge-remplie" style="width: %.2f%%%s"></div></div>',
+    total, n, nombre(n), mot_faites(n), total, total > 0 and 100 * n / total or 0,
     n > 0 and string.format("; background-size: %.2f%% 100%%", 100 * total / n) or "")
 end
 
 local function html_compteur(d)
   local n = nb_faites(d.seances)
-  return string.format('<p class="parcours-compte"><strong data-faites>%d</strong> ' ..
-    '<span data-faites-mot>%s</span> sur %d</p>', n, mot_faites(n), #d.seances)
+  return string.format('<p class="parcours-compte"><strong>%s</strong> %s sur %d</p>', nombre(n), mot_faites(n), #d.seances)
 end
 
 ----------------------------------------------------------------------------
 -- Cartes de séance (accueil et page Séances)
 ----------------------------------------------------------------------------
+local MOTS_ETAT = { faite = "faite", moitie = "à\u{A0}moitié", suivante = "prochaine séance" }
+local function html_meta(s)
+  local code = s.code ~= "" and s.code or (s.bloc == "0" and "Point de départ" or "")
+  local point = code ~= "" and " · " or ""
+  local quand = s.fait and (point .. "le\u{A0}" .. cal.date_lisible(s.fait)) or html_quand(s, point)
+  local etat = MOTS_ETAT[s.etat]
+  return '<span class="seance-meta">' .. code .. quand ..
+    '<span class="seance-statut">' .. (etat and (" · " .. etat) or "") .. "</span></span>"
+end
+
 local function ligne_lien(l, s, principale)
   local pdf = ""
   if l.pdf then
@@ -520,11 +543,9 @@ local function ligne_lien(l, s, principale)
   if principale then
     return string.format(
       '<div class="seance-ligne"><a class="seance-lien" href="%s">' ..
-      '<span class="seance-num" aria-hidden="true">%s</span><span class="seance-texte">' ..
-      '<span class="seance-meta">%s%s<span class="seance-statut"></span></span>' ..
+      '<span class="seance-num" aria-hidden="true">%s</span><span class="seance-texte">%s' ..
       '<span class="seance-titre">%s</span></span></a>%s</div>',
-      l.href, s.num, s.code ~= "" and (s.code .. " · ") or (s.bloc == "0" and "Point de départ · " or ""),
-      echapper(s.quand or ""), echapper(s.titre), pdf)
+      l.href, s.num, html_meta(s), echapper(s.titre), pdf)
   end
   local texte = l.texte:gsub("^%l", string.upper)
   return string.format(
@@ -534,34 +555,28 @@ end
 
 local function carte_seance(s)
   local bloc = s.bloc ~= "" and s.bloc or "0"
-  local attributs = string.format('data-num="%s" data-debut="%s" data-fin="%s" data-fait="%s"',
-    s.num, s.debut or "", s.fin or "", s.fait or "")
+  local etat = s.etat or "a-venir"
   if #s.liens == 0 then
     return string.format(
-      '<li class="seance sans-fiche bloc-%s" %s><div class="seance-ligne"><div class="seance-lien">' ..
-      '<span class="seance-num" aria-hidden="true">%s</span><span class="seance-texte">' ..
-      '<span class="seance-meta">%s%s<span class="seance-statut"></span></span>' ..
+      '<li class="seance sans-fiche bloc-%s est-%s"><div class="seance-ligne"><div class="seance-lien">' ..
+      '<span class="seance-num" aria-hidden="true">%s</span><span class="seance-texte">%s' ..
       '<span class="seance-titre"><span class="visually-hidden">Séance %s : </span>%s</span>' ..
       '<span class="seance-bientot">La fiche arrive bientôt.</span></span></div></div></li>',
-      bloc, attributs, s.num, s.code ~= "" and (s.code .. " · ") or "", echapper(s.quand or ""),
-      s.num, echapper(s.titre))
+      bloc, etat, s.num, html_meta(s), s.num, echapper(s.titre))
   end
   local lignes = {}
   for i, l in ipairs(s.liens) do table.insert(lignes, ligne_lien(l, s, i == 1)) end
-  return string.format('<li class="seance bloc-%s" %s>%s</li>', bloc, attributs, table.concat(lignes))
+  return string.format('<li class="seance bloc-%s est-%s">%s</li>', bloc, etat, table.concat(lignes))
 end
 
--- Accueil : les séances qui ont une fiche, puis la première à venir sans fiche.
+-- Accueil : les deux dernières séances faites (ou à moitié), la prochaine et celle d'après.
+-- Toutes les autres sont sur la page Séances.
 local function html_seances_accueil(d)
   local out = { '<ol class="seances seances-accueil">' }
-  local deja = false
-  for _, s in ipairs(d.seances) do
-    if #s.liens > 0 then
-      table.insert(out, carte_seance(s))
-    elseif not deja then
-      deja = true
-      table.insert(out, carte_seance(s))
-    end
+  local suivante = #d.seances + 1
+  for i, s in ipairs(d.seances) do if s.etat == "suivante" then suivante = i end end
+  for i = math.max(1, suivante - 2), math.min(#d.seances, suivante + 1) do
+    table.insert(out, carte_seance(d.seances[i]))
   end
   table.insert(out, "</ol>")
   return table.concat(out, "\n")
@@ -592,14 +607,102 @@ local function json_donnees(d)
   local seances = {}
   for _, s in ipairs(d.seances) do
     table.insert(seances, { num = s.num, code = s.code, bloc = s.bloc ~= "" and s.bloc or "0", titre = s.titre,
-      debut = s.debut, fin = s.fin, fait = s.fait, quand = s.quand,
+      debut = s.debut, fin = s.fin, etat = s.etat, reste = s.reste, quand = s.quand,
       lien = s.liens[1] and s.liens[1].href or nil, pdf = s.liens[1] and s.liens[1].pdf or nil })
   end
   local blocs = {}
   for _, b in ipairs(d.blocs) do table.insert(blocs, { lettre = b.lettre, nom = b.nom }) end
   local json = pandoc.json.encode({ seances = seances, pauses = d.pauses, blocs = blocs,
-    entrainement = d.entrainement })
+    entrainement = d.entrainement, prochaine = { quand = d.suivi.prochaine.quand or "" } })
   return '<script type="application/json" id="donnees-parcours">' .. json:gsub("</", "<\\/") .. "</script>"
+end
+
+----------------------------------------------------------------------------
+-- Suivi (suivi.json, écrit par la page admin) : ce qu'il y a à faire avant la prochaine séance,
+-- les points à retravailler et les demandes de l'élève. Du texte simple, toujours échappé.
+----------------------------------------------------------------------------
+local function lignes_suivi(liste)
+  local res = {}
+  for _, x in ipairs(liste) do
+    if type(x) == "table" and type(x.texte) == "string" and x.texte:match("%S") then table.insert(res, x) end
+  end
+  return res
+end
+
+-- Texte tapé par le prof avec des espaces ordinaires : « 12 000 € », « 0 − 300 », « 4 × 3/8 » et
+-- « exercice : » ne se coupent pas en bout de ligne.
+local function texte_suivi(t)
+  t = t:gsub("(%d) (%d%d%d)%f[%D]", "%1" .. NBSP .. "%2"):gsub("(%d) (%d%d%d)%f[%D]", "%1" .. NBSP .. "%2")
+  for _, signe in ipairs({ "−", "-", "+", "×", "÷" }) do
+    local s = signe:gsub("%p", "%%%0")
+    t = t:gsub("([%d%)]) " .. s .. " ([%d%(])", "%1" .. NBSP .. s .. NBSP .. "%2")
+  end
+  t = t:gsub("= ", "=" .. NBSP):gsub(" ([:;!%?%%])", NBSP .. "%1"):gsub(" €", NBSP .. "€")
+  return echapper(t)
+end
+
+-- Le nom de la page citée par une consigne : « Séance 03 · Exercice en plus », ou un nom générique.
+local PAGES = { ["autres-matieres.html"] = "Autres matières", ["rediger.html"] = "Rédiger comme au bac",
+  ["application.html"] = "Application iPhone", ["ressources.html"] = "Ressources" }
+local function nom_page(d, page)
+  if PAGES[page] then return PAGES[page] end
+  for _, s in ipairs(d.seances) do
+    for i, l in ipairs(s.liens) do
+      if l.href == page then
+        return "Séance " .. s.num .. " · " .. (i == 1 and "la fiche" or (l.texte:gsub("^%l", string.upper)))
+      end
+    end
+  end
+  return "Ouvrir la page"
+end
+
+local function html_a_faire(d)
+  local liste = lignes_suivi(d.suivi.a_faire)
+  if #liste == 0 then return "" end
+  local out = {}
+  for _, x in ipairs(liste) do
+    local lien = ""
+    -- Une page du site seulement : jamais une adresse extérieure.
+    if type(x.page) == "string" and x.page:match("^[%w%-_/]+%.html$") then
+      lien = string.format(' <a href="%s">%s</a>', x.page, echapper(nom_page(d, x.page)))
+    end
+    table.insert(out, "<li><span>" .. texte_suivi(x.texte) .. lien .. "</span></li>")
+  end
+  return '<section class="carte a-faire" aria-labelledby="titre-a-faire">' ..
+    '<h2 class="carte-titre" id="titre-a-faire">À faire avant la prochaine séance</h2>' ..
+    '<ul class="liste-suivi">' .. table.concat(out) .. "</ul></section>"
+end
+
+local function html_notes(d)
+  local notes, demandes = lignes_suivi(d.suivi.notes), lignes_suivi(d.suivi.demandes)
+  if #notes + #demandes == 0 then return "" end
+  local function colonne(titre, liste, avec_etat)
+    if #liste == 0 then return "" end
+    local out = {}
+    for _, x in ipairs(liste) do
+      local fait = avec_etat and x.fait == true
+      table.insert(out, string.format("<li%s><span>%s%s</span></li>", fait and ' class="est-fait"' or "",
+        texte_suivi(x.texte), avec_etat and ('<span class="suivi-etat"> ' .. (fait and "Fait" or "En cours") .. "</span>") or ""))
+    end
+    return '<div><h3 class="carte-titre">' .. titre .. '</h3><ul class="liste-suivi">' .. table.concat(out) .. "</ul></div>"
+  end
+  return '<section class="carte notes-suivi" aria-labelledby="titre-notes"><h2 id="titre-notes">Ce qu’on a noté ensemble</h2>' ..
+    '<div class="notes-colonnes">' .. colonne("À retravailler", notes) .. colonne("Tes demandes", demandes, true) ..
+    "</div></section>"
+end
+
+-- Page admin : les séances et leurs pages (pour les listes de choix), et le suivi tel que publié.
+local function json_admin(d)
+  local seances = {}
+  for _, s in ipairs(d.seances) do
+    local pages = {}
+    for i, l in ipairs(s.liens) do
+      table.insert(pages, { href = l.href, nom = i == 1 and "Fiche" or (l.texte:gsub("^%l", string.upper)) })
+    end
+    table.insert(seances, { num = s.num, titre = s.titre, pages = #pages > 0 and pages or nil })
+  end
+  local json = pandoc.json.encode({ seances = seances })
+  return '<script type="application/json" id="donnees-admin">' .. json:gsub("</", "<\\/") .. "</script>"
 end
 
 -- Accueil, carte du compte à rebours : l'évaluation ponctuelle, telle que le README la décrit.
@@ -636,7 +739,10 @@ local function remplir(raw)
   remplacer("seances-en-ligne", function() return html_seances_filtre(d, true) end)
   remplacer("seances-a-venir", function() return html_seances_filtre(d, false) end)
   remplacer("avant", function() return html_avant(d) end)
+  remplacer("a-faire", function() return html_a_faire(d) end)
+  remplacer("notes", function() return html_notes(d) end)
   remplacer("donnees", function() return json_donnees(d) end)
+  remplacer("admin", function() return json_admin(d) end)
   raw.text = t
   return raw
 end
@@ -875,7 +981,7 @@ local function bouton_pdf()
   local taille = f:seek("end")
   f:close()
   local nom = pdf:match("([^/\\]+)$")
-  local libelle = nom == "corrige.pdf" and "Corrigé en PDF" or "Version PDF à imprimer"
+  local libelle = nom:match("corrige%.pdf$") and "Corrigé en PDF" or "Version PDF à imprimer"
   return pandoc.RawBlock("html", string.format(
     '<p class="ligne-pdf"><a class="bouton-pdf" href="%s" type="application/pdf">%s' ..
     '<span class="bouton-pdf-texte"><strong>%s</strong><small>Format A4 · %d&nbsp;Ko</small></span></a></p>',
@@ -891,9 +997,10 @@ local function surtitre()
   local nb = nom_bloc(bloc)
   local morceaux = { string.format('<span class="puce-bloc" title="%s" role="img" aria-label="%s">%s</span> Séance %s',
     echapper(nb), echapper(nb), bloc == "0" and "★" or bloc, s.num) }
-  if s.quand then table.insert(morceaux, echapper(s.quand)) end
-  return pandoc.RawBlock("html", string.format('<p class="surtitre surtitre-seance bloc-%s">%s</p>', bloc,
-    table.concat(morceaux, ' <span aria-hidden="true">·</span> ')))
+  local point = ' <span aria-hidden="true">·</span> '
+  local quand = s.fait and (point .. "le\u{A0}" .. cal.date_lisible(s.fait)) or html_quand(s, point)
+  return pandoc.RawBlock("html", string.format('<p class="surtitre surtitre-seance bloc-%s">%s%s</p>', bloc,
+    table.concat(morceaux), quand))
 end
 
 ----------------------------------------------------------------------------
@@ -904,6 +1011,7 @@ local INTROS = {
   ["progression.md"] = "Cinq blocs, de A à E, à raison d’une séance par semaine jusqu’à l’épreuve du 21&nbsp;juin. Ici, le calendrier complet.",
   ["ressources.md"] = "Des sites sûrs pour t’entraîner entre deux séances, et les textes officiels de l’épreuve.",
   ["application.md"] = "Tes automatismes du jour, tes fiches et le compte à rebours sur ton iPhone. Voici comment l’installer.",
+  ["autres-matieres.md"] = "Le français, la gestion, l’histoire-géo, l’EMC et les langues, de janvier à juin. Une première version, à ajuster ensemble.",
   ["rediger.md"] = "Au bac, le correcteur ne lit que ta copie. Voici comment y écrire tes réponses pour qu’il y trouve tous tes points.",
 }
 
@@ -963,7 +1071,7 @@ return {
     OrderedList = habiller_liste,
     BulletList = est_ressources and cartes_liens or nil,
     Table = habiller_tableau,
-    RawBlock = (est_accueil or est_page_seances) and remplir or nil,
+    RawBlock = (est_accueil or est_page_seances or est_admin) and remplir or nil,
     Div = est_accueil and nettoyer_readme or nil,
   },
   {

@@ -7,6 +7,8 @@ En 2027, il y a deux épreuves de maths, toutes deux sur le programme de premiè
 
 Le test de positionnement du 29 novembre 2026 fixe le point de départ : **un bloc A allégé**, en deux séances, puis le bloc B. On passe au bloc suivant quand le critère de réussite est atteint, pas quand les séances sont écoulées.
 
+Les autres matières ont leur propre programme : [Réviser les autres matières](autres-matieres.md).
+
 **A** calcul (2 séances) → **B** proportions et calcul littéral (4) → **C** fonctions et statistiques (3) → **D** programme de première (10) → **E** préparation des deux épreuves (6)
 
 ## Le calendrier

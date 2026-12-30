@@ -170,7 +170,7 @@ d) Pour aller plus loin : et pour 10 plateaux ?
 
 ## 6. Travail pour la semaine
 
-30 à 45 minutes en tout, en 2 ou 3 fois, sans calculatrice : une série par jour.
+30 à 45 minutes en tout, en 2 ou 3 fois, sans calculatrice : une série par jour. Pour avancer seul, tu as aussi des [exercices en autonomie](https://akdavid.github.io/cours-de-maths/seances/04-proportionnalite/autonomie.html), avec leur corrigé.
 
 ### Série 1 – Automatismes
 

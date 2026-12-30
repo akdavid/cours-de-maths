@@ -637,9 +637,10 @@ tr.ligne-pause td { color: var(--c-encre-douce); font-style: italic; }
 tr.ligne-epreuve td { background: var(--c-soleil-doux) !important; }
 tr.ligne-passee td { color: var(--c-encre-douce); }
 tr.ligne-faite td:first-child::before { content: "✓\00a0"; color: var(--c-sarcelle); font-weight: 800; font-style: normal; }
+tr.ligne-moitie td:first-child::before { content: "½\00a0"; color: var(--c-accent-texte); font-weight: 800; font-style: normal; }
 tr.ligne-en-cours td { background: var(--c-surface-douce) !important; font-weight: 650; color: var(--c-encre); }
 tr.ligne-en-cours td:first-child { box-shadow: inset 4px 0 0 var(--c-primaire); }
-tr.ligne-en-cours td:last-child::after {
+tr.ligne-en-cours td:last-child::after, tr.ligne-reportee td:last-child::after {
   content: "cette semaine";
   display: inline-block;
   margin-left: .5rem;
@@ -654,6 +655,7 @@ tr.ligne-en-cours td:last-child::after {
   text-transform: uppercase;
   vertical-align: .1em;
 }
+tr.ligne-reportee td:last-child::after { content: "reportée"; background: transparent; box-shadow: inset 0 0 0 1px var(--c-ligne); color: var(--c-encre-douce); }
 // Sur ordinateur, les colonnes « Semaine du » et « Séance » prennent la largeur de leur contenu
 // (le Markdown leur donne un tiers chacune, ce qui laisse un grand vide).
 @media (min-width: 576px) {
@@ -684,7 +686,7 @@ tr.ligne-en-cours td:last-child::after {
   table.calendrier td:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
   table.calendrier tr.ligne-epreuve { background: var(--c-soleil-doux); }
   table.calendrier tr.ligne-en-cours { background: var(--c-surface-douce); box-shadow: inset 4px 0 0 var(--c-primaire); }
-  table.calendrier tr.ligne-en-cours td:last-child::after { display: table; margin: .3rem 0 0; }
+  table.calendrier tr.ligne-en-cours td:last-child::after, table.calendrier tr.ligne-reportee td:last-child::after { display: block; width: fit-content; margin: .3rem 0 0; }
 }
 
 // ================= Formules (MathJax 4) =================
@@ -874,7 +876,7 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
   // Dans le HTML, la prochaine séance vient d'abord (c'est elle qu'on cherche sur téléphone) ;
   // sur ordinateur, le compte à rebours reprend la colonne de gauche.
   // La carte « prochaine séance » garde sa hauteur : étirée à celle du compte à rebours, elle paraissait vide.
-  @media (min-width: 900px) { grid-template-columns: 1.05fr 1fr; align-items: start; .compte { order: -1; } }
+  @media (min-width: 900px) { grid-template-columns: 1.05fr 1fr; align-items: start; .compte { order: -1; } .a-faire { grid-column: 1 / -1; } }
 }
 
 // Compte à rebours : un soleil qui se lève dans l'angle.
@@ -951,6 +953,7 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
 // Les boutons suivent le titre ; le mot du bloc ferme la carte, sous un filet.
 .prochaine-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
 .prochaine-actions:last-child, .prochaine-actions:has(+ .prochaine-mot[hidden]) { margin-bottom: 0; }
+.prochaine-debut { margin: -.3rem 0 1rem; font-weight: 600; &[hidden] { display: none; } }
 .prochaine-mot { margin: 0; padding-top: .8rem; border-top: 1px dashed var(--c-ligne); font-size: .9375rem; color: var(--c-encre-douce); }
 .lien-entrainement { font-weight: 650; white-space: nowrap; .bi { font-size: .8em; } }
 
@@ -1018,10 +1021,120 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
   background: var(--c-pas-vide);
 }
 .pas.est-faite { background: var(--c-bloc); }
-.pas.est-en-cours { background: color-mix(in srgb, var(--c-bloc) 35%, var(--c-surface)); box-shadow: inset 0 0 0 2px var(--c-primaire); }
+.pas.est-moitie { background: linear-gradient(90deg, var(--c-bloc) 50%, var(--c-pas-vide) 50%); }
+.pas.est-suivante { box-shadow: inset 0 0 0 2px var(--c-bloc); }
 .arrivee { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 0; padding-top: .8rem; border-top: 1px dashed var(--c-ligne); color: var(--c-encre-douce); font-size: .9375rem; }
 .arrivee .bi { color: var(--c-soleil); font-size: 1.2rem; }
 .parcours-progression { margin: 1.4rem 0 1.6rem; }
+
+// Suivi du prof : consignes avant la prochaine séance (carte en tête), notes et demandes.
+.liste-suivi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .55rem;
+  li { display: grid; grid-template-columns: 1.3rem 1fr; gap: .4rem; margin: 0; line-height: 1.45; }
+  li::before { content: ""; width: .5rem; height: .5rem; margin: .5rem 0 0 .2rem; border-radius: 50%; background: var(--c-soleil); }
+  li.est-fait::before { content: "✓"; width: auto; height: auto; margin: 0; background: none; color: var(--c-sarcelle); font-weight: 800; }
+  a { font-weight: 650; }
+}
+.a-faire { background: var(--c-soleil-doux); }
+#quarto-document-content .a-faire .carte-titre { margin-bottom: .7rem; color: var(--c-encre); }
+.suivi-etat { font-size: .8125rem; font-weight: 700; color: var(--c-accent-texte); }
+.est-fait .suivi-etat { color: var(--c-sarcelle); }
+.notes-suivi { margin-top: 1rem; }
+#quarto-document-content .notes-suivi h2 { margin: 0 0 .9rem; font-size: 1.3rem; &::before { display: none; } }
+.notes-colonnes { display: grid; gap: 1.3rem 2rem; @media (min-width: 768px) { grid-template-columns: 1fr 1fr; } }
+
+// ================= Page admin =================
+.admin {
+  form { display: grid; gap: 1rem; &[hidden] { display: none; } }
+  label { font-weight: 650; }
+  input[type="text"], input[type="password"], input[type="date"], textarea, select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: .25rem 0 0;
+    padding: .55rem .75rem;
+    border: 1.5px solid var(--c-ligne);
+    border-radius: 12px;
+    background: var(--c-fond);
+    color: var(--c-encre);
+    font: inherit;
+    font-size: 1rem;          // au moins 16 px : sinon l'iPhone zoome sur le champ
+    line-height: 1.4;
+  }
+  textarea { resize: none; overflow: hidden; }
+  ::placeholder { color: var(--c-encre-douce); opacity: .75; }
+  input[type="radio"], input[type="checkbox"] { accent-color: var(--c-primaire); }
+  .bouton { border: 0; font-size: 1rem; cursor: pointer; }
+  .bouton:disabled { opacity: .55; cursor: default; }
+  .bouton[hidden] { display: none; }
+}
+#quarto-document-content .admin .carte h2 { margin: 0 0 .8rem; font-size: 1.25rem; &::before { display: none; } }
+.admin-etat { margin: 0 0 1rem; font-weight: 650; color: var(--c-encre-douce); &.est-modifie { color: var(--c-accent-texte); } }
+.admin-aide { margin: .35rem 0 1rem; font-size: .9rem; color: var(--c-encre-douce); }
+.admin-public { margin-top: 0; font-size: 1rem; color: var(--c-encre); }
+.admin-seances, .admin-lignes { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.admin-seance { padding: .8rem 0; border-top: 1px solid var(--c-ligne); &:first-child { border-top: 0; padding-top: 0; } }
+.admin-seance fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.admin-seance legend { float: none; margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.admin-choix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  max-width: 24rem;
+  border-radius: 13px;
+  background: var(--c-surface-douce);
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  label { display: grid; place-items: center; min-height: 42px; border-radius: 10px; font-size: .95rem; cursor: pointer; color: var(--c-encre-douce); }
+  input:checked + label { background: var(--c-surface); color: var(--c-encre); box-shadow: inset 0 0 0 1.5px var(--c-encre-douce); }
+  input[value="moitie"]:checked + label { background: var(--c-soleil-doux); box-shadow: inset 0 0 0 1.5px var(--c-soleil); }
+  input[value="faite"]:checked + label { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); box-shadow: inset 0 0 0 1.5px var(--c-sarcelle); }
+  input:focus-visible + label { outline: 3px solid var(--c-focus); outline-offset: 1px; }
+}
+.admin-seance-details {
+  display: grid;
+  gap: .7rem 1rem;
+  margin-top: .7rem;
+  &[hidden] { display: none; }
+  label { font-size: .9rem; }
+  @media (min-width: 576px) { grid-template-columns: 12rem 1fr; }
+}
+.admin-lignes li { margin: 0 0 .9rem; }
+.admin-ligne-bas {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .35rem;
+  select { flex: 1; min-width: 0; margin: 0; font-size: 1rem; }
+}
+.admin-case { display: flex; align-items: center; gap: .5rem; min-height: 44px; input { width: 1.25rem; height: 1.25rem; } }
+.admin-retirer {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 .6rem;
+  border: 0;
+  background: none;
+  color: var(--c-framboise);
+  font-weight: 650;
+  text-decoration: underline;
+}
+.admin-details { margin: 0 0 1.1rem; summary { min-height: 44px; display: list-item; padding: .5rem 0; font-weight: 650; color: var(--c-primaire); cursor: pointer; } }
+.admin-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.admin-message {
+  margin: 1rem 0 0;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  background: var(--c-surface-douce);
+  font-weight: 600;
+  &[hidden] { display: none; }
+  &.est-ok { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); }
+  &.est-erreur { background: var(--c-framboise-douce); color: var(--c-framboise); }
+  &.est-alerte { background: var(--c-soleil-doux); color: var(--c-encre); }
+}
 
 // Cartes de séance : toute la ligne principale est un lien ; la colonne PDF est une cible à part.
 #quarto-document-content .titre-section-accueil { margin-top: 2.2rem; }
@@ -1100,13 +1213,14 @@ a.seance-lien:hover .seance-titre { color: var(--c-primaire-fort); text-decorati
 }
 .seance.est-faite .seance-statut { color: var(--c-sarcelle); }
 .seance.est-faite .seance-num { background: var(--c-sarcelle-douce); color: var(--c-sarcelle); }
-.seance.est-en-cours { border-color: var(--c-primaire); box-shadow: 0 0 0 1px var(--c-primaire), var(--ombre); }
-.seance.est-en-cours .seance-statut { color: var(--c-accent-texte); }
+.seance.est-moitie .seance-statut { color: var(--c-accent-texte); }
+.seance.est-suivante { border-color: var(--c-primaire); box-shadow: 0 0 0 1px var(--c-primaire), var(--ombre); }
+.seance.est-suivante .seance-statut { color: var(--c-accent-texte); }
 .seance.sans-fiche { background: transparent; border-style: dashed; }
 .seance.sans-fiche .seance-titre { color: var(--c-encre-douce); }
 .seance.sans-fiche .seance-num { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-bloc) 60%, var(--c-ligne)); color: var(--c-encre-douce); }
 .seances-a-venir .seance-lien { min-height: 60px; padding-top: .6rem; padding-bottom: .6rem; }
-.seances-a-venir .seance-bientot, .seances-a-venir .est-a-venir .seance-statut { display: none; }
+.seances-a-venir .seance-bientot { display: none; }
 .seances-intro, .seances-vide { color: var(--c-encre-douce); margin: -.4rem 0 .9rem; }
 .lien-tout { margin: 1rem 0 0; font-weight: 650; a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; } }
 

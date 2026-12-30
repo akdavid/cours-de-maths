@@ -7,9 +7,10 @@ page-navigation: false
 <!--
   Accueil du site. Les commentaires « @avant », « @parcours », « @seances »… du bloc HTML ci-dessous
   sont remplacés au rendu par outils/site.lua, à partir de
-  progression.md (calendrier, blocs), du journal du README (fiches, PDF, séances faites) et de
-  ressources.md. Le compte à rebours et les statuts sont recalculés dans le navigateur avec la date
-  du jour (theme/apres-corps.html) : le site reste juste sans être régénéré.
+  progression.md (calendrier, blocs), du journal du README (fiches, PDF), de ressources.md et de
+  suivi.json (séances faites, consignes, notes), que le prof remplit sur la page admin (admin.qmd).
+  Le compte à rebours et la prochaine séance sont recalculés dans le navigateur avec la date du jour
+  (theme/apres-corps.html) : le site reste juste sans être régénéré.
   Seule date écrite ici : l'épreuve anticipée du lundi 21 juin 2027 (date nationale, certaine).
 -->
 
@@ -20,6 +21,7 @@ page-navigation: false
     <h1 class="accueil-titre">Cap sur le <span class="soleil-mot">21&nbsp;juin</span>.</h1>
     <p class="accueil-intro">Une séance par semaine, un bloc après l’autre&nbsp;: on repart des bases et on va jusqu’aux sujets du bac. Ici, tu retrouves tes fiches, leurs corrigés, et tout le chemin déjà fait.</p>
     <p class="lien-tout lien-appli"><a href="application.html"><i class="bi bi-phone" aria-hidden="true"></i> Aussi sur ton iPhone&nbsp;: l’app et comment l’installer</a></p>
+    <p class="lien-tout lien-appli"><a href="autres-matieres.html"><i class="bi bi-journals" aria-hidden="true"></i> Les autres matières&nbsp;: ton programme, à ajuster ensemble</a></p>
   </header>
 
   <div class="grille-accueil">
@@ -28,11 +30,14 @@ page-navigation: false
       <p class="prochaine-quand" data-p-quand></p>
       <h3 class="prochaine-titre" data-p-titre>Le calendrier, semaine par semaine</h3>
       <p class="prochaine-meta" data-p-meta>Toutes les séances jusqu’au 21&nbsp;juin sont sur la page Parcours.</p>
+      <p class="prochaine-debut" data-p-debut hidden></p>
       <div class="prochaine-actions" data-p-actions>
         <a class="bouton" href="progression.html">Voir le parcours</a>
       </div>
       <p class="prochaine-mot" data-p-mot hidden></p>
     </section>
+
+    <!--@a-faire-->
 
     <section class="carte compte" data-cible="2027-06-21" aria-labelledby="titre-compte">
       <div class="compte-soleil" aria-hidden="true"></div>
@@ -53,6 +58,8 @@ page-navigation: false
     <!--@parcours-->
     <p class="arrivee"><i class="bi bi-sun-fill" aria-hidden="true"></i> <span>Arrivée&nbsp;: lundi 21&nbsp;juin 2027, l’épreuve anticipée. Chaque séance faite te rapproche du but.</span></p>
   </section>
+
+  <!--@notes-->
 
   <h2 class="titre-section-accueil">Tes séances</h2>
   <!--@seances-->

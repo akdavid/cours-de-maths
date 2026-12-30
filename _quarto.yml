@@ -18,11 +18,17 @@ project:
     - ressources.md
     - application.md
     - rediger.md
+    - autres-matieres.md
+    - admin.qmd
     - seances/*/*.md
   resources:
     - "seances/*/*.pdf"
     - rediger.pdf
+    - autres-matieres.pdf
     - "images/*"
+    # Avancement, consignes et notes, écrits par la page admin (admin.qmd et theme/admin.js).
+    - suivi.json
+    - theme/admin.js
 
 lang: fr
 
@@ -46,6 +52,11 @@ website:
       - text: "Séances"
         icon: journal-text
         href: seances.qmd
+      # Absente de la barre d'onglets du téléphone (six onglets n'y tiennent pas) : l'accueil et
+      # la page Parcours y mènent. Voir ongletsEnBas dans theme/apres-corps.html.
+      - text: "Autres matières"
+        icon: journals
+        href: autres-matieres.md
       - text: "Ressources"
         icon: bookmark
         href: ressources.md
@@ -53,8 +64,8 @@ website:
         icon: phone
         href: application.md
   # À chaque nouvelle séance, ajouter sa fiche ici (et sa ligne au journal du README).
-  # Une fois la séance faite, écrire sa date exacte dans le journal (« 2/12/2026 » au lieu de
-  # « semaine du 30/11 ») : c'est ce qui la compte « faite » sur le site. L'app suit toute seule.
+  # Une fois la séance faite, la valider sur la page admin (admin.html, lien « Espace prof » en bas
+  # de page) : c'est ce qui la compte « faite » sur le site.
   sidebar:
     - title: "Séances"
       style: docked
@@ -77,10 +88,37 @@ website:
           href: seances/03-fractions-puissances/corrige.md
         - text: "03 · Exercice en plus : fraction d'une quantité"
           href: seances/03-fractions-puissances/exercice-fraction-quantite.md
+        - text: "03 · Corrigé de l'exercice en plus"
+          href: seances/03-fractions-puissances/exercice-fraction-corrige.md
         - text: "04 · Proportionnalité"
           href: seances/04-proportionnalite/fiche.md
+        - text: "04 · Exercices en autonomie"
+          href: seances/04-proportionnalite/autonomie.md
+        - text: "04 · Corrigé des exercices en autonomie"
+          href: seances/04-proportionnalite/autonomie-corrige.md
+        - text: "05 · Pourcentages"
+          href: seances/05-pourcentages/fiche.md
+        - text: "05 · Exercices en autonomie"
+          href: seances/05-pourcentages/autonomie.md
+        - text: "05 · Corrigé des exercices en autonomie"
+          href: seances/05-pourcentages/autonomie-corrige.md
+        - text: "06 · Calcul littéral"
+          href: seances/06-calcul-litteral/fiche.md
+        - text: "06 · Exercices en autonomie"
+          href: seances/06-calcul-litteral/autonomie.md
+        - text: "06 · Corrigé des exercices en autonomie"
+          href: seances/06-calcul-litteral/autonomie-corrige.md
+        - text: "07 · Équations"
+          href: seances/07-equations/fiche.md
+        - text: "07 · Exercices en autonomie"
+          href: seances/07-equations/autonomie.md
+        - text: "07 · Corrigé des exercices en autonomie"
+          href: seances/07-equations/autonomie-corrige.md
   page-footer:
-    left: "Cours de maths · bac STMG 2027"
+    left:
+      - text: "Cours de maths · bac STMG 2027"
+      - text: "Espace prof"
+        href: admin.qmd
     right: "Chaque fiche existe aussi en PDF, à imprimer."
 
 format:
