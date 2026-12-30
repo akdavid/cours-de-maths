@@ -40,7 +40,14 @@ L'icône se régénère avec `python3 scripts/generer_icone.py` (Python 3 et PIL
   - `--ui-tests` : instantané embarqué seul, aucun réseau, dossier temporaire, toutes les notions débloquées, sans animation ;
   - `--date-simulee 2027-03-10` : fait comme si on était ce jour-là. La vraie progression, les vrais réglages et les vrais rappels ne sont pas touchés (dossier temporaire neuf, réglages à part effacés à chaque lancement, aucun rappel planifié) : sans risque, même sur l'iPhone de l'élève ;
   - `--serie-demo`, `--hors-connexion`, `--sombre` ;
-  - `--suivi-demo` (avec `--ui-tests`, en Debug) : un avancement, des consignes et des notes fictifs, pour voir ces écrans sans réseau.
+  - `--suivi-demo` (avec `--ui-tests`, en Debug) : un avancement, des consignes et des notes fictifs, pour voir ces écrans sans réseau ;
+  - `--prof-demo` (avec `--ui-tests`, en Debug) : l'espace prof avec un faux GitHub. Clé d'essai : `ProfDemo.cle`.
+
+## Espace prof
+
+Réglages > Espace prof. Le prof s'y connecte avec la clé GitHub de la page admin (`DepotProf`, `EspaceProf`), gardée dans le trousseau de l'iPhone (`Trousseau`). Il scanne la copie d'une séance avec le scanner d'iOS (`ScannerView`) ou choisit des photos. Les pages forment un PDF (`CopiePDF`), écrit d'abord sur l'iPhone, puis envoyé dans le dossier `copies/` de son dépôt GitHub privé. Sans réseau, la copie attend et part à la prochaine ouverture de l'écran. Sur le Mac, `outils/recuperer-copies.sh` les range dans `prof/copies/`.
+
+Le scanner n'existe pas dans le simulateur : le bouton n'y apparaît qu'avec `--prof-demo`, qui dessine deux pages. Il s'essaie sur un vrai iPhone.
 
 ## Publier sur TestFlight
 
@@ -61,4 +68,4 @@ Avant d'inviter l'élève, vérifier que le site publie bien le contenu : `curl 
 
 ## Confidentialité
 
-La progression reste sur l'iPhone (Application Support, sauvegardée par iCloud avec le téléphone). L'app ne collecte aucune donnée et ne contient aucun traceur. Le manifeste `PrivacyInfo.xcprivacy` ne déclare que UserDefaults (raison CA92.1).
+La progression reste sur l'iPhone (Application Support, sauvegardée par iCloud avec le téléphone). L'app ne collecte aucune donnée et ne contient aucun traceur. L'espace prof, fermé par une clé, envoie les copies que le prof scanne dans son propre dépôt GitHub privé, et rien d'autre. Le manifeste `PrivacyInfo.xcprivacy` ne déclare que UserDefaults (raison CA92.1).

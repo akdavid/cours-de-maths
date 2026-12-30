@@ -19,6 +19,10 @@ struct Dependances {
     var toutDebloquerForce: Bool
     /// Calendrier et fuseau de l'iPhone, pour l'heure des rappels (fixés dans les tests unitaires).
     var calendrierLocal: Calendar = .autoupdatingCurrent
+    /// La clé de l'espace prof. En mémoire par défaut : les tests ne touchent pas au trousseau.
+    var coffre: any Coffre = CoffreMemoire()
+    /// GitHub, pour l'espace prof. nil : le même accès réseau que le contenu.
+    var chargeurProf: (any ChargeurDistant)?
 
     static let suiteTests = "uitests"
     /// Réglages à part d'un lancement avec --date-simulee, effacés à chaque lancement.
@@ -36,6 +40,10 @@ struct Dependances {
             let defaults = UserDefaults(suiteName: suiteTests) ?? .standard
             defaults.removePersistentDomain(forName: suiteTests)
             let chargeur: any ChargeurDistant = config.horsConnexion ? ChargeurHorsLigne() : ChargeurInterdit()
+            var chargeurProf: (any ChargeurDistant)?
+            #if DEBUG
+            if config.profDemo { chargeurProf = ChargeurProfDemo() }
+            #endif
             return Dependances(
                 horloge: horloge,
                 dossiers: .temporaire(prefixe: config.uiTests ? "uitests" : "hote"),
@@ -48,7 +56,8 @@ struct Dependances {
                 serieDemo: config.serieDemo,
                 ignorerCache: true,
                 reseauAutorise: false,
-                toutDebloquerForce: true)
+                toutDebloquerForce: true,
+                chargeurProf: chargeurProf)
         }
 
         // Avec une date simulée (lancement depuis Xcode, même sur le vrai iPhone), rien de ce qui est fait
@@ -75,6 +84,7 @@ struct Dependances {
             serieDemo: false,
             ignorerCache: false,
             reseauAutorise: !config.horsConnexion,
-            toutDebloquerForce: false)
+            toutDebloquerForce: false,
+            coffre: simulee ? CoffreMemoire() : Trousseau())
     }
 }

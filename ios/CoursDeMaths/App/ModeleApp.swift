@@ -16,6 +16,7 @@ final class ModeleApp {
     let rappel: RappelService
     let horloge: HorlogeApp
     let routeur: Routeur
+    let prof: EspaceProf
 
     init(config: ConfigurationLancement, dependances: Dependances) {
         self.config = config
@@ -37,6 +38,8 @@ final class ModeleApp {
         rappel = RappelService(centre: dependances.centreNotifications, reglages: reglages, horloge: dependances.horloge,
                                calendrierLocal: dependances.calendrierLocal)
         routeur = Routeur()
+        prof = EspaceProf(coffre: dependances.coffre, chargeur: dependances.chargeurProf ?? dependances.chargeur,
+                          dossiers: dependances.dossiers, horloge: dependances.horloge)
         rappel.contexte = { [weak self] in
             guard let self else { return ContexteRappel(serieFaiteAujourdhui: false, dateAnticipee: nil) }
             return ContexteRappel(serieFaiteAujourdhui: self.serieFaiteAujourdhui,

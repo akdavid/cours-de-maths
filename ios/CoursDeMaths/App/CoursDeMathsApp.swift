@@ -36,6 +36,7 @@ struct CoursDeMathsApp: App {
                     .environment(modele.rappel)
                     .environment(modele.horloge)
                     .environment(modele.routeur)
+                    .environment(modele.prof)
                     .environment(\.modeTestsUI, modele.config.uiTests)
                     .environment(\.locale, Locale(identifier: "fr_FR"))
                     .preferredColorScheme(modele.config.sombre ? .dark : nil)

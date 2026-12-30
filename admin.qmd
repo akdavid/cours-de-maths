@@ -95,7 +95,7 @@ include-in-header:
 
     <section class="carte" aria-labelledby="a-prevenir" data-prevenir hidden>
       <h2 id="a-prevenir">Le prévenir</h2>
-      <p class="admin-aide">Publier ne le prévient pas : envoie-lui ce message. Rien ne part sans toi.</p>
+      <p class="admin-aide">L'app le prévient s'il a accepté ses notifications, mais parfois plusieurs heures plus tard. Un message va plus vite. Rien ne part sans toi.</p>
       <p class="admin-apercu" data-apercu></p>
       <div class="admin-actions">
         <a class="bouton" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">Ouvrir WhatsApp</a>

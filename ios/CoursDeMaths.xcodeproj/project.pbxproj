@@ -20,10 +20,14 @@
 		13DAB6BD31337B9B868A6C32 /* BrouillonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DF24E6A1B8F00DF79B02E3 /* BrouillonTests.swift */; };
 		1505B58E79822A9BAE61221A /* ChargeurDistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = D207CEFD8DECF5E7F63268C9 /* ChargeurDistant.swift */; };
 		15AB4C8B06D9F6B334074C5A /* MoteurLeitner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5E90D9C91E9386521A29840 /* MoteurLeitner.swift */; };
+		1BAE195296974A5A53300E6E /* EspaceProfTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3B01A945C7A34692D098AB /* EspaceProfTests.swift */; };
 		1CE5AD095DF535350CB787B2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F50B5BF54A35ECC82F5B51F2 /* PrivacyInfo.xcprivacy */; };
 		1F143A9208A5FD8F5ADDE868 /* Dependances.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7FFFE796A763B109416538A /* Dependances.swift */; };
 		1FCA57EC3566A3D1E3FA0E43 /* ReglagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 031A481BC726C1E028F39D8F /* ReglagesView.swift */; };
+		29F0BA866905CFE89F023E66 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEFF2D7D671FE997B49AEF8 /* ScannerView.swift */; };
 		2CDD8EA06F4CD771568A1725 /* ContentStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE357316A4E63B0A2D724D91 /* ContentStoreTests.swift */; };
+		313B5E597BA2EDD60952A4C0 /* ProfDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51146399DC99EBB522B7E455 /* ProfDemo.swift */; };
+		37278B0336CEA67809072C7F /* EspaceProfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C642FC71C6D1F5EDAF9737D5 /* EspaceProfView.swift */; };
 		3AD5B5DCB055A1FAE05936F5 /* Contenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = C95804034D3C95840917B472 /* Contenu.swift */; };
 		3B212C7272B02C21EAE6E7B8 /* LeitnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BDB3A2B8D024DA887E4ABC6 /* LeitnerTests.swift */; };
 		3C7D51CC9B65FA45DAC26D17 /* FabriqueContenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B021737C4457046A16A92A52 /* FabriqueContenu.swift */; };
@@ -62,6 +66,7 @@
 		8E091AC0D6C2FFA35F9D967F /* ComposeurSerie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B604AA648D50768562819EA /* ComposeurSerie.swift */; };
 		8E4B679480F3DB3168ADA24E /* CarteSerieJours.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728F8794E833F095CF92F11F /* CarteSerieJours.swift */; };
 		8E976B836A65AF092E5F22BA /* LecteurPDFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E6A3EB2F8AD8D55C565201 /* LecteurPDFView.swift */; };
+		900A07935766C083439BCA25 /* Coffre.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EABE61E357B4D6938DD9E8 /* Coffre.swift */; };
 		912C004D2CA95716E085BC74 /* SerieView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BDCE36F44057C276D81C13C /* SerieView.swift */; };
 		918E0CD02B8505C2CB30C0BF /* DetailSeanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E68AFAA413F67C218E8FFA7 /* DetailSeanceView.swift */; };
 		99CC2232F9C3F3D0CCD14C9E /* Impression.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EAEC995A1FD539AE75656E1 /* Impression.swift */; };
@@ -92,9 +97,12 @@
 		E82E2F2FD33694A3743240AC /* CoursDeMathsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A5F59C9D32997ACCE841A9 /* CoursDeMathsUITests.swift */; };
 		E95FBCE2268050383CD834DF /* SaisieEtAffichageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5285C498E5AD9ECA91662B80 /* SaisieEtAffichageTests.swift */; };
 		EA6A44E53E6EEBC184FF27F3 /* RappelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500B7DFB69EFADABED5B92E8 /* RappelService.swift */; };
+		EB0AA8A5161A2388867F4BB3 /* DepotProf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C2BE3BA7612D658A4B0E4A /* DepotProf.swift */; };
 		EB923CE239BE0A1C00381205 /* Normaliseur.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570BBB94F5844118E11DC682 /* Normaliseur.swift */; };
+		F3047E956200495546A66C9A /* EspaceProf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFB6B95F899DE1B5383AB85 /* EspaceProf.swift */; };
 		F538F9DABE48205DEE72F69A /* BarreMaitrise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04CD47A2988DD73D228198F2 /* BarreMaitrise.swift */; };
 		F555D1384A868BECA701159C /* ZoneBrouillon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A6485D8A17EB4C7965D686 /* ZoneBrouillon.swift */; };
+		FC743204CAE6A69A9A3DF5DF /* CopiePDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BE3DB4BEEA209A7D360214 /* CopiePDF.swift */; };
 		FE3E60B44F8B944CB90DD3E6 /* ContenuTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75430F11A784620AC52CB584 /* ContenuTests.swift */; };
 		FF71310FDC084249E965E216 /* StoresTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35441321958C4009A4E02889 /* StoresTests.swift */; };
 /* End PBXBuildFile section */
@@ -127,6 +135,7 @@
 		2240317FF3757DE1BF174DB2 /* SaisiePave.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaisiePave.swift; sourceTree = "<group>"; };
 		27DF24E6A1B8F00DF79B02E3 /* BrouillonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrouillonTests.swift; sourceTree = "<group>"; };
 		2EFB560663D872A884300C8F /* FormatDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatDate.swift; sourceTree = "<group>"; };
+		2F3B01A945C7A34692D098AB /* EspaceProfTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EspaceProfTests.swift; sourceTree = "<group>"; };
 		33E6A3EB2F8AD8D55C565201 /* LecteurPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LecteurPDFView.swift; sourceTree = "<group>"; };
 		35441321958C4009A4E02889 /* StoresTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoresTests.swift; sourceTree = "<group>"; };
 		3665B949DF49A4B10F59F909 /* Progression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progression.swift; sourceTree = "<group>"; };
@@ -138,6 +147,7 @@
 		4E3FF627FF443EFC08C8C21D /* SerieEnCours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SerieEnCours.swift; sourceTree = "<group>"; };
 		500B7DFB69EFADABED5B92E8 /* RappelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RappelService.swift; sourceTree = "<group>"; };
 		506ECA4985973743506F17EE /* CalendrierView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendrierView.swift; sourceTree = "<group>"; };
+		51146399DC99EBB522B7E455 /* ProfDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfDemo.swift; sourceTree = "<group>"; };
 		51B29A97382540B2687A6B5D /* ListeSeancesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListeSeancesView.swift; sourceTree = "<group>"; };
 		5285C498E5AD9ECA91662B80 /* SaisieEtAffichageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaisieEtAffichageTests.swift; sourceTree = "<group>"; };
 		541C4F820BE71B361C433211 /* GenerateurAleatoire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerateurAleatoire.swift; sourceTree = "<group>"; };
@@ -147,9 +157,11 @@
 		5EAEC995A1FD539AE75656E1 /* Impression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Impression.swift; sourceTree = "<group>"; };
 		65DC039CCEF58BA1990A5256 /* DiffContenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiffContenu.swift; sourceTree = "<group>"; };
 		6B604AA648D50768562819EA /* ComposeurSerie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposeurSerie.swift; sourceTree = "<group>"; };
+		6EFB6B95F899DE1B5383AB85 /* EspaceProf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EspaceProf.swift; sourceTree = "<group>"; };
 		6F3CB947A55109B92BE43DA7 /* LecteurMaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LecteurMaths.swift; sourceTree = "<group>"; };
 		728F8794E833F095CF92F11F /* CarteSerieJours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteSerieJours.swift; sourceTree = "<group>"; };
 		75430F11A784620AC52CB584 /* ContenuTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContenuTests.swift; sourceTree = "<group>"; };
+		75C2BE3BA7612D658A4B0E4A /* DepotProf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepotProf.swift; sourceTree = "<group>"; };
 		7781600744BC6B49611EE660 /* SerieDeJours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SerieDeJours.swift; sourceTree = "<group>"; };
 		7B48284BBFE42A9C40C7A671 /* VueSafari.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VueSafari.swift; sourceTree = "<group>"; };
 		7F293DCE7657F06F912F9C0A /* BilanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BilanView.swift; sourceTree = "<group>"; };
@@ -159,6 +171,7 @@
 		872D75031E0EB144E39488FD /* donnees.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = donnees.json; sourceTree = "<group>"; };
 		880942EDAA045700B046F8DF /* Routeur.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routeur.swift; sourceTree = "<group>"; };
 		8AD5DF2D90A2C2961C1B1311 /* Maitrise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Maitrise.swift; sourceTree = "<group>"; };
+		8CEFF2D7D671FE997B49AEF8 /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
 		91E5B55962ACCCE8BFA473EE /* RacineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RacineView.swift; sourceTree = "<group>"; };
 		941EA59AA28AEBE16899314E /* FormatReponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatReponse.swift; sourceTree = "<group>"; };
 		94754CAB266C837095D8CA5C /* TailleTexte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TailleTexte.swift; sourceTree = "<group>"; };
@@ -169,6 +182,7 @@
 		9E68AFAA413F67C218E8FFA7 /* DetailSeanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailSeanceView.swift; sourceTree = "<group>"; };
 		9F5766A5548E03F27A543057 /* PDFStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFStore.swift; sourceTree = "<group>"; };
 		A0B76000839D3CA61893210A /* CompteARebours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompteARebours.swift; sourceTree = "<group>"; };
+		A0EABE61E357B4D6938DD9E8 /* Coffre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coffre.swift; sourceTree = "<group>"; };
 		A245D4A6BDB5848BB126CC4E /* Doubles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Doubles.swift; sourceTree = "<group>"; };
 		A3918372C65EA8EA49CD96EB /* NormaliseurTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormaliseurTests.swift; sourceTree = "<group>"; };
 		A4C21ED35183CEF537B1D1BD /* DelegueNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelegueNotifications.swift; sourceTree = "<group>"; };
@@ -184,12 +198,14 @@
 		B8968A865596AD6EFD3733F7 /* AujourdhuiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AujourdhuiView.swift; sourceTree = "<group>"; };
 		BE2598EF78010E25EC495AFD /* CoursDeMathsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoursDeMathsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C54112A86C6DBE6DB83CE915 /* SuiviTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiviTests.swift; sourceTree = "<group>"; };
+		C642FC71C6D1F5EDAF9737D5 /* EspaceProfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EspaceProfView.swift; sourceTree = "<group>"; };
 		C7FFFE796A763B109416538A /* Dependances.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dependances.swift; sourceTree = "<group>"; };
 		C9139255C2F7D94413C95D3D /* ContentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStore.swift; sourceTree = "<group>"; };
 		C95804034D3C95840917B472 /* Contenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Contenu.swift; sourceTree = "<group>"; };
 		CE357316A4E63B0A2D724D91 /* ContentStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStoreTests.swift; sourceTree = "<group>"; };
 		CEFD8E6DC1BE5D5EEE7C0D78 /* CoursDeMathsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoursDeMathsApp.swift; sourceTree = "<group>"; };
 		CFD302AD4FC986F41F017B76 /* ActualisationFond.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActualisationFond.swift; sourceTree = "<group>"; };
+		D0BE3DB4BEEA209A7D360214 /* CopiePDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopiePDF.swift; sourceTree = "<group>"; };
 		D0C9FC6504D812F7DCBF8809 /* LignePDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LignePDF.swift; sourceTree = "<group>"; };
 		D207CEFD8DECF5E7F63268C9 /* ChargeurDistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargeurDistant.swift; sourceTree = "<group>"; };
 		D2323760E92D3EC52E870965 /* LigneSemaine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LigneSemaine.swift; sourceTree = "<group>"; };
@@ -243,6 +259,15 @@
 			path = CoursDeMathsUITests;
 			sourceTree = "<group>";
 		};
+		5D9DEA04A04D869A2778C7F3 /* Prof */ = {
+			isa = PBXGroup;
+			children = (
+				C642FC71C6D1F5EDAF9737D5 /* EspaceProfView.swift */,
+				8CEFF2D7D671FE997B49AEF8 /* ScannerView.swift */,
+			);
+			path = Prof;
+			sourceTree = "<group>";
+		};
 		646DE71AA7D111AF8587142D /* CoursDeMathsTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -250,6 +275,7 @@
 				CE357316A4E63B0A2D724D91 /* ContentStoreTests.swift */,
 				75430F11A784620AC52CB584 /* ContenuTests.swift */,
 				4D76FD13A623F8A814007603 /* DatesTests.swift */,
+				2F3B01A945C7A34692D098AB /* EspaceProfTests.swift */,
 				3BDB3A2B8D024DA887E4ABC6 /* LeitnerTests.swift */,
 				A3918372C65EA8EA49CD96EB /* NormaliseurTests.swift */,
 				5285C498E5AD9ECA91662B80 /* SaisieEtAffichageTests.swift */,
@@ -278,6 +304,7 @@
 				A380EED20B1FBFD366610302 /* Automatismes */,
 				B21F6D22F5A5EB89B30E9DD2 /* Calendrier */,
 				218CE50EAC434C247D741F5F /* Composants */,
+				5D9DEA04A04D869A2778C7F3 /* Prof */,
 				EA37B130F66A36B4CF8C42A3 /* Reglages */,
 				82D47A160DA58EAAB4C06302 /* Seances */,
 			);
@@ -356,7 +383,9 @@
 				83BFAEAA389E30AE8BD7FC13 /* CalendrierParcours.swift */,
 				6B604AA648D50768562819EA /* ComposeurSerie.swift */,
 				A0B76000839D3CA61893210A /* CompteARebours.swift */,
+				D0BE3DB4BEEA209A7D360214 /* CopiePDF.swift */,
 				5A10F22D27AEF75A5E93EFDB /* Deblocage.swift */,
+				75C2BE3BA7612D658A4B0E4A /* DepotProf.swift */,
 				65DC039CCEF58BA1990A5256 /* DiffContenu.swift */,
 				8382F9C1ECDE073D8D71A9D6 /* Encouragements.swift */,
 				2EFB560663D872A884300C8F /* FormatDate.swift */,
@@ -409,9 +438,11 @@
 			isa = PBXGroup;
 			children = (
 				D207CEFD8DECF5E7F63268C9 /* ChargeurDistant.swift */,
+				A0EABE61E357B4D6938DD9E8 /* Coffre.swift */,
 				200AA34E29E1E98D96AE4951 /* Connectivite.swift */,
 				C9139255C2F7D94413C95D3D /* ContentStore.swift */,
 				20E37918134CB0612DC745F4 /* Dossiers.swift */,
+				6EFB6B95F899DE1B5383AB85 /* EspaceProf.swift */,
 				E0BB13FDCC073FCF9F0FCDA9 /* Horloge.swift */,
 				9F5766A5548E03F27A543057 /* PDFStore.swift */,
 				D4A5695073E9A88D6EF9B790 /* ProgressStore.swift */,
@@ -439,6 +470,7 @@
 				A4C21ED35183CEF537B1D1BD /* DelegueNotifications.swift */,
 				C7FFFE796A763B109416538A /* Dependances.swift */,
 				D36F47ACE0FFA5FAAD5C0EE9 /* ModeleApp.swift */,
+				51146399DC99EBB522B7E455 /* ProfDemo.swift */,
 				91E5B55962ACCCE8BFA473EE /* RacineView.swift */,
 				880942EDAA045700B046F8DF /* Routeur.swift */,
 				4E3FF627FF443EFC08C8C21D /* SerieEnCours.swift */,
@@ -592,6 +624,7 @@
 				7B34355D6CC32F6435E895A1 /* ContratJSON.swift in Sources */,
 				0941643651948B25A368C8C9 /* DatesTests.swift in Sources */,
 				82B40EEA6B45F444015BBCBB /* Doubles.swift in Sources */,
+				1BAE195296974A5A53300E6E /* EspaceProfTests.swift in Sources */,
 				3C7D51CC9B65FA45DAC26D17 /* FabriqueContenu.swift in Sources */,
 				3B212C7272B02C21EAE6E7B8 /* LeitnerTests.swift in Sources */,
 				A76DDC9E407B3DBA9DF959B3 /* NormaliseurTests.swift in Sources */,
@@ -624,21 +657,26 @@
 				08FEE14B95ACE46C5027111B /* CartesSuivi.swift in Sources */,
 				1505B58E79822A9BAE61221A /* ChargeurDistant.swift in Sources */,
 				DE96DE7731734A4C944F27EB /* ChoixQCM.swift in Sources */,
+				900A07935766C083439BCA25 /* Coffre.swift in Sources */,
 				8E091AC0D6C2FFA35F9D967F /* ComposeurSerie.swift in Sources */,
 				7F4CE3032E273022F6ED2BD9 /* CompteARebours.swift in Sources */,
 				6EA4C08CE936F727683703E6 /* ConfigurationLancement.swift in Sources */,
 				9B6C79151F1566EADAE0AF12 /* Connectivite.swift in Sources */,
 				0C5E8B03BEA82EF4C949241B /* ContentStore.swift in Sources */,
 				3AD5B5DCB055A1FAE05936F5 /* Contenu.swift in Sources */,
+				FC743204CAE6A69A9A3DF5DF /* CopiePDF.swift in Sources */,
 				72C92FFAABD2C39DA6A47AEC /* CoursDeMathsApp.swift in Sources */,
 				C2F412F8BD5C68139B096A72 /* Deblocage.swift in Sources */,
 				8C2BBB4FB43743352905DD20 /* DelegueNotifications.swift in Sources */,
 				1F143A9208A5FD8F5ADDE868 /* Dependances.swift in Sources */,
+				EB0AA8A5161A2388867F4BB3 /* DepotProf.swift in Sources */,
 				0EF925896704418A6EF3CF89 /* DetailNotionView.swift in Sources */,
 				918E0CD02B8505C2CB30C0BF /* DetailSeanceView.swift in Sources */,
 				72599C366D073B83C7954EB8 /* DiffContenu.swift in Sources */,
 				E70D6184FBAC23A9302A8B5B /* Dossiers.swift in Sources */,
 				7183784517A49355CB23E08B /* Encouragements.swift in Sources */,
+				F3047E956200495546A66C9A /* EspaceProf.swift in Sources */,
+				37278B0336CEA67809072C7F /* EspaceProfView.swift in Sources */,
 				426F17101ABF0D552D59D07D /* FormatDate.swift in Sources */,
 				7D9D7BB33CBA01284EE23FD8 /* FormatReponse.swift in Sources */,
 				A2E08D5177AA30E8580B918E /* GenerateurAleatoire.swift in Sources */,
@@ -659,6 +697,7 @@
 				6BD01E165E7DDECA5997B440 /* Palette.swift in Sources */,
 				784D25B8C1991FDC0F9DF7ED /* PanneauRetour.swift in Sources */,
 				B6FA32613262C73C3A71F0A5 /* PaveNumerique.swift in Sources */,
+				313B5E597BA2EDD60952A4C0 /* ProfDemo.swift in Sources */,
 				0C4568ABCB0331450D66178D /* ProgressStore.swift in Sources */,
 				05856D5BA5AAD588B285475D /* Progression.swift in Sources */,
 				86C48CE1A59ACE738EFBC042 /* RacineView.swift in Sources */,
@@ -668,6 +707,7 @@
 				1FCA57EC3566A3D1E3FA0E43 /* ReglagesView.swift in Sources */,
 				524425979256B6C2FC23BBC5 /* Routeur.swift in Sources */,
 				601B35E20E8546D7DF147E82 /* SaisiePave.swift in Sources */,
+				29F0BA866905CFE89F023E66 /* ScannerView.swift in Sources */,
 				D7A16EC4D1E1EBC2537AB866 /* SerieDeJours.swift in Sources */,
 				76ED1C5ED7016DEE308B0B92 /* SerieEnCours.swift in Sources */,
 				912C004D2CA95716E085BC74 /* SerieView.swift in Sources */,

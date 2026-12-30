@@ -4,12 +4,14 @@ L'app **Maths STMG** met le cours dans ta poche : les automatismes à faire chaq
 
 ## Ce que fait l'app
 
-- **Aujourd'hui** : le compte à rebours, ta séance de la semaine et le bouton des automatismes du jour.
+- **À faire** : en haut de l'onglet Aujourd'hui, ce que tu as à faire avant la prochaine séance, avec un lien vers chaque page. Coche ce qui est fait. Le nombre rouge sur l'onglet te dit combien il en reste. **Le dire à mon prof** prépare un message que tu m'envoies comme tu veux.
+- **Une notification quand j'ajoute une consigne**, si tu touches **Me prévenir des nouvelles consignes**. Elle peut arriver quelques heures après : c'est l'iPhone qui choisit quand vérifier.
+- **Aujourd'hui** : le bouton des automatismes du jour, ta prochaine séance, le compte à rebours et nos notes : les points à retravailler et tes demandes.
 - **Automatismes** : 10 questions flash sans calculatrice, environ 5 minutes, comme la partie 1 de l'épreuve. Une question ratée revient le lendemain, une question réussie revient de plus en plus tard. Le pourcentage acquis avance dès ta première bonne réponse.
 - **Brouillon** : pendant une question, touche **Brouillon** pour poser ton calcul au doigt. Tu peux gommer, annuler et agrandir la feuille. Elle se vide à la question suivante.
-- **Séances** : les fiches et leurs corrigés. Les PDF se gardent sur ton iPhone et s'ouvrent même sans connexion.
-- **Calendrier** : le parcours semaine par semaine, jusqu'aux deux épreuves.
-- **Un rappel par jour**, à l'heure que tu choisis, seulement si tu n'as pas encore fait tes automatismes.
+- **Séances** : les fiches et leurs corrigés, avec les séances faites, celle à terminer et celles à venir. Les PDF se gardent sur ton iPhone et s'ouvrent même sans connexion.
+- **Calendrier** : ton avancement réel, puis le parcours semaine par semaine, jusqu'aux deux épreuves.
+- **Un rappel par jour**, à l'heure que tu choisis, seulement si tu n'as pas encore fait tes automatismes. Il te dit aussi s'il te reste des consignes.
 
 ## L'installer, en 3 étapes
 
@@ -31,7 +33,7 @@ Il te faut un iPhone avec iOS 17 ou plus récent (Réglages → Général → In
 
 ## Les mises à jour
 
-Quand je publie une nouvelle version, TestFlight t'envoie une notification. Ouvre TestFlight et touche **Mettre à jour**. Les nouvelles questions et les nouvelles séances, elles, arrivent toutes seules, sans mise à jour.
+Quand je publie une nouvelle version, TestFlight t'envoie une notification. Ouvre TestFlight et touche **Mettre à jour**. Les nouvelles questions, les nouvelles séances et les consignes, elles, arrivent toutes seules, sans mise à jour.
 
 **Attention.** Une version de test ne marche que 90 jours. Je t'en enverrai une nouvelle avant la fin. Si un jour l'app ne s'ouvre plus, ouvre TestFlight : la version la plus récente t'y attend.
 
@@ -47,8 +49,9 @@ Et si l'app te pose souci, tout ce qu'elle contient est aussi sur ce site, sur t
 
 L'app Maths STMG ne collecte elle-même aucune donnée personnelle : pas de compte, pas de publicité, pas de mesure d'audience, aucun traceur.
 
-- Ta progression (réponses, séries de jours, réglages) est enregistrée seulement sur ton iPhone, et sauvegardée avec lui si tu utilises la sauvegarde iCloud.
+- Ta progression (réponses, séries de jours, consignes cochées, réglages) est enregistrée seulement sur ton iPhone, et sauvegardée avec lui si tu utilises la sauvegarde iCloud.
 - L'app télécharge le contenu du cours (séances, questions, PDF) depuis ce site, hébergé par GitHub Pages, et n'envoie rien en retour. Comme pour toute page web, l'hébergeur voit passer l'adresse IP de la connexion.
+- « Espace prof », dans les réglages, est réservé à ton prof et fermé par une clé : il y scanne ta copie de séance pour préparer la suivante. Elle va dans son dossier privé, jamais sur ce site. L'appareil photo ne sert qu'à ça.
 - Les rappels sont des notifications programmées sur le téléphone lui-même, sans serveur.
 - Comme tu l'installes avec TestFlight, Apple me montre quelques chiffres : la date d'installation, la version installée, le nombre d'ouvertures et les éventuels plantages. Avec le lien public, je ne vois ni ton nom ni ton e-mail.
 - Si tu m'envoies un retour par TestFlight, il passe par Apple, avec les informations qu'Apple y ajoute (modèle d'iPhone, version d'iOS).

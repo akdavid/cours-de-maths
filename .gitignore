@@ -1,5 +1,7 @@
 # Dossier du prof : corrigés, grilles, suivi. Ne jamais le publier.
 prof/
+# Le code de l'espace prof de l'app est public (macOS confond « prof » et « Prof »)
+!ios/CoursDeMaths/Vues/Prof/
 
 # Consignes privées pour les assistants de code.
 CLAUDE.md

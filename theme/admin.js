@@ -108,7 +108,7 @@
       faire.forEach(function (x) { l.push("• " + x.texte); });
     }
     if (quand) l.push("Prochaine séance : " + quand + ".");
-    l.push("Tout est sur le site : " + new URL("./", location.href).href.replace(/[?#].*$/, ""));
+    l.push("Tout est dans l'app, en haut de l'accueil, et sur le site : " + new URL("./", location.href).href.replace(/[?#].*$/, ""));
     var texte = l.join("\n");
     q("[data-apercu]").textContent = texte;
     q("[data-whatsapp]").href = "https://wa.me/?text=" + encodeURIComponent(texte);

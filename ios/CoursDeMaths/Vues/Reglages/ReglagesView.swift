@@ -28,6 +28,7 @@ struct ReglagesView: View {
                 sectionAutomatismes
                 sectionHorsConnexion
                 sectionAPropos
+                sectionProf
             }
             .navigationTitle("Réglages")
             .navigationBarTitleDisplayMode(.inline)
@@ -249,6 +250,19 @@ struct ReglagesView: View {
             .accessibilityElement(children: .combine)
         } header: {
             EnTeteSection(texte: "À propos")
+        }
+    }
+
+    // MARK: Espace prof
+
+    private var sectionProf: some View {
+        Section {
+            NavigationLink {
+                EspaceProfView()
+            } label: {
+                Label("Espace prof", systemImage: "graduationcap")
+            }
+            .accessibilityIdentifier("reglages.prof")
         }
     }
 

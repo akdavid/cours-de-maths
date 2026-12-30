@@ -57,6 +57,8 @@ targets:
           - fetch
         BGTaskSchedulerPermittedIdentifiers:
           - io.github.akdavid.coursdemaths.consignes
+        # Espace prof : le scanner de copies.
+        NSCameraUsageDescription: Pour scanner une copie, dans l'espace réservé au prof.
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:
           UIColorName: FondLancement

@@ -575,6 +575,39 @@ final class CoursDeMathsUITests: XCTestCase {
         capture(app, "56-calendrier-suivi")
     }
 
+    /// L'espace prof, avec un faux GitHub (--prof-demo) : connexion, scan, envoi, déconnexion.
+    func testEspaceProf() {
+        let app = lancer(["--suivi-demo", "--prof-demo"], date: "2026-12-30")
+        toucher(element(app, "aujourdhui.reglages"), puisAttendre: app.switches["reglages.rappel"])
+        let entree = defilerJusqua(element(app, "reglages.prof"), dans: app)
+        let cle = element(app, "prof.cle"), scanner = element(app, "prof.scanner")
+        toucher(entree, puisAttendre: cle)
+        capture(app, "60-prof-connexion")
+
+        cle.tap()
+        cle.typeText("mauvaise\n")
+        attendre(element(app, "prof.erreur"))
+        XCTAssertFalse(scanner.exists, "Une mauvaise clé ne doit rien ouvrir")
+        cle.tap()
+        cle.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 10) + "cle-d-essai\n")
+        attendre(scanner)
+        XCTAssertTrue(scanner.label.contains("séance\u{00A0}4"), scanner.label)
+        attendre(element(app, "prof.copie.3"))
+        XCTAssertFalse(element(app, "prof.copie.4").exists)
+        capture(app, "61-prof-connecte")
+
+        toucher(scanner, puisAttendre: element(app, "prof.copie.4"))
+        XCTAssertTrue(element(app, "prof.copie.4").label.contains("Mercredi 30 décembre"), element(app, "prof.copie.4").label)
+        XCTAssertFalse(element(app, "prof.renvoyer").exists, "Rien ne doit rester en attente")
+        capture(app, "62-prof-copie-envoyee")
+
+        let sortir = defilerJusqua(element(app, "prof.deconnecter"), dans: app)
+        toucher(sortir, puisAttendre: app.alerts.buttons["Se déconnecter"])
+        app.alerts.buttons["Se déconnecter"].tap()
+        attendre(cle)
+        XCTAssertFalse(scanner.exists)
+    }
+
     func testHorsConnexion() {
         let app = lancer(["--hors-connexion"])
         onglet(app, "Séances")

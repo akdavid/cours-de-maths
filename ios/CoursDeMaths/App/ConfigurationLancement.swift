@@ -12,6 +12,8 @@ struct ConfigurationLancement: Sendable, Hashable {
     var serieDemo = false
     /// --suivi-demo : ajoute à l'instantané un avancement, des consignes et des notes (Debug seulement).
     var suiviDemo = false
+    /// --prof-demo : l'espace prof avec un faux GitHub et des pages dessinées (Debug seulement).
+    var profDemo = false
     /// --hors-connexion
     var horsConnexion = false
     /// --sombre
@@ -33,6 +35,9 @@ struct ConfigurationLancement: Sendable, Hashable {
         c.uiTests = arguments.contains("--ui-tests")
         c.serieDemo = c.uiTests && arguments.contains("--serie-demo")
         c.suiviDemo = c.uiTests && arguments.contains("--suivi-demo")
+        #if DEBUG
+        c.profDemo = c.uiTests && arguments.contains("--prof-demo")
+        #endif
         c.horsConnexion = arguments.contains("--hors-connexion")
         c.sombre = arguments.contains("--sombre")
         if let i = arguments.firstIndex(of: "--date-simulee"), i + 1 < arguments.count {
