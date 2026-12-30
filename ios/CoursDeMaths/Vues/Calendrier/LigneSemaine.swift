@@ -6,6 +6,8 @@ struct LigneSemaine: View {
     @Environment(\.dynamicTypeSize) private var tailleTexte
     let element: ElementCalendrier
     let statut: StatutElement
+    /// L'avancement noté par le prof ; nil pour une marge, une épreuve, ou s'il n'est pas noté.
+    var situation: SituationSeance?
 
     /// En très grande taille de texte, la date passe au-dessus du titre au lieu de le comprimer.
     private var empile: Bool { tailleTexte.isAccessibilitySize }
@@ -46,7 +48,22 @@ struct LigneSemaine: View {
         }
     }
 
-    private var couleurPrincipale: HierarchicalShapeStyle { statut == .passee ? .secondary : .primary }
+    /// Une séance reportée reste à faire : elle n'est pas grisée.
+    private var couleurPrincipale: HierarchicalShapeStyle {
+        statut == .passee && !(situation.map { !$0.estDerriere } ?? false) ? .secondary : .primary
+    }
+
+    /// Ce que la ligne d'une séance affiche en plus de sa date. La prochaine séance, prévue une semaine
+    /// passée, est dite « Reportée » ; une séance à venir n'a besoin de rien.
+    private var etiquettes: [SituationSeance] {
+        guard let situation else { return statut == .cetteSemaine ? [.cetteSemaine] : [] }
+        switch situation {
+        case .faite, .moitie: return [situation]
+        case .reportee: return [.reportee]
+        case .prochaine: return statut == .passee ? [.prochaine, .reportee] : [.prochaine]
+        case .aVenir, .cetteSemaine, .passee: return statut == .cetteSemaine ? [.cetteSemaine] : []
+        }
+    }
 
     private func colonneDate(_ jour: JourCalendaire) -> some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -123,8 +140,12 @@ struct LigneSemaine: View {
                     .font(.body)
                     .foregroundStyle(couleurPrincipale)
                     .fixedSize(horizontal: false, vertical: true)
-                if statut == .cetteSemaine {
-                    CapsuleStatut(statut: .cetteSemaine).padding(.top, 2)
+                if !etiquettes.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) { capsules }
+                        VStack(alignment: .leading, spacing: 4) { capsules }
+                    }
+                    .padding(.top, 2)
                 }
             }
         } fin: {
@@ -132,6 +153,10 @@ struct LigneSemaine: View {
                 BadgeBloc(bloc: bloc, compact: true)
             }
         }
+    }
+
+    private var capsules: some View {
+        ForEach(etiquettes, id: \.self) { CapsuleStatut(situation: $0) }
     }
 
     private func contenuMarge(_ m: Marge) -> some View {
@@ -221,6 +246,11 @@ struct LigneSemaine: View {
         case .epreuve(let e):
             let precision = LigneSemaine.precision(e)
             t = "\(e.titre). \(precision)" + (precision.hasSuffix(".") ? "" : ".")
+        }
+        if situation != nil {
+            for e in etiquettes { t += " \(e.libelle)." }
+            if statut == .cetteSemaine && !etiquettes.contains(.cetteSemaine) { t += " Cette semaine." }
+            return t
         }
         switch statut {
         case .cetteSemaine: t += " Cette semaine."

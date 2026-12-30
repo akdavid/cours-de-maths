@@ -15,7 +15,7 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     TARGETED_DEVICE_FAMILY: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
@@ -52,6 +52,11 @@ targets:
         CFBundleLocalizations:
           - fr
         LSRequiresIPhoneOS: true
+        # Chercher de nouvelles consignes, app fermée (App/ActualisationFond.swift).
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - io.github.akdavid.coursdemaths.consignes
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:
           UIColorName: FondLancement

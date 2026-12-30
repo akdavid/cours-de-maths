@@ -23,11 +23,75 @@ struct DocumentLie: Codable, Sendable, Hashable {
     var pdf: String?
 }
 
+/// Avancement réel d'une séance, noté par le prof sur la page admin du site.
+enum EtatSeance: String, Codable, Sendable, Hashable {
+    case faite
+    case moitie
+
+    /// Ce que la séance compte dans le parcours, comme sur le site.
+    var valeur: Double { self == .faite ? 1 : 0.5 }
+}
+
+/// Une consigne à faire avant la prochaine séance, avec la page du site à ouvrir s'il y en a une.
+struct Consigne: Codable, Sendable, Hashable {
+    var texte: String
+    var page: String?
+}
+
+/// Un point à retravailler, noté pendant une séance.
+struct NoteCours: Codable, Sendable, Hashable {
+    var texte: String
+}
+
+/// Une demande de l'élève.
+struct Demande: Codable, Sendable, Hashable {
+    var texte: String
+    var fait: Bool
+}
+
+/// Ce que le prof note entre deux séances (suivi.json du site). Absent d'un ancien contenu :
+/// l'app se repère alors seulement aux dates du calendrier.
+struct SuiviCours: Codable, Sendable, Hashable {
+    /// Le rendez-vous de la prochaine séance, en toutes lettres (« samedi à 10 h »).
+    var prochaine: String?
+    var aFaire: [Consigne]
+    var notes: [NoteCours]
+    var demandes: [Demande]
+
+    init(prochaine: String? = nil, aFaire: [Consigne] = [], notes: [NoteCours] = [], demandes: [Demande] = []) {
+        self.prochaine = prochaine
+        self.aFaire = aFaire
+        self.notes = notes
+        self.demandes = demandes
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case prochaine, aFaire, notes, demandes
+    }
+
+    /// Une ligne illisible est écartée seule.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        prochaine = try? c.decodeIfPresent(String.self, forKey: .prochaine)
+        aFaire = SuiviCours.lignes(c, .aFaire)
+        notes = SuiviCours.lignes(c, .notes)
+        demandes = SuiviCours.lignes(c, .demandes)
+    }
+
+    private static func lignes<T: Decodable>(_ c: KeyedDecodingContainer<CodingKeys>, _ cle: CodingKeys) -> [T] {
+        ((try? c.decodeIfPresent([Tolerant<T>].self, forKey: cle)) ?? []).compactMap(\.valeur)
+    }
+}
+
 struct Seance: Codable, Sendable, Hashable, Identifiable {
     let numero: Int
     let titre: String
     var bloc: String?
     let semaine: JourCalendaire
+    /// nil : pas encore faite (ou contenu trop ancien pour le dire).
+    var etat: EtatSeance?
+    /// Ce qu'il reste à voir d'une séance faite à moitié.
+    var reste: String?
     var page: String?
     var pdf: String?
     var documents: [DocumentLie]
@@ -37,19 +101,21 @@ struct Seance: Codable, Sendable, Hashable, Identifiable {
     /// Vrai si la séance a une page ou un PDF publiés.
     var aUneFiche: Bool { page != nil || pdf != nil }
 
-    init(numero: Int, titre: String, bloc: String?, semaine: JourCalendaire,
+    init(numero: Int, titre: String, bloc: String?, semaine: JourCalendaire, etat: EtatSeance? = nil, reste: String? = nil,
          page: String? = nil, pdf: String? = nil, documents: [DocumentLie] = []) {
         self.numero = numero
         self.titre = titre
         self.bloc = bloc
         self.semaine = semaine
+        self.etat = etat
+        self.reste = reste
         self.page = page
         self.pdf = pdf
         self.documents = documents
     }
 
     enum CodingKeys: String, CodingKey {
-        case numero, titre, bloc, semaine, page, pdf, documents
+        case numero, titre, bloc, semaine, etat, reste, page, pdf, documents
     }
 
     init(from decoder: Decoder) throws {
@@ -58,6 +124,9 @@ struct Seance: Codable, Sendable, Hashable, Identifiable {
         titre = try c.decode(String.self, forKey: .titre)
         bloc = try c.decodeIfPresent(String.self, forKey: .bloc)
         semaine = try c.decode(JourCalendaire.self, forKey: .semaine)
+        // Un état inconnu (version future du site) vaut « pas encore faite ».
+        etat = try? c.decodeIfPresent(EtatSeance.self, forKey: .etat)
+        reste = try? c.decodeIfPresent(String.self, forKey: .reste)
         page = try c.decodeIfPresent(String.self, forKey: .page)
         pdf = try c.decodeIfPresent(String.self, forKey: .pdf)
         documents = try c.decodeIfPresent([DocumentLie].self, forKey: .documents) ?? []
@@ -147,6 +216,8 @@ struct Contenu: Codable, Sendable, Hashable {
     var epreuves: [Epreuve]
     var blocs: [Bloc]
     var seances: [Seance]
+    /// Avancement réel, consignes et notes ; nil si le contenu ne les donne pas.
+    var suivi: SuiviCours?
     var marges: [Marge]
     var notions: [Notion]
     var automatismes: [Question]
@@ -156,19 +227,20 @@ struct Contenu: Codable, Sendable, Hashable {
     var epreuvesIgnorees: Int = 0
 
     init(version: Int, misAJour: JourCalendaire, epreuves: [Epreuve], blocs: [Bloc], seances: [Seance],
-         marges: [Marge], notions: [Notion], automatismes: [Question]) {
+         suivi: SuiviCours? = nil, marges: [Marge], notions: [Notion], automatismes: [Question]) {
         self.version = version
         self.misAJour = misAJour
         self.epreuves = epreuves
         self.blocs = blocs
         self.seances = seances
+        self.suivi = suivi
         self.marges = marges
         self.notions = notions
         self.automatismes = automatismes
     }
 
     enum CodingKeys: String, CodingKey {
-        case version, misAJour, epreuves, blocs, seances, marges, notions, automatismes
+        case version, misAJour, epreuves, blocs, seances, suivi, marges, notions, automatismes
     }
 
     init(from decoder: Decoder) throws {
@@ -181,6 +253,7 @@ struct Contenu: Codable, Sendable, Hashable {
         epreuvesIgnorees = epreuvesBrutes.count - epreuves.count
         blocs = try c.decode([Bloc].self, forKey: .blocs)
         seances = try c.decode([Seance].self, forKey: .seances)
+        suivi = try? c.decodeIfPresent(SuiviCours.self, forKey: .suivi)
         marges = try c.decodeIfPresent([Marge].self, forKey: .marges) ?? []
         notions = try c.decodeIfPresent([Notion].self, forKey: .notions) ?? []
         let brutes = try c.decodeIfPresent([Tolerant<Question>].self, forKey: .automatismes) ?? []
@@ -203,6 +276,24 @@ struct Contenu: Codable, Sendable, Hashable {
         e.keyEncodingStrategy = .convertToSnakeCase
         e.outputFormatting = [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes]
         return e
+    }
+}
+
+extension Contenu {
+    /// Le nom d'une page du site citée par une consigne : « Séance 3 · Exercice en plus ».
+    func nomPage(_ page: String) -> String {
+        switch page {
+        case "autres-matieres.html": return "Autres matières"
+        case "rediger.html": return "Rédiger comme au bac"
+        case "application.html": return "Application iPhone"
+        case "ressources.html": return "Ressources"
+        default: break
+        }
+        for s in seances {
+            if s.page == page { return "Séance \(s.numero) · La fiche" }
+            if let d = s.documents.first(where: { $0.page == page }) { return "Séance \(s.numero) · \(d.titre)" }
+        }
+        return "Ouvrir la page"
     }
 }
 

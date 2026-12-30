@@ -30,7 +30,8 @@ struct DetailSeanceView: View {
     }
 
     private func contenu(_ seance: Seance) -> some View {
-        let statut = modele.calendrier.statut(seance: seance, aujourdhui: modele.aujourdhui)
+        let calendrier = modele.calendrier
+        let situation = calendrier.situation(seance, aujourdhui: modele.aujourdhui)
         let notions = modele.index.notionsParSeance[seance.numero] ?? []
         return List {
             Section {
@@ -43,14 +44,22 @@ struct DetailSeanceView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("detail.titre")
-                    Text(FormatDate.semaineDetaillee(seance.semaine))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    if !calendrier.semainePerimee(seance, aujourdhui: modele.aujourdhui) {
+                        Text(FormatDate.semaineDetaillee(seance.semaine))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                     HStack(spacing: 8) {
                         if let bloc = modele.bloc(seance.bloc) {
                             BadgeBloc(bloc: bloc)
                         }
-                        CapsuleStatut(statut: statut)
+                        CapsuleStatut(situation: situation)
+                            .accessibilityIdentifier("detail.situation")
+                    }
+                    if seance.etat == .moitie, let reste = seance.reste, !Normaliseur.rogner(reste).isEmpty {
+                        Text("Il reste à voir\u{00A0}: \(Normaliseur.rogner(reste)).")
+                            .font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.vertical, 4)
@@ -66,7 +75,7 @@ struct DetailSeanceView: View {
                                  nomFichier: PDFPartage.nom(seance: seance.numero, titre: seance.titre))
                     }
                 } else {
-                    let passee = statut == .passee
+                    let passee = situation.estDerriere
                     VStack(spacing: 8) {
                         Image(systemName: passee ? "doc" : "doc.badge.clock")
                             .font(.largeTitle)

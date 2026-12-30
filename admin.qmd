@@ -9,23 +9,48 @@ include-in-header:
 
 <!--
   Page du prof : séances faites, consignes, notes. Elle écrit suivi.json dans le dépôt par l'API de
-  GitHub, avec une clé que le prof crée et colle lui-même (voir theme/admin.js). Tout le monde peut
-  ouvrir cette page ; sans la clé, elle ne peut rien enregistrer. Rien de privé ici : le site est public.
+  GitHub, avec une clé que le prof crée et colle lui-même (voir theme/admin.js). La clé sert de
+  mot de passe : GitHub la vérifie, puis le navigateur la garde jusqu'à la déconnexion.
+  Cette page et suivi.json sont publics : rien de privé ici. Les guides et corrigés du prof sont dans un
+  second dépôt, privé (data-depot-prof) : GitHub ne les donne qu'avec la clé. Voir outils/publier-prof.sh.
 -->
 
 ```{=html}
-<div class="admin" data-depot="akdavid/cours-de-maths" data-branche="main">
+<div class="admin" data-depot="akdavid/cours-de-maths" data-branche="main" data-depot-prof="akdavid/cours-de-maths-prof">
   <header class="accueil-hero accueil-hero-court">
     <p class="surtitre">Espace prof</p>
     <h1 class="accueil-titre">Suivi des séances</h1>
-    <p class="accueil-intro">Valide les séances, note ce qu’il doit faire. Rien n’est en ligne tant que tu n’as pas appuyé sur Publier.</p>
+    <p class="accueil-intro">Réservé au prof : valider les séances et noter ce qu’il y a à faire.</p>
   </header>
   <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
-  <p class="admin-etat" data-etat-page role="status">Chargement…</p>
+  <form class="carte" data-verrou hidden autocomplete="on" aria-labelledby="a-verrou">
+      <h2 id="a-verrou">Se connecter</h2>
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="cours-de-maths" tabindex="-1" aria-hidden="true" readonly>
+      <label for="a-cle">Ta clé GitHub</label>
+      <input id="a-cle" type="password" name="password" data-cle autocomplete="current-password">
+      <p class="admin-aide">C’est ton mot de passe. Garde-la dans tes mots de passe : GitHub ne l’affiche qu’une fois.</p>
+      <details class="admin-details">
+        <summary>Créer la clé, une seule fois</summary>
+        <ol>
+          <li>Ouvre <a data-lien-cle href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création sur GitHub</a>. Le nom, la durée et le droit d’écriture sont déjà remplis.</li>
+          <li>Dans «&nbsp;Repository access&nbsp;», choisis «&nbsp;Only select repositories&nbsp;», puis coche <strong>cours-de-maths</strong> et <strong>cours-de-maths-prof</strong>.</li>
+          <li>Appuie sur «&nbsp;Generate token&nbsp;», copie la clé et colle-la ici.</li>
+        </ol>
+        <p>Cette clé n’ouvre que ces deux dépôts. Ne la donne à personne : elle donne accès à tes corrigés.</p>
+      </details>
+      <button type="submit" class="bouton" data-ouvrir>Se connecter</button>
+      <p class="admin-message" data-message-verrou role="alert" hidden></p>
+  </form>
+
+  <div class="admin-session" data-session hidden>
+    <p class="admin-etat" data-etat-page role="status">Chargement…</p>
+    <button type="button" class="admin-retirer" data-deconnexion>Se déconnecter</button>
+  </div>
 
   <form data-formulaire hidden autocomplete="on">
     <section class="carte" aria-labelledby="a-seances">
       <h2 id="a-seances">Les séances</h2>
+      <p class="admin-aide" data-etat-documents role="status" hidden></p>
       <ol class="admin-seances" data-liste-seances></ol>
       <button type="button" class="bouton bouton-discret" data-toutes>Voir toutes les séances</button>
     </section>
@@ -61,24 +86,21 @@ include-in-header:
       <label for="a-interdits">Mots à ne jamais publier</label>
       <input id="a-interdits" type="text" data-interdits autocomplete="off" placeholder="son prénom, son nom">
       <p class="admin-aide">Sépare-les par des virgules. Ils restent sur cet appareil : la page refuse de publier un texte qui les contient.</p>
-      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="cours-de-maths" tabindex="-1" aria-hidden="true" readonly>
-      <label for="a-cle">Ta clé GitHub</label>
-      <input id="a-cle" type="password" name="password" data-cle autocomplete="current-password">
-      <p class="admin-aide">Ton navigateur peut la retenir comme un mot de passe. La page ne l’enregistre pas.</p>
-      <details class="admin-details">
-        <summary>Créer la clé, une seule fois</summary>
-        <ol>
-          <li>Ouvre <a data-lien-cle href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création sur GitHub</a>. Le nom, la durée et le droit d’écriture sont déjà remplis.</li>
-          <li>Dans «&nbsp;Repository access&nbsp;», choisis «&nbsp;Only select repositories&nbsp;», puis <strong>cours-de-maths</strong>.</li>
-          <li>Appuie sur «&nbsp;Generate token&nbsp;», copie la clé et colle-la ici.</li>
-        </ol>
-        <p>Cette clé ne peut modifier que ce dépôt. Ne la donne à personne.</p>
-      </details>
       <div class="admin-actions">
         <button type="submit" class="bouton" data-publier>Publier sur le site</button>
         <button type="button" class="bouton bouton-discret" data-annuler hidden>Annuler mes changements</button>
       </div>
       <p class="admin-message" data-message role="alert" hidden></p>
+    </section>
+
+    <section class="carte" aria-labelledby="a-prevenir" data-prevenir hidden>
+      <h2 id="a-prevenir">Le prévenir</h2>
+      <p class="admin-aide">Publier ne le prévient pas : envoie-lui ce message. Rien ne part sans toi.</p>
+      <p class="admin-apercu" data-apercu></p>
+      <div class="admin-actions">
+        <a class="bouton" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+        <button type="button" class="bouton bouton-discret" data-copier>Copier le message</button>
+      </div>
     </section>
   </form>
   <!--@admin-->

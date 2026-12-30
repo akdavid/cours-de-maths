@@ -42,6 +42,14 @@ enum Typographie {
         return String(caracteres)
     }
 
+    /// « 12 000 », « 5 à 7 » et « exercice : » d'un texte tapé avec des espaces ordinaires ne se coupent pas.
+    static func nombresEtPonctuation(_ texte: String) -> String {
+        texte
+            .replacingOccurrences(of: #"(?<=\d) (?=\d{3}(?!\d))"#, with: "\u{00A0}", options: .regularExpression)
+            .replacingOccurrences(of: #"(?<=\d) à (?=\d)"#, with: "\u{00A0}à\u{00A0}", options: .regularExpression)
+            .replacingOccurrences(of: #" (?=[:;!?»])|(?<=«) "#, with: "\u{00A0}", options: .regularExpression)
+    }
+
     /// Nombre d'espaces normales avant une unité (contrôle du contenu). Les espaces autour des
     /// opérateurs n'en font pas partie : l'app les rend insécables à l'affichage.
     static func nombreDEspacesSecables(_ texte: String) -> Int {

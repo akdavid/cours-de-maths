@@ -20,7 +20,9 @@ struct CalendrierView: View {
                 ForEach(calendrier.parMois(), id: \.cle) { mois in
                     Section {
                         ForEach(mois.elements) { element in
-                            LigneSemaine(element: element, statut: calendrier.statut(element, aujourdhui: aujourdhui))
+                            LigneSemaine(element: element, statut: calendrier.statut(element, aujourdhui: aujourdhui),
+                                         situation: calendrier.avancementNote
+                                             ? element.seance.map { calendrier.situation($0, aujourdhui: aujourdhui) } : nil)
                                 .id(element.id)
                         }
                     } header: {

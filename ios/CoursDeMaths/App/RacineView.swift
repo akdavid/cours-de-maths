@@ -13,6 +13,8 @@ struct RacineView: View {
                 AujourdhuiView().destinationsApp()
             }
             .tabItem { Label("Aujourd'hui", systemImage: "sun.max") }
+            // Les consignes qui restent, visibles depuis tous les onglets.
+            .badge(modele.consignesRestantes)
             .tag(Routeur.Onglet.aujourdhui)
 
             NavigationStack {
@@ -50,8 +52,17 @@ struct RacineView: View {
             case .inactive, .background: modele.quitterLePremierPlan()
             @unknown default: break
             }
+            if phase == .background, !modele.config.modeTest { ActualisationFond.planifier() }
+        }
+        .task(id: ConsignesALEcran(textes: modele.consignes.map(\.texte), visible: scenePhase == .active)) {
+            if scenePhase == .active { await modele.marquerConsignesVues() }
         }
     }
+}
+
+private struct ConsignesALEcran: Equatable {
+    let textes: [String]
+    let visible: Bool
 }
 
 /// Les destinations empilées, communes aux onglets.
@@ -62,6 +73,7 @@ struct DestinationRoute: View {
         switch route {
         case .seance(let n): DetailSeanceView(numero: n)
         case .notion(let id): DetailNotionView(notionId: id)
+        case .notes: NotesView()
         case .pdf(let chemin, let titre, let nom): LecteurPDFView(chemin: chemin, titre: titre, nomFichier: nom)
         }
     }

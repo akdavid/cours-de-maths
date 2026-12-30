@@ -25,10 +25,12 @@ struct BadgeBloc: View {
     }
 }
 
-/// « Cette semaine », « À venir », « Passée », « Estimation ».
+/// « Cette semaine », « À venir », « Faite », « À moitié », « Estimation »…
 struct CapsuleStatut: View {
     enum Style {
         case accent
+        case juste
+        case moitie
         case gris
         case grisClair
         case hero
@@ -51,6 +53,8 @@ struct CapsuleStatut: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
         .background(fond, in: forme)
+        // Un seul élément pour VoiceOver : l'icône ne se lit pas à part.
+        .accessibilityElement(children: .combine)
     }
 
     /// Aux tailles d'accessibilité, le texte peut passer sur plusieurs lignes : un rectangle arrondi
@@ -64,6 +68,8 @@ struct CapsuleStatut: View {
     private var couleurTexte: Color {
         switch style {
         case .accent: Palette.accent
+        case .juste: Palette.juste
+        case .moitie: Palette.serie
         case .gris: .secondary
         case .grisClair: .secondary
         case .hero: .white
@@ -73,6 +79,8 @@ struct CapsuleStatut: View {
     private var fond: Color {
         switch style {
         case .accent: Palette.teinteAccent
+        case .juste: Palette.teinteJuste
+        case .moitie: Palette.teinteSerie
         case .gris: Palette.teinteGrise
         case .grisClair: Color(uiColor: .quaternarySystemFill)
         case .hero: .white.opacity(0.15)
@@ -86,6 +94,19 @@ extension CapsuleStatut {
         case .cetteSemaine: self.init(texte: statut.libelle, style: .accent)
         case .aVenir: self.init(texte: statut.libelle, style: .gris)
         case .passee: self.init(texte: statut.libelle, style: .grisClair)
+        }
+    }
+}
+
+extension CapsuleStatut {
+    init(situation: SituationSeance) {
+        let texte = situation.libelle
+        switch situation {
+        case .faite: self.init(texte: texte, style: .juste, icone: "checkmark")
+        case .moitie: self.init(texte: texte, style: .moitie, icone: "circle.lefthalf.filled")
+        case .prochaine, .cetteSemaine: self.init(texte: texte, style: .accent)
+        case .reportee, .aVenir: self.init(texte: texte, style: .gris)
+        case .passee: self.init(texte: texte, style: .grisClair)
         }
     }
 }

@@ -5,6 +5,8 @@ import Observation
 enum Route: Hashable {
     case seance(Int)
     case notion(String)
+    /// Les points à retravailler et les demandes notés pendant les séances.
+    case notes
     /// `nomFichier` : nom du PDF partagé ou imprimé, sans extension (« Séance 02 – Division et nombres relatifs »).
     case pdf(chemin: String, titre: String, nomFichier: String)
 }

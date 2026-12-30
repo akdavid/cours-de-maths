@@ -216,8 +216,8 @@ local aujourdhui = os.date("!%Y-%m-%d")
 local mis_a_jour = aujourdhui
 if type(instantane.mis_a_jour) == "string" and instantane.mis_a_jour > mis_a_jour then mis_a_jour = instantane.mis_a_jour end
 
--- Ce que le prof a noté sur la page admin (suivi.json), pour les prochaines versions de l'app.
--- Les builds 1 et 2 ne lisent pas ces clés et les ignorent.
+-- Ce que le prof a noté sur la page admin (suivi.json). Lu par l'app depuis le build 3 ;
+-- les builds 1 et 2 ignorent ces clés.
 local function lignes_suivi(liste, avec)
   local res = {}
   for _, x in ipairs(liste) do

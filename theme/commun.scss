@@ -1048,8 +1048,37 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
 .notes-colonnes { display: grid; gap: 1.3rem 2rem; @media (min-width: 768px) { grid-template-columns: 1fr 1fr; } }
 
 // ================= Page admin =================
+// L'accès du prof, dans la barre du haut : seulement quand il est connecté (theme/admin.js).
+#quarto-header .quarto-navbar-tools a[href$="admin.html"] { display: none; }
+html.espace-prof #quarto-header .quarto-navbar-tools a[href$="admin.html"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: 0 .5rem !important;
+  color: var(--c-encre-douce);
+  font-size: .95rem;
+  font-weight: 650;
+  text-decoration: none;
+  &::after { content: "Prof"; }
+  &:hover { color: var(--c-accent-texte); }
+  // Sur téléphone, le mot seul : le titre du site garde sa place. Sur un très petit écran, le lien du
+  // pied de page suffit.
+  @media (max-width: 991.98px) { padding: 0 .2rem !important; .bi { display: none; } }
+  @media (max-width: 359.98px) { display: none; }
+}
+// Prof connecté, sur téléphone : le mot « Prof » en plus, toujours sur une seule ligne.
+@media (max-width: 479.98px) {
+  html.espace-prof #quarto-header {
+    .navbar { padding-left: 4px; padding-right: 4px; }
+    .navbar-container { flex-wrap: nowrap; padding-left: 12px; padding-right: 6px; }
+    .navbar-title { font-size: 1.2rem; }
+    .quarto-navbar-tools, #quarto-search { flex: none; }
+  }
+}
 .admin {
   form { display: grid; gap: 1rem; &[hidden] { display: none; } }
+  form[data-verrou] { display: block; margin-top: 1.2rem; max-width: 34rem; &[hidden] { display: none; } }
   label { font-weight: 650; }
   input[type="text"], input[type="password"], input[type="date"], textarea, select {
     display: block;
@@ -1066,6 +1095,9 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
     line-height: 1.4;
   }
   textarea { resize: none; overflow: hidden; }
+  // Sur iPhone, un champ de date garde sa largeur à lui et sort de la carte.
+  input[type="date"] { appearance: none; -webkit-appearance: none; min-width: 0; max-width: 100%; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   ::placeholder { color: var(--c-encre-douce); opacity: .75; }
   input[type="radio"], input[type="checkbox"] { accent-color: var(--c-primaire); }
   .bouton { border: 0; font-size: 1rem; cursor: pointer; }
@@ -1101,7 +1133,22 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
   margin-top: .7rem;
   &[hidden] { display: none; }
   label { font-size: .9rem; }
+  > div { min-width: 0; }
   @media (min-width: 576px) { grid-template-columns: 12rem 1fr; }
+}
+.admin-documents { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .3rem; &[hidden] { display: none; } }
+.admin-document {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-primaire);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &::after { content: " (PDF)"; font-weight: 400; }
+  &:disabled { opacity: .55; cursor: progress; }
 }
 .admin-lignes li { margin: 0 0 .9rem; }
 .admin-ligne-bas {
@@ -1122,8 +1169,10 @@ mjx-container:not([display="true"]) mjx-mfrac { margin-top: .3em; margin-bottom:
   font-weight: 650;
   text-decoration: underline;
 }
+.admin-session { display: flex; align-items: center; gap: .8rem; margin: 0 0 1rem; &[hidden] { display: none; } .admin-etat { margin: 0; } .admin-retirer { flex: none; } }
 .admin-details { margin: 0 0 1.1rem; summary { min-height: 44px; display: list-item; padding: .5rem 0; font-weight: 650; color: var(--c-primaire); cursor: pointer; } }
 .admin-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.admin-apercu { margin: 0 0 1rem; padding: .8rem .9rem; border-radius: 12px; background: var(--c-surface-douce); white-space: pre-line; overflow-wrap: anywhere; }
 .admin-message {
   margin: 1rem 0 0;
   padding: .7rem .9rem;

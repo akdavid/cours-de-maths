@@ -18,6 +18,13 @@ struct DemandeRappel: Sendable, Hashable {
     let userInfo: [String: String]
 }
 
+/// L'annonce d'une nouvelle consigne : tout de suite, ou à l'heure `a` si la nuit est tombée.
+struct Annonce: Sendable, Hashable {
+    let titre: String
+    let corps: String
+    let a: DateComponents?
+}
+
 /// Enveloppe d'UNUserNotificationCenter.
 protocol CentreNotifications: Sendable {
     func autorisation() async -> StatutAutorisation
@@ -25,6 +32,7 @@ protocol CentreNotifications: Sendable {
     func enAttente() async -> [String]
     func retirer(ids: [String]) async
     func ajouter(_ demande: DemandeRappel) async throws
+    func annoncer(_ annonce: Annonce) async throws
     func retirerLivrees() async
 }
 
@@ -61,6 +69,17 @@ struct CentreNotificationsSysteme: CentreNotifications {
         try await UNUserNotificationCenter.current().add(requete)
     }
 
+    func annoncer(_ annonce: Annonce) async throws {
+        let contenu = UNMutableNotificationContent()
+        contenu.title = annonce.titre
+        contenu.body = annonce.corps
+        contenu.sound = .default
+        contenu.userInfo = ["action": RappelService.actionConsignes]
+        let declencheur = annonce.a.map { UNCalendarNotificationTrigger(dateMatching: $0, repeats: false) }
+        let requete = UNNotificationRequest(identifier: RappelService.idConsignes, content: contenu, trigger: declencheur)
+        try await UNUserNotificationCenter.current().add(requete)
+    }
+
     func retirerLivrees() async {
         UNUserNotificationCenter.current().removeAllDeliveredNotifications()
     }
@@ -73,6 +92,7 @@ struct CentreNotificationsInactif: CentreNotifications {
     func enAttente() async -> [String] { [] }
     func retirer(ids: [String]) async {}
     func ajouter(_ demande: DemandeRappel) async throws {}
+    func annoncer(_ annonce: Annonce) async throws {}
     func retirerLivrees() async {}
 }
 
@@ -80,6 +100,8 @@ struct CentreNotificationsInactif: CentreNotifications {
 struct ContexteRappel: Sendable {
     var serieFaiteAujourdhui: Bool
     var dateAnticipee: JourCalendaire?
+    /// Consignes du prof pas encore cochées.
+    var consignesRestantes = 0
 }
 
 /// Le rappel quotidien : 60 notifications individuelles, une par jour (iOS en garde 64 en attente).
@@ -99,8 +121,12 @@ final class RappelService {
     nonisolated static let prefixe = "rappel-"
     nonisolated static let nombreDeJours = 60
     nonisolated static let action = "serie-du-jour"
+    nonisolated static let idConsignes = "consignes"
+    nonisolated static let actionConsignes = "consignes"
 
     private(set) var autorisation: StatutAutorisation = .inconnue
+    /// Vrai une fois l'autorisation lue : avant, « inconnue » ne veut pas dire « jamais demandée ».
+    private(set) var autorisationLue = false
 
     @ObservationIgnored let centre: any CentreNotifications
     @ObservationIgnored private let reglages: ReglagesStore
@@ -142,6 +168,7 @@ final class RappelService {
 
     func lireAutorisation() async {
         autorisation = await centre.autorisation()
+        autorisationLue = true
     }
 
     /// Ce que l'activation a donné.
@@ -161,16 +188,7 @@ final class RappelService {
 
     /// Comme `activer()`, en distinguant un refus à l'instant d'un refus antérieur.
     func activerEnDetail() async -> ResultatActivation {
-        let statut = await centre.autorisation()
-        switch statut {
-        case .inconnue:
-            let accorde = (try? await centre.demanderAutorisation()) ?? false
-            autorisation = accorde ? .accordee : .refusee
-        case .refusee:
-            autorisation = .refusee
-        case .accordee:
-            autorisation = .accordee
-        }
+        let statut = await demanderPermission()
         oublierSuspension()
         guard autorisation == .accordee else {
             reglages.rappelActif = false
@@ -180,6 +198,45 @@ final class RappelService {
         reglages.rappelActif = true
         await replanifier()
         return .active
+    }
+
+    /// Demande la permission si elle ne l'a jamais été. Renvoie ce qu'elle était avant.
+    private func demanderPermission() async -> StatutAutorisation {
+        let statut = await centre.autorisation()
+        if statut == .inconnue {
+            let accorde = (try? await centre.demanderAutorisation()) ?? false
+            autorisation = accorde ? .accordee : .refusee
+        } else {
+            autorisation = statut
+        }
+        return statut
+    }
+
+    /// Permission d'annoncer les nouvelles consignes, sans activer le rappel quotidien.
+    func autoriserAnnonces() async -> ResultatActivation {
+        let statut = await demanderPermission()
+        reglages.alerteConsignes = true
+        guard autorisation == .accordee else { return statut == .refusee ? .dejaRefusee : .refuseeALaDemande }
+        return .active
+    }
+
+    /// Annonce les nouvelles consignes. Renvoie false si rien n'a pu être affiché ou planifié.
+    func annoncerConsignes(_ textes: [String]) async -> Bool {
+        guard reglages.alerteConsignes, !textes.isEmpty, await centre.autorisation() == .accordee else { return false }
+        let annonce = Annonce(titre: textes.count == 1 ? "Nouvelle consigne" : "\(textes.count) nouvelles consignes",
+                              corps: textes.joined(separator: " "), a: heureDAnnonce())
+        return (try? await centre.annoncer(annonce)) != nil
+    }
+
+    /// iOS réveille l'app quand il veut, souvent la nuit : de 22 h à 8 h, l'annonce attend 8 h.
+    private func heureDAnnonce() -> DateComponents? {
+        let heure = calendrierLocal.component(.hour, from: horloge.maintenant)
+        return heure >= 22 || heure < 8 ? DateComponents(hour: 8, minute: 0) : nil
+    }
+
+    /// L'élève a l'app sous les yeux : une annonce prévue pour 8 h n'a plus lieu d'être.
+    func oublierAnnonce() async {
+        await centre.retirer(ids: [RappelService.idConsignes])
     }
 
     func desactiver() async {
@@ -323,10 +380,20 @@ final class RappelService {
             return DemandeRappel(id: c.id,
                                  titre: "Automatismes du jour",
                                  corps: c.dernier ? RappelService.corpsDernier
-                                                  : RappelService.corps(jour: c.jourParis, anticipee: ctx.dateAnticipee),
+                                                  : RappelService.corps(jour: c.jourParis, anticipee: ctx.dateAnticipee)
+                                                    + suiteConsignes(ctx.consignesRestantes, jour: c.jourParis, aujourdhui: aujourdhui),
                                  composantes: c.composantes,
                                  userInfo: ["action": RappelService.action])
         }
+    }
+
+    /// Les consignes ne sont citées que dans les rappels des 7 prochains jours : au-delà, sans ouverture
+    /// de l'app, la séance a sans doute eu lieu et la phrase serait fausse.
+    nonisolated static let joursConsignes = 7
+
+    private func suiteConsignes(_ n: Int, jour: JourCalendaire, aujourdhui: JourCalendaire) -> String {
+        guard n > 0, aujourdhui.joursJusqua(jour) < RappelService.joursConsignes else { return "" }
+        return " Il te reste \(FormatDate.pluriel(n, "consigne")) avant la prochaine séance."
     }
 
     /// Sans nombre de questions : la série du jour peut en compter moins de 10 en début d'année.

@@ -208,6 +208,9 @@ actor CentreNotificationsFactice: CentreNotifications {
         file[demande.id] = demande
     }
 
+    private(set) var annonces: [Annonce] = []
+    func annoncer(_ annonce: Annonce) async throws { annonces.append(annonce) }
+
     func retirerLivrees() async {
         livreesRetirees += 1
     }

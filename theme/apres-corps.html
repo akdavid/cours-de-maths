@@ -192,6 +192,9 @@
     mot.hidden = !mot.textContent;
   }
 
+  // Le bouton « Prof » du haut : seulement quand le prof est connecté (theme/admin.js).
+  try { if (localStorage.getItem("espace-prof-cle")) html.classList.add("espace-prof"); } catch (e) {}
+
   // 6. Barre d'onglets en bas de l'écran du téléphone, copiée de la barre de navigation
   //    (liens et icônes déjà justes à chaque profondeur). Elle s'efface quand on descend dans
   //    la page (classe « defile-bas », qui cache aussi le bouton PDF flottant) et revient dès

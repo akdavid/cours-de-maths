@@ -12,6 +12,7 @@ struct ReglagesView: View {
     @State private var alerteRefus = false
     /// Valeur affichée par l'interrupteur pendant la demande d'autorisation (affichage optimiste).
     @State private var rappelDemande: Bool?
+    @State private var annoncesDemandees: Bool?
     @State private var confirmationReinitialiser = false
     @State private var confirmationSupprimerPDF = false
     @State private var miseAJourEnCours = false
@@ -22,6 +23,7 @@ struct ReglagesView: View {
         NavigationStack {
             Form {
                 sectionRappel
+                sectionConsignes
                 sectionContenu
                 sectionAutomatismes
                 sectionHorsConnexion
@@ -38,7 +40,7 @@ struct ReglagesView: View {
                 Button("Ouvrir les Réglages") { OuvrirReglagesSysteme.ouvrir() }
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Pour recevoir le rappel, autorise les notifications de Maths STMG dans les Réglages de l'iPhone.")
+                Text("Pour les recevoir, autorise les notifications de Maths STMG dans les Réglages de l'iPhone.")
             }
         }
     }
@@ -87,6 +89,31 @@ struct ReglagesView: View {
             } else {
                 Text("Une notification par jour à l'heure choisie, seulement si tu n'as pas encore fait tes automatismes.")
             }
+        }
+    }
+
+    // MARK: Consignes
+
+    private var sectionConsignes: some View {
+        Section {
+            Toggle("Me prévenir des nouvelles consignes", isOn: Binding(
+                get: { annoncesDemandees ?? (reglages.alerteConsignes && rappel.autorisation == .accordee) },
+                set: { actif in
+                    guard actif else {
+                        reglages.alerteConsignes = false
+                        return
+                    }
+                    annoncesDemandees = true
+                    Task {
+                        if await rappel.autoriserAnnonces() == .dejaRefusee { alerteRefus = true }
+                        annoncesDemandees = nil
+                    }
+                }))
+            .accessibilityIdentifier("reglages.consignes")
+        } header: {
+            EnTeteSection(texte: "Consignes")
+        } footer: {
+            Text("Même fermée, l'app vérifie le site de temps en temps\u{00A0}: la notification peut arriver quelques heures après. Garde l'app dans le sélecteur d'apps, sinon l'iPhone ne vérifie plus.")
         }
     }
 
@@ -166,7 +193,7 @@ struct ReglagesView: View {
                     Task { await modele.reinitialiserProgression() }
                 }
             } message: {
-                Text("Les boîtes, l'historique des séries et ta série de jours seront effacés. C'est définitif.")
+                Text("Les boîtes, l'historique des séries, ta série de jours et les consignes cochées seront effacés. C'est définitif.")
             }
 
             if modele.progres.sauvegardeEnEchec {

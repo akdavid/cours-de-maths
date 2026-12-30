@@ -16,12 +16,12 @@ struct CarteParcours: View {
             EnTeteCarte(texte: "Le parcours", couleur: Palette.accent)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
-                    titre(reference: reference, total: calendrier.nombreDeSeances)
+                    titre(calendrier, reference: reference)
                     Spacer(minLength: 8)
                     sousTitre(jours)
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    titre(reference: reference, total: calendrier.nombreDeSeances)
+                    titre(calendrier, reference: reference)
                     sousTitre(jours)
                 }
             }
@@ -39,12 +39,15 @@ struct CarteParcours: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.fondCarte, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(texteOral(progression))
+        .accessibilityLabel(texteOral(progression, calendrier: calendrier))
         .accessibilityIdentifier("calendrier.parcours")
     }
 
-    private func titre(reference: Seance?, total: Int) -> some View {
-        Text("Séance \(reference?.numero ?? 1) sur \(total)")
+    /// « 2,5 séances faites sur 26 », ou « Séance 4 sur 26 » si l'avancement n'est pas noté.
+    private func titre(_ calendrier: CalendrierParcours, reference: Seance?) -> some View {
+        Text(calendrier.avancementNote
+             ? "\(FormatDate.seancesFaites(calendrier.nombreFaites)) sur \(calendrier.nombreDeSeances)"
+             : "Séance \(reference?.numero ?? 1) sur \(calendrier.nombreDeSeances)")
             .font(.headline)
             .monospacedDigit()
     }
@@ -145,12 +148,9 @@ struct CarteParcours: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Palette.juste)
         case .enCours:
-            Text("En cours · \(p.passees) sur \(p.bloc.nbSeances)")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Palette.accent)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Palette.teinteAccent, in: Capsule())
+            pastille("En cours · \(FormatDate.nombre(p.faites)) sur \(p.bloc.nbSeances)")
+        case .aSuivre:
+            pastille("À suivre")
         case .aVenir(let debut):
             Text(debut.map { "À venir, dès le \(FormatDate.jourMois($0))" } ?? "À venir")
                 .font(.caption)
@@ -159,20 +159,30 @@ struct CarteParcours: View {
         }
     }
 
-    private func texteOral(_ progression: [ProgressionBloc]) -> String {
+    private func pastille(_ texte: String) -> some View {
+        Text(texte)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Palette.accent)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Palette.teinteAccent, in: Capsule())
+    }
+
+    private func texteOral(_ progression: [ProgressionBloc], calendrier: CalendrierParcours) -> String {
         let blocs = progression.map { p -> String in
             let etat: String
             switch p.statut {
             case .termine: etat = "terminé"
             case .enCours:
-                etat = p.passees >= 2
-                    ? "en cours, \(p.passees) séances sur \(p.bloc.nbSeances) faites"
-                    : "en cours, \(p.passees) séance sur \(p.bloc.nbSeances) faite"
+                etat = "en cours, \(FormatDate.seancesFaites(p.faites)) sur \(p.bloc.nbSeances)"
+            case .aSuivre: etat = "à suivre"
             case .aVenir(let d): etat = d.map { "à venir, dès le \(FormatDate.jourMois($0))" } ?? "à venir"
             }
             return "bloc \(p.bloc.id), \(p.bloc.titre), \(etat)"
         }
-        return "Parcours : " + blocs.joined(separator: ". ") + "."
+        let total = calendrier.avancementNote
+            ? "\(FormatDate.seancesFaites(calendrier.nombreFaites)) sur \(calendrier.nombreDeSeances). " : ""
+        return "Parcours : " + total + blocs.joined(separator: ". ") + "."
     }
 }
 

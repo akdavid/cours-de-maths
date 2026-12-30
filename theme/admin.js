@@ -1,8 +1,9 @@
 // Page admin (admin.qmd) : lit suivi.json dans le dépôt GitHub, le montre dans un formulaire et
 // l'enregistre avec la clé du prof. L'enregistrement est un commit sur main : il relance
 // .github/workflows/site.yml, et le site est à jour deux minutes plus tard.
-// * La clé n'est jamais gardée par la page : seul le gestionnaire de mots de passe la retient.
-// * Les changements non publiés restent dans le navigateur (localStorage), pour survivre à un rechargement.
+// * Connexion : la clé sert de mot de passe. GitHub dit si elle donne accès au dépôt, puis elle reste dans
+//   ce navigateur (localStorage) jusqu'à « Se déconnecter ». Elle n'est envoyée qu'à api.github.com.
+// * Les changements non publiés restent aussi dans le navigateur, pour survivre à un rechargement.
 // * Tout s'affiche par textContent ou value : aucun texte n'est interprété comme du HTML.
 (function () {
   "use strict";
@@ -13,8 +14,9 @@
   var CLE_BROUILLON = "suivi-brouillon", CLE_INTERDITS = "suivi-mots-interdits";
   var q = function (s) { return racine.querySelector(s); };
   var form = q("[data-formulaire]"), etatPage = q("[data-etat-page]"), message = q("[data-message]");
-  var publier = q("[data-publier]"), annuler = q("[data-annuler]"), cle = q("[data-cle]"), interdits = q("[data-interdits]");
+  var publier = q("[data-publier]"), annuler = q("[data-annuler]"), interdits = q("[data-interdits]");
   var seances = JSON.parse(document.getElementById("donnees-admin").textContent).seances;
+  var verrou = q("[data-verrou]"), cle = q("[data-cle]"), ouvrir = q("[data-ouvrir]"), jeton = "";
   var enLigne = null, sha = null, suivi = null, toutes = false;
 
   // ---------- Outils
@@ -27,6 +29,7 @@
     });
     return e;
   }
+  var CLE_SESSION = "espace-prof-cle";   // lue aussi par theme/apres-corps.html (bouton « Prof »)
   function lireLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrireLocal(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function versBase64(t) {
@@ -40,10 +43,11 @@
     return new TextDecoder().decode(o);
   }
   function sansAccent(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  function dire(texte, genre) {
-    message.textContent = texte;
-    message.className = "admin-message" + (genre ? " est-" + genre : "");
-    message.hidden = !texte;
+  function dire(texte, genre, ou) {
+    ou = ou || message;
+    ou.textContent = texte;
+    ou.className = "admin-message" + (genre ? " est-" + genre : "");
+    ou.hidden = !texte;
   }
 
   // Le contenu, toujours complet et dans le même ordre : l'historique du dépôt reste lisible.
@@ -90,6 +94,25 @@
     ecrireLocal(CLE_BROUILLON, modifie ? JSON.stringify({ sha: sha, suivi: suivi }) : null);
     etatPage.textContent = modifie ? "Tu as des changements non publiés." : "Tout ce qui est ici est publié.";
     etatPage.classList.toggle("est-modifie", modifie);
+    prevenir(modifie);
+  }
+
+  // « Le prévenir » : un message prêt à envoyer, tiré de ce qui est publié. Caché tant qu'il reste des
+  // changements à publier, pour ne pas annoncer une consigne qui n'est pas encore en ligne.
+  function prevenir(modifie) {
+    var carte = q("[data-prevenir]"), faire = enLigne.a_faire, quand = enLigne.prochaine.quand;
+    carte.hidden = modifie || !(faire.length || quand);
+    var l = [];
+    if (faire.length) {
+      l.push("Voici ce que tu as à faire avant la prochaine séance :");
+      faire.forEach(function (x) { l.push("• " + x.texte); });
+    }
+    if (quand) l.push("Prochaine séance : " + quand + ".");
+    l.push("Tout est sur le site : " + new URL("./", location.href).href.replace(/[?#].*$/, ""));
+    var texte = l.join("\n");
+    q("[data-apercu]").textContent = texte;
+    q("[data-whatsapp]").href = "https://wa.me/?text=" + encodeURIComponent(texte);
+    q("[data-copier]").textContent = "Copier le message";
   }
 
   function ligneSeance(s) {
@@ -134,6 +157,9 @@
     groupe.appendChild(choix);
     groupe.appendChild(details);
     li.appendChild(groupe);
+    var docs = creer("div", { className: "admin-documents", "data-documents": s.num });
+    li.appendChild(docs);
+    afficherDocuments(docs);
     return li;
   }
   function afficherSeances() {
@@ -195,6 +221,62 @@
     change();
   }
 
+  // ---------- Documents du prof : guides et corrigés, lus dans le dépôt privé avec la clé.
+  // Ils ne passent jamais par le site : le PDF va de GitHub à la mémoire du navigateur.
+  var API_PROF = "https://api.github.com/repos/" + racine.dataset.depotProf + "/contents/", documents = [];
+  function lireProf(chemin, format) {
+    return fetch(API_PROF + chemin, { cache: "no-store", headers: { Accept: "application/vnd.github." + format,
+      Authorization: "Bearer " + jeton, "X-GitHub-Api-Version": "2022-11-28" } });
+  }
+  // « seance-04-guide.pdf » → « Guide et corrigé » ; « seance-03-exercice-fraction-corrige.pdf » → « Exercice fraction corrigé ».
+  function nomDocument(fichier) {
+    var n = fichier.replace(/^seance-\d+-/, "").replace(/\.pdf$/, "");
+    if (n === "guide") return "Guide et corrigé";
+    n = n.replace(/-/g, " ").replace(/\bcorrige\b/, "corrigé");
+    return n.charAt(0).toUpperCase() + n.slice(1);
+  }
+  function afficherDocuments(boite) {
+    boite.textContent = "";
+    documents.filter(function (d) { return d.num === boite.dataset.documents; }).forEach(function (d) {
+      var b = creer("button", { type: "button", className: "admin-document", texte: nomDocument(d.nom) });
+      b.setAttribute("aria-label", nomDocument(d.nom) + ", séance " + d.num + ", PDF");
+      b.addEventListener("click", function () { ouvrirDocument(d, b); });
+      boite.appendChild(b);
+    });
+    boite.hidden = !boite.childNodes.length;
+  }
+  function direDocuments(texte) { var e = q("[data-etat-documents]"); e.textContent = texte; e.hidden = !texte; }
+  function chargerDocuments() {
+    return lireProf("", "object+json").then(function (r) {
+      if (r.status === 404 || r.status === 403) throw new Error("Ta clé ne voit pas tes guides. Sur GitHub, dans les réglages de la clé, ajoute le dépôt cours-de-maths-prof.");
+      if (!r.ok) throw new Error("Tes guides ne sont pas disponibles pour l’instant.");
+      return r.json();
+    }).then(function (d) {
+      documents = (d.entries || []).map(function (f) {
+        var m = /^seance-(\d+)-.*\.pdf$/.exec(f.name);
+        return m && { nom: f.name, num: m[1] };
+      }).filter(Boolean).sort(function (a, b) { return /-guide\.pdf$/.test(b.nom) - /-guide\.pdf$/.test(a.nom); });   // le guide d'abord
+      racine.querySelectorAll("[data-documents]").forEach(afficherDocuments);
+      direDocuments("");
+    }).catch(function (e) { direDocuments(e instanceof TypeError ? "Pas de connexion : tes guides ne sont pas affichés." : e.message); });
+  }
+  function ouvrirDocument(d, bouton) {
+    // L'onglet s'ouvre pendant le clic : ouvert plus tard, Safari le bloquerait.
+    var onglet = window.open("", "_blank");
+    bouton.disabled = true;
+    lireProf(encodeURIComponent(d.nom), "raw+json").then(function (r) {
+      if (!r.ok) throw new Error();
+      return r.arrayBuffer();
+    }).then(function (o) {
+      var url = URL.createObjectURL(new Blob([o], { type: "application/pdf" }));
+      if (onglet) onglet.location.replace(url); else location.href = url;
+      direDocuments("");
+    }).catch(function () {
+      if (onglet) onglet.close();
+      direDocuments("Impossible d’ouvrir ce document. Vérifie ta connexion, puis réessaie.");
+    }).then(function () { bouton.disabled = false; });
+  }
+
   // ---------- Chargement : la version du dépôt, sinon celle du site.
   function charger() {
     return fetch(API + "?ref=" + BRANCHE, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } })
@@ -225,7 +307,7 @@
     })[0];
   }
   var ERREURS = {
-    401: "GitHub refuse cette clé : elle est fausse ou expirée. Crée-en une nouvelle.",
+    401: "GitHub refuse cette clé : elle est fausse ou expirée. Déconnecte-toi, puis reconnecte-toi avec une nouvelle clé.",
     403: "Cette clé n’a pas le droit d’écrire dans le dépôt. Il lui faut « Contents : Read and write ».",
     404: "Cette clé ne voit pas le dépôt. À sa création, choisis cours-de-maths dans « Repository access ».",
     409: "Le suivi a changé depuis un autre appareil. Copie ce que tu viens d’écrire, puis recharge la page.",
@@ -241,13 +323,12 @@
   }
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var envoi = normaliser(suivi), jeton = cle.value.trim();
+    var envoi = normaliser(suivi);
     if (!interdits.value.trim()) { dire("Écris d’abord les mots à ne jamais publier, au moins son prénom.", "erreur"); interdits.focus(); return; }
     ecrireLocal(CLE_INTERDITS, interdits.value);
     var mot = motInterdit(envoi);
     if (mot) { dire("Un de tes textes contient « " + mot + " ». Remplace-le par « tu » ou « l’élève », puis publie.", "erreur"); return; }
     if (memeContenu(envoi, enLigne)) { dire("Rien de nouveau à publier."); return; }
-    if (!jeton) { dire("Colle ta clé GitHub pour publier.", "erreur"); cle.focus(); return; }
     envoi.maj = new Date().toISOString();
     var corps = { message: "Suivi des séances mis à jour depuis la page admin", branch: BRANCHE,
       content: versBase64(JSON.stringify(envoi, null, 2) + "\n") };
@@ -266,8 +347,6 @@
         suivi = copie(envoi);
         toutAfficher();
         dire("Enregistré. Le site se met à jour, compte environ deux minutes.", "ok");
-        // Chrome et Edge : propose de retenir la clé. Safari le propose de lui-même.
-        if (window.PasswordCredential) navigator.credentials.store(new window.PasswordCredential({ id: "cours-de-maths", password: jeton })).catch(function () {});
         attendreEnLigne(envoi.maj, 36);
       })
       .catch(function (e) { dire(e instanceof TypeError ? "Pas de connexion à GitHub. Tes changements restent sur cet appareil." : e.message, "erreur"); })
@@ -284,11 +363,64 @@
       afficherLignes(g, suivi[g].length - 1);
     });
   });
+  q("[data-copier]").addEventListener("click", function (e) {
+    var b = e.currentTarget;
+    navigator.clipboard.writeText(q("[data-apercu]").textContent)
+      .then(function () { b.textContent = "Message copié"; }, function () { b.textContent = "Copie impossible : sélectionne le texte"; });
+  });
   annuler.addEventListener("click", function () { suivi = copie(enLigne); dire(""); toutAfficher(); });
-  interdits.value = lireLocal(CLE_INTERDITS) || "";
   // Formulaire de GitHub prérempli : nom, durée (jusqu'après l'épreuve du 21 juin) et droit d'écriture.
   q("[data-lien-cle]").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
     name: "Page admin du cours de maths", description: "Écrit suivi.json depuis la page admin du site.",
     target_name: DEPOT.split("/")[0], expires_in: "210", contents: "write" });
-  charger();
+
+  // ---------- Connexion
+  var direVerrou = function (texte, genre) { dire(texte, genre, q("[data-message-verrou]")); };
+  function connecter(essai) {
+    ouvrir.disabled = true;
+    return fetch("https://api.github.com/repos/" + DEPOT, { cache: "no-store", headers: { Accept: "application/vnd.github+json",
+      Authorization: "Bearer " + essai, "X-GitHub-Api-Version": "2022-11-28" } })
+      .then(function (r) {
+        if (r.status === 401) { ecrireLocal(CLE_SESSION, null); throw new Error("Cette clé est fausse ou expirée."); }
+        if (!r.ok) throw new Error(ERREURS[r.status] || "GitHub a répondu par une erreur (" + r.status + "). Réessaie dans un instant.");
+        return r.json();
+      })
+      .then(function (d) {
+        // Sans détail des droits, on ouvre : c'est GitHub qui protège l'écriture, à la publication.
+        if (d.permissions && d.permissions.push === false) {
+          ecrireLocal(CLE_SESSION, null);
+          throw new Error("Cette clé ne vient pas du compte qui gère ce site.");
+        }
+        jeton = essai;
+        ecrireLocal(CLE_SESSION, jeton);
+        document.documentElement.classList.add("espace-prof");
+        cle.value = "";
+        direVerrou("");
+        verrou.hidden = true;
+        q("[data-session]").hidden = false;
+        interdits.value = lireLocal(CLE_INTERDITS) || "";
+        chargerDocuments();
+        return charger();
+      })
+      .catch(function (e) {
+        // Sans réseau, la session reste : recharger la page suffit.
+        if (!lireLocal(CLE_SESSION)) document.documentElement.classList.remove("espace-prof");
+        verrou.hidden = false;
+        direVerrou(e instanceof TypeError ? "Pas de connexion à GitHub. Recharge la page dans un instant." : e.message, "erreur");
+      })
+      .then(function () { ouvrir.disabled = false; });
+  }
+  verrou.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var essai = cle.value.trim();
+    if (!essai) { direVerrou("Colle ta clé GitHub.", "erreur"); cle.focus(); return; }
+    direVerrou("Connexion…");
+    connecter(essai);
+  });
+  q("[data-deconnexion]").addEventListener("click", function () {
+    if (!annuler.hidden && !window.confirm("Tes changements non publiés seront perdus. Te déconnecter quand même ?")) return;
+    [CLE_SESSION, CLE_BROUILLON, CLE_INTERDITS].forEach(function (k) { ecrireLocal(k, null); });
+    location.reload();
+  });
+  if (lireLocal(CLE_SESSION)) connecter(lireLocal(CLE_SESSION)); else verrou.hidden = false;
 })();

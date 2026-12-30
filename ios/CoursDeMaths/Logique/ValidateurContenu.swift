@@ -82,6 +82,12 @@ enum ValidateurContenu {
         let idsBlocs = Set(brut.blocs.map(\.id))
         contenu.seances = brut.seances.map { s in
             var s = s
+            // « les puissances de 10. » : le point final est ajouté par les phrases de l'app.
+            s.reste = s.reste.flatMap { brut in
+                var t = Normaliseur.rogner(brut)
+                while t.hasSuffix(".") { t.removeLast() }
+                return t.isEmpty ? nil : Typographie.nombresEtPonctuation(t)
+            }
             if let b = s.bloc, !idsBlocs.contains(b) {
                 rapport.noter("séance \(s.numero) : bloc \(b) inconnu")
                 s.bloc = nil
@@ -111,6 +117,23 @@ enum ValidateurContenu {
                 return d
             }
             return s
+        }
+
+        // Suivi : lignes vides retirées, pages hors du site ramenées à null.
+        if var suivi = contenu.suivi {
+            func garni(_ t: String) -> Bool { !Normaliseur.rogner(t).isEmpty }
+            suivi.prochaine = suivi.prochaine.flatMap { garni($0) ? Normaliseur.rogner($0) : nil }
+            suivi.notes.removeAll { !garni($0.texte) }
+            suivi.demandes.removeAll { !garni($0.texte) }
+            suivi.aFaire = suivi.aFaire.filter { garni($0.texte) }.map { consigne in
+                var consigne = consigne
+                if let p = consigne.page, AdresseSite.url(pour: p) == nil {
+                    rapport.noter("consigne : page invalide")
+                    consigne.page = nil
+                }
+                return consigne
+            }
+            contenu.suivi = suivi
         }
 
         // Notions : séance existante (la séance 1, celle du test, est toujours acceptée : ses notions

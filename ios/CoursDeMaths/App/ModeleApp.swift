@@ -22,7 +22,8 @@ final class ModeleApp {
         self.dependances = dependances
         let horloge = HorlogeApp(source: dependances.horloge)
         let contenu = ContentStore(dossiers: dependances.dossiers, chargeur: dependances.chargeur,
-                                   horloge: dependances.horloge, ignorerCache: dependances.ignorerCache)
+                                   horloge: dependances.horloge, ignorerCache: dependances.ignorerCache,
+                                   instantane: config.instantane)
         let progres = ProgressStore(dossiers: dependances.dossiers)
         let reglages = ReglagesStore(defaults: dependances.userDefaults)
         if dependances.toutDebloquerForce { reglages.toutDebloquer = true }
@@ -39,7 +40,8 @@ final class ModeleApp {
         rappel.contexte = { [weak self] in
             guard let self else { return ContexteRappel(serieFaiteAujourdhui: false, dateAnticipee: nil) }
             return ContexteRappel(serieFaiteAujourdhui: self.serieFaiteAujourdhui,
-                                  dateAnticipee: self.epreuveAnticipee?.date)
+                                  dateAnticipee: self.epreuveAnticipee?.date,
+                                  consignesRestantes: self.consignesRestantes)
         }
     }
 
@@ -160,6 +162,50 @@ final class ModeleApp {
 
     func bloc(_ id: String?) -> Bloc? { id.flatMap { index.blocParId[$0] } }
 
+    // MARK: Consignes du prof
+
+    var consignes: [Consigne] { contenu.contenu.suivi?.aFaire ?? [] }
+
+    func estFaite(_ consigne: Consigne) -> Bool { reglages.consignesFaites.contains(consigne.texte) }
+
+    var consignesRestantes: Int { consignes.filter { !estFaite($0) }.count }
+
+    /// Coche ou décoche une consigne. Rien n'est envoyé : l'élève le dit au prof avec `messageProf`, s'il veut.
+    func basculer(_ consigne: Consigne) {
+        if reglages.consignesFaites.remove(consigne.texte) == nil { reglages.consignesFaites.insert(consigne.texte) }
+        rappel.replanifierDiffere()
+    }
+
+    /// Oublie les coches des consignes que le prof a retirées : la même consigne, redonnée plus tard,
+    /// est de nouveau à faire.
+    func oublierConsignesRetirees() {
+        guard contenu.contenu.suivi != nil else { return }
+        let restent = reglages.consignesFaites.intersection(consignes.map(\.texte))
+        if restent != reglages.consignesFaites { reglages.consignesFaites = restent }
+    }
+
+    var messageProf: String { MessageProf.texte(consignes: consignes.map(\.texte), faites: reglages.consignesFaites) }
+
+    /// L'app est à l'écran : ses consignes sont vues, elles ne feront pas l'objet d'une notification.
+    func marquerConsignesVues() async {
+        guard contenu.contenu.suivi != nil else { return }
+        let textes = Set(consignes.map(\.texte))
+        guard textes != reglages.consignesVues else { return }
+        reglages.consignesVues = textes
+        await rappel.oublierAnnonce()
+    }
+
+    /// Réveil par iOS, app fermée : cherche de nouvelles consignes et les annonce (voir `ActualisationFond`).
+    func verifierEnArrierePlan() async {
+        let avant = consignes
+        await mettreAJourContenu(raison: .arrierePlan)
+        let connues = reglages.consignesVues.union(reglages.consignesFaites)
+        let nouvelles = consignes.map(\.texte).filter { !connues.contains($0) }
+        if await rappel.annoncerConsignes(nouvelles) { reglages.consignesVues.formUnion(nouvelles) }
+        // Le rappel du soir compte les consignes qui restent.
+        if consignes != avant { await rappel.replanifier() }
+    }
+
     // MARK: Actions
 
     func lancerSerieDuJour() {
@@ -208,6 +254,12 @@ final class ModeleApp {
         }
     }
 
+    /// Ouvert depuis l'annonce d'une nouvelle consigne : elles sont en haut de cet onglet.
+    func ouvrirConsignesDepuisNotification() {
+        routeur.reglagesAffiches = false
+        routeur.onglet = .aujourdhui
+    }
+
     /// `onDismiss` de la feuille Réglages : présente la série du jour demandée pendant qu'elle était ouverte.
     func reglagesFermes() {
         guard routeur.serieDuJourApresReglages else { return }
@@ -218,14 +270,15 @@ final class ModeleApp {
     func mettreAJourContenu(raison: ContentStore.Raison) async {
         guard dependances.reseauAutorise || config.horsConnexion else { return }
         await contenu.mettreAJour(raison: raison)
+        oublierConsignesRetirees()
     }
 
     /// `.task` de la racine.
     func demarrer() async {
+        await rappel.lireAutorisation()
         if !config.modeTest {
             await mettreAJourContenu(raison: .lancement)
         }
-        await rappel.lireAutorisation()
         await rappel.replanifier()
     }
 
@@ -264,6 +317,7 @@ final class ModeleApp {
 
     func reinitialiserProgression() async {
         progres.reinitialiser()
+        reglages.consignesFaites = []
         await rappel.replanifier()
     }
 }

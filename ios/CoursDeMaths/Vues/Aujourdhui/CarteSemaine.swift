@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Carte « Cette semaine » : la séance de la semaine, une marge, ou la prochaine séance.
+/// Carte de la prochaine séance : la première pas encore faite si le prof note l'avancement,
+/// sinon la séance de la semaine, une marge, ou la prochaine séance du calendrier.
 struct CarteSemaine: View {
     @Environment(ModeleApp.self) private var modele
 
@@ -9,30 +10,71 @@ struct CarteSemaine: View {
         let aujourdhui = modele.aujourdhui
         let courant = calendrier.elementCourant(aujourdhui: aujourdhui)
         Group {
-            if let seance = courant?.seance {
+            if let seance = calendrier.seanceAFaire {
+                carteProchaine(seance, pause: courant?.marge)
+            } else if calendrier.avancementNote {
+                carteTermine
+            } else if let seance = courant?.seance {
                 lienSeance(seance, entete: "Cette semaine", suivante: calendrier.seanceSuivante(apres: seance))
             } else if let marge = courant?.marge, let element = courant {
                 carteMarge(marge, reprise: calendrier.seanceSuivante(apres: element.debut))
             } else if let prochaine = calendrier.prochaineSeance(aujourdhui: aujourdhui) {
                 lienSeance(prochaine, entete: "Prochaine séance", suivante: nil)
             } else {
-                Carte {
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.title2)
-                        .foregroundStyle(Palette.juste)
-                        .accessibilityHidden(true)
-                    Text("Parcours de première terminé").font(.headline)
-                    Text("Toutes les fiches restent disponibles dans Séances.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("aujourdhui.semaine")
+                carteTermine
             }
         }
     }
 
+    private var carteTermine: some View {
+        Carte {
+            Image(systemName: "checkmark.seal.fill")
+                .font(.title2)
+                .foregroundStyle(Palette.juste)
+                .accessibilityHidden(true)
+            Text("Parcours de première terminé").font(.headline)
+            Text("Toutes les fiches restent disponibles dans Séances.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("aujourdhui.semaine")
+    }
+
+    /// La première séance pas encore faite, avec ce qu'il reste de la précédente.
+    private func carteProchaine(_ seance: Seance, pause: Marge?) -> some View {
+        let calendrier = modele.calendrier
+        let aujourdhui = modele.aujourdhui
+        let rendezVous = modele.contenu.contenu.suivi?.prochaine
+        // Le rendez-vous noté par le prof l'emporte sur la semaine du calendrier.
+        let quand = rendezVous.map(FormatDate.majuscule)
+            ?? (calendrier.semainePerimee(seance, aujourdhui: aujourdhui) ? nil : FormatDate.semaineDetaillee(seance.semaine))
+        return VStack(alignment: .leading, spacing: 8) {
+            lienSeance(seance,
+                       entete: calendrier.etiquetteProchaine(seance, rendezVous: rendezVous, aujourdhui: aujourdhui),
+                       suivante: nil, quand: quand, debut: calendrier.seanceATerminer.map(CarteSemaine.debut))
+            if let pause {
+                Text("\(pause.titre). Cinq minutes par jour suffisent à garder le rythme.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// « Pour commencer, on termine la séance 3 : les puissances de 10. »
+    nonisolated static func debut(_ aTerminer: Seance) -> String {
+        let reste = aTerminer.reste.map { Normaliseur.rogner($0) } ?? ""
+        return "Pour commencer, on termine la séance\u{00A0}\(aTerminer.numero)" + (reste.isEmpty ? "" : "\u{00A0}: \(reste)") + "."
+    }
+
     private func lienSeance(_ seance: Seance, entete: String, suivante: Seance?) -> some View {
+        lienSeance(seance, entete: entete, suivante: suivante, quand: FormatDate.semaineDetaillee(seance.semaine), debut: nil)
+    }
+
+    private func lienSeance(_ seance: Seance, entete: String, suivante: Seance?, quand: String?,
+                            debut: String?) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             NavigationLink(value: Route.seance(seance.numero)) {
                 Carte(espacement: 8) {
@@ -50,9 +92,18 @@ struct CarteSemaine: View {
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(FormatDate.semaineDetaillee(seance.semaine))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    if let quand {
+                        Text(quand)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    if let debut {
+                        Text(debut)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     Divider().padding(.vertical, 2)
                     HStack {
                         if seance.aUneFiche {
@@ -73,7 +124,7 @@ struct CarteSemaine: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(texteOral(seance, entete: entete))
+            .accessibilityLabel(texteOral(seance, entete: entete, quand: quand, debut: debut))
             .accessibilityAddTraits(.isButton)
             .accessibilityIdentifier("aujourdhui.semaine")
 
@@ -113,10 +164,11 @@ struct CarteSemaine: View {
         .accessibilityIdentifier("aujourdhui.semaine")
     }
 
-    private func texteOral(_ s: Seance, entete: String) -> String {
+    private func texteOral(_ s: Seance, entete: String, quand: String?, debut: String?) -> String {
         var t = "\(entete). Séance \(s.numero), \(s.titre)."
         if let bloc = modele.bloc(s.bloc) { t += " Bloc \(bloc.id), \(bloc.titre)." }
-        t += " \(FormatDate.semaineDetaillee(s.semaine))."
+        if let quand { t += " \(quand)." }
+        if let debut { t += " \(debut)" }
         t += s.aUneFiche ? " Ouvrir la séance." : " \(EtatFiche.texteSansFiche(passee: false))."
         return t
     }

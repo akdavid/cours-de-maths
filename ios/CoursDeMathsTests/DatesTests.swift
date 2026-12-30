@@ -181,16 +181,16 @@ struct CalendrierParcoursTests {
     @Test func progressionDesBlocsLe20Janvier() {
         let p = calendrier.progressionBlocs(aujourdhui: D.j("2027-01-20"))
         let a = p.first { $0.bloc.id == "A" }!, b = p.first { $0.bloc.id == "B" }!
-        #expect(a.statut == .termine && a.passees == 2)
+        #expect(a.statut == .termine && a.faites == 2)
         // Séances 4, 5 et 6 passées ; la 7 a lieu cette semaine.
-        #expect(b.statut == .enCours && b.passees == 3)
+        #expect(b.statut == .enCours && b.faites == 3)
         let c = p.first { $0.bloc.id == "C" }!
         #expect(c.statut == .aVenir(debut: D.j("2027-01-25")))
     }
 
     @Test func progressionDesBlocsLe13Janvier() {
         let b = calendrier.progressionBlocs(aujourdhui: D.j("2027-01-13")).first { $0.bloc.id == "B" }!
-        #expect(b.statut == .enCours && b.passees == 2)
+        #expect(b.statut == .enCours && b.faites == 2)
         #expect(b.fraction == 0.5)
     }
 

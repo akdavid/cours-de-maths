@@ -228,7 +228,7 @@ struct ContentStoreTests {
         #expect(s.source == .embarque)
     }
 
-    @Test func doitVerifierApresSixHeures() async {
+    @Test func doitVerifierApresUneHeure() async {
         let tmp = DossierTemporaire()
         defer { tmp.supprimer() }
         let s = store(tmp, ChargeurFactice([.statut(304)]))
@@ -236,7 +236,7 @@ struct ContentStoreTests {
         await s.mettreAJour(raison: .lancement)
         let t = s.derniereVerification!
         #expect(!s.doitVerifier(maintenant: t.addingTimeInterval(3_600)))
-        #expect(s.doitVerifier(maintenant: t.addingTimeInterval(6 * 3_600 + 1)))
+        #expect(s.doitVerifier(maintenant: t.addingTimeInterval(3_601)))
     }
 
     @Test func modeTestsUIIgnoreLeCacheEtNAppelleJamaisLeReseau() async {

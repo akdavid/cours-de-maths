@@ -511,6 +511,70 @@ final class CoursDeMathsUITests: XCTestCase {
         capture(app, "22-seance-sans-fiche")
     }
 
+    /// L'avancement noté par le prof, les consignes et les notes (--suivi-demo).
+    func testSuiviDuProf() {
+        let app = lancer(["--suivi-demo"], date: "2026-12-30")
+        // Les consignes : visibles sans défiler (leur nombre, sur l'onglet, se vérifie sur la capture :
+        // iOS n'expose pas la pastille).
+        let consigne = element(app, "aujourdhui.aFaire.0")
+        attendre(consigne)
+        XCTAssertTrue(consigne.isHittable && element(app, "aujourdhui.aFaire.1").isHittable, "Consignes hors de l'écran")
+        XCTAssertTrue(element(app, "aujourdhui.automatismes").isHittable, "Automatismes du jour hors de l'écran")
+        XCTAssertEqual(consigne.value as? String, "À faire")
+        capture(app, "50-aujourdhui-suivi")
+
+        // Cocher les deux : la carte se replie ; la rouvrir et décocher la seconde.
+        let prof = element(app, "aujourdhui.aFaire.prof"), prevenir = element(app, "aujourdhui.aFaire.prevenir")
+        XCTAssertFalse(prof.exists, "Rien à dire au prof tant que rien n'est coché")
+        attendre(prevenir)
+        toucher(consigne, "la consigne devait être cochée") { consigne.value as? String == "Fait" }
+        attendre(prof)
+        XCTAssertTrue(prof.isHittable)
+        capture(app, "50b-une-consigne-faite")
+        let toutFait = element(app, "aujourdhui.aFaire.toutFait")
+        toucher(element(app, "aujourdhui.aFaire.1"), puisAttendre: toutFait)
+        XCTAssertFalse(consigne.exists)
+        capture(app, "50c-tout-est-fait")
+        toucher(toutFait, puisAttendre: consigne)
+        let seconde = element(app, "aujourdhui.aFaire.1")
+        toucher(seconde, "la consigne devait être décochée") { seconde.exists && seconde.value as? String == "À faire" }
+        XCTAssertFalse(toutFait.exists)
+        // Notifications refusées (mode test) : la proposition ne revient pas.
+        toucher(prevenir, "la proposition devait disparaître") { !prevenir.exists }
+
+        let semaine = defilerJusqua(element(app, "aujourdhui.semaine"), dans: app)
+        XCTAssertTrue(semaine.label.contains("Ta prochaine séance"), semaine.label)
+        XCTAssertTrue(semaine.label.contains("Proportionnalité"), semaine.label)
+        XCTAssertTrue(semaine.label.contains("on termine la séance\u{00A0}3"), semaine.label)
+        XCTAssertFalse(semaine.label.contains("14 décembre"), semaine.label)
+        XCTAssertTrue(element(app, "aujourdhui.aFaire.1.lien").label.contains("Autres matières"))
+        let notes = defilerJusqua(element(app, "aujourdhui.notes"), dans: app)
+        capture(app, "51-consignes")
+        toucher(notes, puisAttendre: element(app, "notes.note.0"))
+        XCTAssertTrue(element(app, "notes.demande.1").label.contains("En cours"))
+        capture(app, "52-notes")
+        retour(app, puisAttendre: notes)
+
+        onglet(app, "Séances")
+        attendre(app.staticTexts["Prochaine séance"])
+        let s3 = element(app, "seance.3")
+        attendre(s3)
+        XCTAssertTrue(s3.label.contains("À moitié"), s3.label)
+        capture(app, "53-seances-suivi")
+        toucher(s3, puisAttendre: element(app, "detail.situation"))
+        XCTAssertEqual(element(app, "detail.situation").label, "À moitié")
+        capture(app, "54-detail-a-moitie")
+        retour(app, puisAttendre: s3)
+
+        onglet(app, "Calendrier")
+        let parcours = defilerJusqua(element(app, "calendrier.parcours"), dans: app, versLeBas: false)
+        XCTAssertTrue(parcours.label.contains("2,5 séances faites sur 26"), parcours.label)
+        capture(app, "55-parcours-suivi")
+        let ligne = defilerJusqua(element(app, "semaine.2026-12-14"), dans: app)
+        XCTAssertTrue(ligne.label.contains("Prochaine séance. Reportée."), ligne.label)
+        capture(app, "56-calendrier-suivi")
+    }
+
     func testHorsConnexion() {
         let app = lancer(["--hors-connexion"])
         onglet(app, "Séances")

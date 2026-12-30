@@ -63,8 +63,13 @@ website:
       - text: "Appli"
         icon: phone
         href: application.md
+    # En haut à droite, mais seulement quand le prof est connecté (theme/commun.scss et admin.js).
+    tools:
+      - text: "Espace prof"
+        icon: pencil-square
+        href: admin.qmd
   # À chaque nouvelle séance, ajouter sa fiche ici (et sa ligne au journal du README).
-  # Une fois la séance faite, la valider sur la page admin (admin.html, lien « Espace prof » en bas
+  # Une fois la séance faite, la valider sur la page admin (admin.html, lien « Connexion prof » en bas
   # de page) : c'est ce qui la compte « faite » sur le site.
   sidebar:
     - title: "Séances"
@@ -117,7 +122,7 @@ website:
   page-footer:
     left:
       - text: "Cours de maths · bac STMG 2027"
-      - text: "Espace prof"
+      - text: "Connexion prof"
         href: admin.qmd
     right: "Chaque fiche existe aussi en PDF, à imprimer."
 

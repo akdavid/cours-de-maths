@@ -10,6 +10,7 @@
 		0368C7AB32F5008E9762A327 /* BilanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F293DCE7657F06F912F9C0A /* BilanView.swift */; };
 		05856D5BA5AAD588B285475D /* Progression.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3665B949DF49A4B10F59F909 /* Progression.swift */; };
 		05A7A1A671E7423FAAFEA8A9 /* TelechargeurPDF.swift in Sources */ = {isa = PBXBuildFile; fileRef = D405793D457F46CC4F4DC034 /* TelechargeurPDF.swift */; };
+		08FEE14B95ACE46C5027111B /* CartesSuivi.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31B1BA4C3F55A8D4072DE79 /* CartesSuivi.swift */; };
 		0941643651948B25A368C8C9 /* DatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D76FD13A623F8A814007603 /* DatesTests.swift */; };
 		0C4568ABCB0331450D66178D /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A5695073E9A88D6EF9B790 /* ProgressStore.swift */; };
 		0C5E8B03BEA82EF4C949241B /* ContentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9139255C2F7D94413C95D3D /* ContentStore.swift */; };
@@ -29,7 +30,9 @@
 		426F17101ABF0D552D59D07D /* FormatDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EFB560663D872A884300C8F /* FormatDate.swift */; };
 		4724925399799C5035474C0E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDA0A56EE7AE937F4EB4AAE1 /* Assets.xcassets */; };
 		494EFAE0F330E9A31096F33D /* JourCalendaire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146B917AECA41866084288F2 /* JourCalendaire.swift */; };
+		50CF930CCAD7136455D2B692 /* SuiviDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A9546DF212B9CEE770D911 /* SuiviDemo.swift */; };
 		524425979256B6C2FC23BBC5 /* Routeur.swift in Sources */ = {isa = PBXBuildFile; fileRef = 880942EDAA045700B046F8DF /* Routeur.swift */; };
+		57C3F6A30F4C74D55A28CFDB /* SuiviTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54112A86C6DBE6DB83CE915 /* SuiviTests.swift */; };
 		59DB0C9EC9B670B6121C5892 /* Horloge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BB13FDCC073FCF9F0FCDA9 /* Horloge.swift */; };
 		5EBA0F7F3FC42A396DDD5A3C /* CalendrierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506ECA4985973743506F17EE /* CalendrierView.swift */; };
 		601B35E20E8546D7DF147E82 /* SaisiePave.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2240317FF3757DE1BF174DB2 /* SaisiePave.swift */; };
@@ -54,6 +57,7 @@
 		8081EB3ECA7B16D8EA976726 /* CarteSemaine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DA2D9DC42FAA9DA7EEBD15 /* CarteSemaine.swift */; };
 		82B40EEA6B45F444015BBCBB /* Doubles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A245D4A6BDB5848BB126CC4E /* Doubles.swift */; };
 		86C48CE1A59ACE738EFBC042 /* RacineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91E5B55962ACCCE8BFA473EE /* RacineView.swift */; };
+		89BE4BA46A87CF1BE746ECD7 /* MessageProf.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D2712499F5800647257E75 /* MessageProf.swift */; };
 		8C2BBB4FB43743352905DD20 /* DelegueNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C21ED35183CEF537B1D1BD /* DelegueNotifications.swift */; };
 		8E091AC0D6C2FFA35F9D967F /* ComposeurSerie.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B604AA648D50768562819EA /* ComposeurSerie.swift */; };
 		8E4B679480F3DB3168ADA24E /* CarteSerieJours.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728F8794E833F095CF92F11F /* CarteSerieJours.swift */; };
@@ -74,6 +78,7 @@
 		BDC1B4D4CA2C974F662C476B /* AujourdhuiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8968A865596AD6EFD3733F7 /* AujourdhuiView.swift */; };
 		BFD178A1FAD2944F84209179 /* VueSafari.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B48284BBFE42A9C40C7A671 /* VueSafari.swift */; };
 		C2F412F8BD5C68139B096A72 /* Deblocage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A10F22D27AEF75A5E93EFDB /* Deblocage.swift */; };
+		C4E3BE6BC5401A38374309D6 /* ActualisationFond.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD302AD4FC986F41F017B76 /* ActualisationFond.swift */; };
 		CB10B1D6B1ABBD67F7E6FB9C /* AdresseSite.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5CE6E0AF316ECB64E92A514 /* AdresseSite.swift */; };
 		CF185B3F53ED4AD2812CA60B /* Brouillon.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E35686F60F910969D5FE62 /* Brouillon.swift */; };
 		CFE440281AC90C8B132B4BCD /* Carte.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AD24E9314BD6F598DAB20E /* Carte.swift */; };
@@ -115,6 +120,7 @@
 		031A481BC726C1E028F39D8F /* ReglagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReglagesView.swift; sourceTree = "<group>"; };
 		04CD47A2988DD73D228198F2 /* BarreMaitrise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarreMaitrise.swift; sourceTree = "<group>"; };
 		146B917AECA41866084288F2 /* JourCalendaire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourCalendaire.swift; sourceTree = "<group>"; };
+		15A9546DF212B9CEE770D911 /* SuiviDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiviDemo.swift; sourceTree = "<group>"; };
 		1B192CB54523B9D7FA54B673 /* CarteParcours.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteParcours.swift; sourceTree = "<group>"; };
 		200AA34E29E1E98D96AE4951 /* Connectivite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connectivite.swift; sourceTree = "<group>"; };
 		20E37918134CB0612DC745F4 /* Dossiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dossiers.swift; sourceTree = "<group>"; };
@@ -177,11 +183,13 @@
 		B8789C0BB72C1994A639B235 /* PanneauRetour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanneauRetour.swift; sourceTree = "<group>"; };
 		B8968A865596AD6EFD3733F7 /* AujourdhuiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AujourdhuiView.swift; sourceTree = "<group>"; };
 		BE2598EF78010E25EC495AFD /* CoursDeMathsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoursDeMathsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C54112A86C6DBE6DB83CE915 /* SuiviTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiviTests.swift; sourceTree = "<group>"; };
 		C7FFFE796A763B109416538A /* Dependances.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dependances.swift; sourceTree = "<group>"; };
 		C9139255C2F7D94413C95D3D /* ContentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStore.swift; sourceTree = "<group>"; };
 		C95804034D3C95840917B472 /* Contenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Contenu.swift; sourceTree = "<group>"; };
 		CE357316A4E63B0A2D724D91 /* ContentStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentStoreTests.swift; sourceTree = "<group>"; };
 		CEFD8E6DC1BE5D5EEE7C0D78 /* CoursDeMathsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoursDeMathsApp.swift; sourceTree = "<group>"; };
+		CFD302AD4FC986F41F017B76 /* ActualisationFond.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActualisationFond.swift; sourceTree = "<group>"; };
 		D0C9FC6504D812F7DCBF8809 /* LignePDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LignePDF.swift; sourceTree = "<group>"; };
 		D207CEFD8DECF5E7F63268C9 /* ChargeurDistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargeurDistant.swift; sourceTree = "<group>"; };
 		D2323760E92D3EC52E870965 /* LigneSemaine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LigneSemaine.swift; sourceTree = "<group>"; };
@@ -193,10 +201,12 @@
 		DDA0A56EE7AE937F4EB4AAE1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E0BB13FDCC073FCF9F0FCDA9 /* Horloge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Horloge.swift; sourceTree = "<group>"; };
 		E31DC7DA6ADD8A3512B8171A /* ContratJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContratJSON.swift; sourceTree = "<group>"; };
+		E3D2712499F5800647257E75 /* MessageProf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageProf.swift; sourceTree = "<group>"; };
 		E9ACD139423069DFE487FA5B /* CoursDeMaths.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CoursDeMaths.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1AE2C92258DCAACEB683E60 /* DetailNotionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailNotionView.swift; sourceTree = "<group>"; };
 		F1BECE8303DDE322024795C5 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		F1DA2D9DC42FAA9DA7EEBD15 /* CarteSemaine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarteSemaine.swift; sourceTree = "<group>"; };
+		F31B1BA4C3F55A8D4072DE79 /* CartesSuivi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartesSuivi.swift; sourceTree = "<group>"; };
 		F3E35686F60F910969D5FE62 /* Brouillon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brouillon.swift; sourceTree = "<group>"; };
 		F50B5BF54A35ECC82F5B51F2 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F7716FDB804D427FA4096DA1 /* Typographie.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typographie.swift; sourceTree = "<group>"; };
@@ -244,6 +254,7 @@
 				A3918372C65EA8EA49CD96EB /* NormaliseurTests.swift */,
 				5285C498E5AD9ECA91662B80 /* SaisieEtAffichageTests.swift */,
 				35441321958C4009A4E02889 /* StoresTests.swift */,
+				C54112A86C6DBE6DB83CE915 /* SuiviTests.swift */,
 				88DE2F5BBC88BAEC631006AF /* Doubles */,
 				C85100893B58CF937DA434B9 /* Fixtures */,
 			);
@@ -353,6 +364,7 @@
 				541C4F820BE71B361C433211 /* GenerateurAleatoire.swift */,
 				6F3CB947A55109B92BE43DA7 /* LecteurMaths.swift */,
 				8AD5DF2D90A2C2961C1B1311 /* Maitrise.swift */,
+				E3D2712499F5800647257E75 /* MessageProf.swift */,
 				A5E90D9C91E9386521A29840 /* MoteurLeitner.swift */,
 				570BBB94F5844118E11DC682 /* Normaliseur.swift */,
 				2240317FF3757DE1BF174DB2 /* SaisiePave.swift */,
@@ -378,6 +390,7 @@
 				ACA32751572B0841A83C4D91 /* CarteCompteARebours.swift */,
 				F1DA2D9DC42FAA9DA7EEBD15 /* CarteSemaine.swift */,
 				728F8794E833F095CF92F11F /* CarteSerieJours.swift */,
+				F31B1BA4C3F55A8D4072DE79 /* CartesSuivi.swift */,
 			);
 			path = Aujourdhui;
 			sourceTree = "<group>";
@@ -420,6 +433,7 @@
 		FA8A5DE93AB42092E93C9D19 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				CFD302AD4FC986F41F017B76 /* ActualisationFond.swift */,
 				B6FC5726A361CDC0411FE405 /* ConfigurationLancement.swift */,
 				CEFD8E6DC1BE5D5EEE7C0D78 /* CoursDeMathsApp.swift */,
 				A4C21ED35183CEF537B1D1BD /* DelegueNotifications.swift */,
@@ -428,6 +442,7 @@
 				91E5B55962ACCCE8BFA473EE /* RacineView.swift */,
 				880942EDAA045700B046F8DF /* Routeur.swift */,
 				4E3FF627FF443EFC08C8C21D /* SerieEnCours.swift */,
+				15A9546DF212B9CEE770D911 /* SuiviDemo.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -582,6 +597,7 @@
 				A76DDC9E407B3DBA9DF959B3 /* NormaliseurTests.swift in Sources */,
 				E95FBCE2268050383CD834DF /* SaisieEtAffichageTests.swift in Sources */,
 				FF71310FDC084249E965E216 /* StoresTests.swift in Sources */,
+				57C3F6A30F4C74D55A28CFDB /* SuiviTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -589,6 +605,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4E3BE6BC5401A38374309D6 /* ActualisationFond.swift in Sources */,
 				CB10B1D6B1ABBD67F7E6FB9C /* AdresseSite.swift in Sources */,
 				BDC1B4D4CA2C974F662C476B /* AujourdhuiView.swift in Sources */,
 				696862DF5B8DF4B131835E29 /* AutomatismesView.swift in Sources */,
@@ -604,6 +621,7 @@
 				0D68323DC4FB53BD7AEDBDF1 /* CarteParcours.swift in Sources */,
 				8081EB3ECA7B16D8EA976726 /* CarteSemaine.swift in Sources */,
 				8E4B679480F3DB3168ADA24E /* CarteSerieJours.swift in Sources */,
+				08FEE14B95ACE46C5027111B /* CartesSuivi.swift in Sources */,
 				1505B58E79822A9BAE61221A /* ChargeurDistant.swift in Sources */,
 				DE96DE7731734A4C944F27EB /* ChoixQCM.swift in Sources */,
 				8E091AC0D6C2FFA35F9D967F /* ComposeurSerie.swift in Sources */,
@@ -633,6 +651,7 @@
 				12BDFCC8975B57FA0E9CCB2F /* LigneSemaine.swift in Sources */,
 				DD01BDA654ADAAE6A679B59B /* ListeSeancesView.swift in Sources */,
 				6C4F7340F99C9AFBEC261841 /* Maitrise.swift in Sources */,
+				89BE4BA46A87CF1BE746ECD7 /* MessageProf.swift in Sources */,
 				B58C612594FB9A3E7DC5931F /* ModeleApp.swift in Sources */,
 				15AB4C8B06D9F6B334074C5A /* MoteurLeitner.swift in Sources */,
 				EB923CE239BE0A1C00381205 /* Normaliseur.swift in Sources */,
@@ -652,6 +671,7 @@
 				D7A16EC4D1E1EBC2537AB866 /* SerieDeJours.swift in Sources */,
 				76ED1C5ED7016DEE308B0B92 /* SerieEnCours.swift in Sources */,
 				912C004D2CA95716E085BC74 /* SerieView.swift in Sources */,
+				50CF930CCAD7136455D2B692 /* SuiviDemo.swift in Sources */,
 				B931A526273211C36425A850 /* TailleTexte.swift in Sources */,
 				05A7A1A671E7423FAAFEA8A9 /* TelechargeurPDF.swift in Sources */,
 				A75E8270A4DDB399FD202316 /* Typographie.swift in Sources */,
@@ -714,7 +734,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -832,7 +852,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

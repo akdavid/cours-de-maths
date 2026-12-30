@@ -11,6 +11,9 @@ final class ReglagesStore {
         static let toutDebloquer = "notions.toutDebloquer"
         static let carteRappelMasquee = "aujourdhui.carteRappelMasquee"
         static let rappelSuspendu = "rappel.suspendu"
+        static let consignesFaites = "consignes.faites"
+        static let consignesVues = "consignes.vues"
+        static let alerteConsignes = "consignes.alerte"
     }
 
     static let minutesParDefaut = 19 * 60
@@ -40,6 +43,21 @@ final class ReglagesStore {
         didSet { defaults.set(rappelSuspendu, forKey: Cle.rappelSuspendu) }
     }
 
+    /// Les consignes du prof que l'élève a cochées, reconnues à leur texte. Elles restent sur l'iPhone.
+    var consignesFaites: Set<String> {
+        didSet { defaults.set(consignesFaites.sorted(), forKey: Cle.consignesFaites) }
+    }
+
+    /// Les consignes déjà vues dans l'app ou annoncées par une notification : elles ne le sont pas deux fois.
+    var consignesVues: Set<String> {
+        didSet { defaults.set(consignesVues.sorted(), forKey: Cle.consignesVues) }
+    }
+
+    /// Prévenir d'une nouvelle consigne. Vrai par défaut : rien ne s'affiche sans l'autorisation d'iOS.
+    var alerteConsignes: Bool {
+        didSet { defaults.set(alerteConsignes, forKey: Cle.alerteConsignes) }
+    }
+
     init(defaults: UserDefaults) {
         self.defaults = defaults
         rappelActif = defaults.bool(forKey: Cle.rappelActif)
@@ -48,6 +66,9 @@ final class ReglagesStore {
         toutDebloquer = defaults.bool(forKey: Cle.toutDebloquer)
         carteRappelMasquee = defaults.bool(forKey: Cle.carteRappelMasquee)
         rappelSuspendu = defaults.bool(forKey: Cle.rappelSuspendu)
+        consignesFaites = Set(defaults.stringArray(forKey: Cle.consignesFaites) ?? [])
+        consignesVues = Set(defaults.stringArray(forKey: Cle.consignesVues) ?? [])
+        alerteConsignes = defaults.object(forKey: Cle.alerteConsignes) as? Bool ?? true
     }
 
     /// L'heure du rappel, sous forme de Date (aujourd'hui, heure locale) pour le DatePicker.

@@ -52,10 +52,13 @@ final class ContentStore {
         case lancement
         case premierPlan
         case manuelle
+        case arrierePlan
     }
 
     static let tailleMax = 5_000_000
-    static let delaiPremierPlan: TimeInterval = 6 * 3_600
+    /// Une heure : une consigne publiée par le prof arrive dès la prochaine ouverture. Sans changement,
+    /// le site répond seulement « 304 » (quelques octets).
+    static let delaiPremierPlan: TimeInterval = 3_600
 
     private(set) var contenu: Contenu
     private(set) var index: IndexContenu
@@ -137,7 +140,7 @@ final class ContentStore {
 
     var etagConnu: String? { meta?.etag }
 
-    /// Vrai si la dernière vérification date de plus de 6 h.
+    /// Vrai si la dernière vérification date de plus d'une heure.
     func doitVerifier(maintenant: Date) -> Bool {
         guard let derniereVerification else { return true }
         return maintenant.timeIntervalSince(derniereVerification) > ContentStore.delaiPremierPlan

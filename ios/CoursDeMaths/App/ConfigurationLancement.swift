@@ -10,6 +10,8 @@ struct ConfigurationLancement: Sendable, Hashable {
     var dateSimulee: JourCalendaire?
     /// --serie-demo : la série du jour est imposée, ce sont les questions de `questionsDemo`, dans l'ordre.
     var serieDemo = false
+    /// --suivi-demo : ajoute à l'instantané un avancement, des consignes et des notes (Debug seulement).
+    var suiviDemo = false
     /// --hors-connexion
     var horsConnexion = false
     /// --sombre
@@ -30,6 +32,7 @@ struct ConfigurationLancement: Sendable, Hashable {
         var c = ConfigurationLancement()
         c.uiTests = arguments.contains("--ui-tests")
         c.serieDemo = c.uiTests && arguments.contains("--serie-demo")
+        c.suiviDemo = c.uiTests && arguments.contains("--suivi-demo")
         c.horsConnexion = arguments.contains("--hors-connexion")
         c.sombre = arguments.contains("--sombre")
         if let i = arguments.firstIndex(of: "--date-simulee"), i + 1 < arguments.count {

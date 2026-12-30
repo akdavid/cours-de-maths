@@ -11,14 +11,21 @@ struct AujourdhuiView: View {
 
     var body: some View {
         let aujourdhui = modele.aujourdhui
+        // Avec des consignes, elles passent en premier : c'est ce que l'élève vient chercher.
+        // Le compte à rebours descend, et la ligne de la date en garde l'essentiel (« J−173 »).
+        let avecConsignes = !modele.consignes.isEmpty
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(FormatDate.majuscule(FormatDate.jourSemaineMois(aujourdhui)))
+                ligneDate(aujourdhui, avecJours: avecConsignes)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)
 
-                CarteCompteARebours(epreuves: modele.contenu.contenu.epreuves, aujourdhui: aujourdhui)
+                if avecConsignes {
+                    CarteAFaire(consignes: modele.consignes)
+                } else {
+                    CarteCompteARebours(epreuves: modele.contenu.contenu.epreuves, aujourdhui: aujourdhui)
+                }
 
                 if let messageActualisation {
                     Label(messageActualisation, systemImage: "exclamationmark.arrow.triangle.2.circlepath")
@@ -29,10 +36,20 @@ struct AujourdhuiView: View {
                         .accessibilityIdentifier("aujourdhui.messageActualisation")
                 }
 
-                CarteSemaine()
+                if !avecConsignes { CarteSemaine() }
 
                 BoutonAutomatismesDuJour()
                     .padding(.top, 4)
+
+                if avecConsignes { CarteSemaine() }
+
+                if let suivi = modele.contenu.contenu.suivi, !(suivi.notes.isEmpty && suivi.demandes.isEmpty) {
+                    CarteNotes(suivi: suivi)
+                }
+
+                if avecConsignes {
+                    CarteCompteARebours(epreuves: modele.contenu.contenu.epreuves, aujourdhui: aujourdhui)
+                }
 
                 CarteSerieJours(serie: modele.serieActuelle,
                                 record: modele.record,
@@ -80,6 +97,16 @@ struct AujourdhuiView: View {
                 .accessibilityIdentifier("aujourdhui.reglages")
             }
         }
+    }
+
+    /// « Mercredi 30 décembre », ou « Mercredi 30 décembre · J−173 » quand le compte à rebours est plus bas.
+    private func ligneDate(_ jour: JourCalendaire, avecJours: Bool) -> Text {
+        let date = FormatDate.majuscule(FormatDate.jourSemaineMois(jour))
+        guard avecJours, let n = CompteARebours.joursAvant(epreuve: modele.epreuveAnticipee, aujourdhui: jour), n > 0 else {
+            return Text(date)
+        }
+        return Text("\(date) · J\u{2212}\(n)")
+            .accessibilityLabel("\(date), \(FormatDate.pluriel(n, "jour")) avant l'épreuve anticipée")
     }
 }
 

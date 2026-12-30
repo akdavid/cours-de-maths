@@ -7,6 +7,7 @@ Le contenu (séances, notions, questions) vient de `https://akdavid.github.io/co
 Le site écrit `app/donnees.json` à chaque `quarto render` (script `outils/donnees-appli.lua`), donc à chaque push sur `main`. Rien n'est à recopier à la main :
 
 - les séances, les liens des fiches et des PDF, les blocs, les pauses et les deux épreuves viennent des Markdown (`progression.md` et le journal du `README.md`), comme le tableau de bord du site. Quand l'académie publiera la date de l'évaluation ponctuelle, il suffira de l'écrire dans le titre en gras du README : l'app la passera en « date confirmée » ;
+- l'avancement réel des séances (`etat` et `reste` de chaque séance) et la clé `suivi` (rendez-vous, consignes, notes, demandes) viennent de `suivi.json`, écrit par la page admin du site. L'app les lit depuis le build 3. Sans la clé `suivi` (instantané embarqué, ancien cache), elle se repère aux dates du calendrier ;
 - les notions et les questions d'automatismes viennent de l'instantané embarqué (clés `notions` et `automatismes`), seul endroit où elles sont écrites. Pour ajouter des questions, on les ajoute là, puis on pousse : l'app installée les reçoit sans nouveau build. Les autres clés de l'instantané ne servent qu'au tout premier lancement hors connexion.
 
 Le dossier `ios/` doit donc être dans le dépôt : sans l'instantané, le site n'écrit pas `app/donnees.json` (il prévient pendant le rendu), et l'app garde son contenu.
@@ -38,7 +39,8 @@ L'icône se régénère avec `python3 scripts/generer_icone.py` (Python 3 et PIL
 - Arguments de lancement utiles (schéma > Run > Arguments) :
   - `--ui-tests` : instantané embarqué seul, aucun réseau, dossier temporaire, toutes les notions débloquées, sans animation ;
   - `--date-simulee 2027-03-10` : fait comme si on était ce jour-là. La vraie progression, les vrais réglages et les vrais rappels ne sont pas touchés (dossier temporaire neuf, réglages à part effacés à chaque lancement, aucun rappel planifié) : sans risque, même sur l'iPhone de l'élève ;
-  - `--serie-demo`, `--hors-connexion`, `--sombre`.
+  - `--serie-demo`, `--hors-connexion`, `--sombre` ;
+  - `--suivi-demo` (avec `--ui-tests`, en Debug) : un avancement, des consignes et des notes fictifs, pour voir ces écrans sans réseau.
 
 ## Publier sur TestFlight
 

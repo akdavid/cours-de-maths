@@ -50,5 +50,9 @@ struct CoursDeMathsApp: App {
                     }
             }
         }
+        .backgroundTask(.appRefresh(ActualisationFond.identifiant)) { [modele] in
+            ActualisationFond.planifier()
+            await modele.verifierEnArrierePlan()
+        }
     }
 }

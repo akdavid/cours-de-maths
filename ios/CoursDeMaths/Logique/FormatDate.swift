@@ -117,6 +117,16 @@ enum FormatDate {
         return String(format: "%.1f\u{00A0}Mo", mo).replacingOccurrences(of: ".", with: ",")
     }
 
+    /// « 2,5 », « 3 ».
+    static func nombre(_ n: Double) -> String {
+        n == n.rounded() ? "\(Int(n))" : String(format: "%.1f", n).replacingOccurrences(of: ".", with: ",")
+    }
+
+    /// « 1,5 séance faite », « 2,5 séances faites ».
+    static func seancesFaites(_ n: Double) -> String {
+        "\(nombre(n)) \(n >= 2 ? "séances faites" : "séance faite")"
+    }
+
     /// Accord simple : « 1 jour », « 4 jours ».
     static func pluriel(_ n: Int, _ singulier: String, _ pluriel: String? = nil) -> String {
         "\(n) " + (abs(n) >= 2 ? (pluriel ?? singulier + "s") : singulier)

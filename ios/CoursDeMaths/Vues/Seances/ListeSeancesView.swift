@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Onglet « Séances » : cette semaine, à venir, passées.
+/// Onglet « Séances » : la prochaine, celles qui sont faites, celles à venir. Sans avancement noté par
+/// le prof : cette semaine, passées, à venir.
 struct ListeSeancesView: View {
     @Environment(ModeleApp.self) private var modele
     @Environment(ContentStore.self) private var contenu
@@ -10,9 +11,12 @@ struct ListeSeancesView: View {
         let calendrier = modele.calendrier
         let aujourdhui = modele.aujourdhui
         let seances = calendrier.seances
-        let courant = calendrier.elementCourant(aujourdhui: aujourdhui)
-        let aVenir = seances.filter { calendrier.statut(seance: $0, aujourdhui: aujourdhui) == .aVenir }
-        let passees = seances.filter { calendrier.statut(seance: $0, aujourdhui: aujourdhui) == .passee }.reversed()
+        let note = calendrier.avancementNote
+        let courant = note ? nil : calendrier.elementCourant(aujourdhui: aujourdhui)
+        let aVenir = seances.filter {
+            [.aVenir, .reportee].contains(calendrier.situation($0, aujourdhui: aujourdhui))
+        }
+        let passees = seances.filter { calendrier.situation($0, aujourdhui: aujourdhui).estDerriere }.reversed()
 
         Group {
             if seances.isEmpty {
@@ -23,6 +27,15 @@ struct ListeSeancesView: View {
                         BandeauHorsConnexion(sousTitre: "Les PDF téléchargés restent lisibles.")
                             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                             .listRowBackground(Color.clear)
+                    }
+
+                    if let prochaine = calendrier.seanceAFaire {
+                        Section {
+                            LigneSeance(seance: prochaine, sousTitre: sousTitre(prochaine))
+                                .listRowBackground(Palette.teinteAccent)
+                        } header: {
+                            EnTeteSection(texte: "Prochaine séance")
+                        }
                     }
 
                     if let courant {
@@ -57,7 +70,7 @@ struct ListeSeancesView: View {
                                 LigneSeance(seance: s, sousTitre: sousTitre(s), passee: true)
                             }
                         } header: {
-                            EnTeteSection(texte: "Passées")
+                            EnTeteSection(texte: note ? "Faites" : "Passées")
                         }
                     }
 
@@ -88,7 +101,10 @@ struct ListeSeancesView: View {
         if s.numero == 1 || s.bloc == nil {
             return "\(FormatDate.majuscule(FormatDate.jourSemaineMois(s.semaine))) · Test"
         }
-        return "\(FormatDate.semaineDu(s.semaine)) · Bloc \(s.bloc ?? "")"
+        let bloc = "Bloc \(s.bloc ?? "")"
+        // Une semaine passée sans que la séance ait eu lieu ne s'affiche pas : elle serait fausse.
+        if modele.calendrier.semainePerimee(s, aujourdhui: modele.aujourdhui) { return bloc }
+        return "\(FormatDate.semaineDu(s.semaine)) · \(bloc)"
     }
 
     private var pied: some View {
@@ -179,6 +195,16 @@ struct LigneSeance: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if seance.etat == .moitie {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Image(systemName: "circle.lefthalf.filled")
+                        .accessibilityHidden(true)
+                    Text(LigneSeance.texteMoitie(seance))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote)
+                .foregroundStyle(Palette.serie)
+            }
             if !seance.aUneFiche {
                 // Sur sa propre ligne : ajouté au sous-titre (« Semaine du 4 janvier · Bloc B »),
                 // il le ferait passer sur deux lignes dès la taille de texte par défaut.
@@ -191,6 +217,12 @@ struct LigneSeance: View {
                 .foregroundStyle(.secondary)
             }
         }
+    }
+
+    /// « À moitié, reste : les puissances de 10 ».
+    nonisolated static func texteMoitie(_ s: Seance) -> String {
+        let reste = s.reste.map { Normaliseur.rogner($0) } ?? ""
+        return "À moitié" + (reste.isEmpty ? "" : ", reste\u{00A0}: \(reste)")
     }
 
     /// Une icône de largeur fixe, jamais un libellé : le sous-titre ne passe pas sur deux lignes.
